@@ -1,0 +1,51 @@
+python dfa.py
+alphabet 12 reachable 309 minimal 231
+monoid order 55699 least stable powers [(1, 315), (2, 55288), (3, 60), (4, 21), (5, 8), (6, 1), (9, 5), (12, 1)]
+
+python local_checks.py
+proposed 0 old 1 stop on branch, guard passes False
+proposed 1 old 1 stop on branch, guard passes True
+153 full parallel snapshots checked through tick 16
+
+python verify.py
+increment
+inputs 31 accepting paths, guarded witnesses and decoded tapes 31
+drift
+inputs 31 accepting paths, guarded witnesses and decoded tapes 0
+switch
+inputs 31 accepting paths, guarded witnesses and decoded tapes 15
+inputs 3 accepting paths, guarded witnesses and decoded tapes 3
+inputs 3 accepting paths, guarded witnesses and decoded tapes 3
+
+python gates.py
+distinct return domains by size [0, 1, 2, 21, 23, 29, 38]
+tag states [29, 30] cell states [30]
+normal carriers of a cell [6, 25, 29, 30]
+6 [6, 25, 29, 30]
+25 [6]
+29 []
+30 []
+verified 78 monotone actions on [38, 30, 29, 25, 6]
+
+python test_inline.py
+increment 1111 input leaves, reachable nodes, height 20916577857937352203842 5253 691
+  sparse witness reachable nodes and height 70951 14445
+increment 31 words, parallel bound 32768 accepted 31 resets 5 17
+drift 1111 input leaves, reachable nodes, height 8499967618 1030 262
+  sparse witness reachable nodes and height 15280 4174
+drift 31 words, parallel bound 4096 accepted 0 resets 9 10
+switch 1111 input leaves, reachable nodes, height 2160912795219564626 2750 553
+  sparse witness reachable nodes and height 5251 919
+switch 31 words, parallel bound 4096 accepted 15 resets 1 5
+
+python markers.py
+seeds 23714 nonterminating 8629 max stop tick 57 size bound 7
+S equation checked on 59319 triples
+
+python rotation.py
+360 comparisons of predicted parallel states and bounded asynchronous inclusions
+
+python control_experiment.py
+automata: 428  trees interned: 82554
+comparisons: 5564  accepted cases: 3110  mismatches: 0
+

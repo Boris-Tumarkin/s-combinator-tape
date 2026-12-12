@@ -28,11 +28,19 @@ Releases are frozen versions; later fixes get a new version number and a list of
 **Versions.** v1.0 (12 December 2026): first version. v1.1 (12 December 2026): adds the Lean 4
 check of Theorem 2 and of the halting part of Theorem 1. v1.2 (12 December 2026): the Lean check
 now also covers the output part of Theorem 1 and the existence of a fair schedule; the paper gets
-Appendix A, which states the output reader as a definition, and Section 8 is updated. The Abstract
-and Sections 1 to 7 are unchanged in all three versions.
+Appendix A, which states the output reader as a definition, and Section 8 is updated. v1.3
+(12 December 2026): adds the folder supplement, a subsection of Section 8 that lists its content,
+and an acknowledgment; the proofs of the paper and the Lean files are unchanged. The Abstract and Sections 1 to 7
+are unchanged in all four versions.
 
-**Licence.** Programs: MIT (see LICENSE). Paper (Proof.md, Proof.html, Proof.pdf): CC BY 4.0,
-<https://creativecommons.org/licenses/by/4.0/>.
+**Supplement.** The folder [supplement](supplement/README.md) holds further results that the paper
+does not depend on and that are not machine-checked: the program of the machine inside the term
+with one test and one decoder for all machines (Theorem 3), no finite marker (Theorem 4), two
+control systems, and an equality gate in pure S. Its README states what was tested and what is
+open.
+
+**Licence.** Programs: MIT (see LICENSE). Paper (Proof.md, Proof.html, Proof.pdf) and the notes of
+the supplement: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>.
 
 ## Contents
 
@@ -48,6 +56,7 @@ and Sections 1 to 7 are unchanged in all three versions.
 | results.txt, review-checks.txt | Recorded outputs |
 | review/ | Independent review tools (see below) |
 | lean/ | Lean 4 formalization (see the next section) |
+| supplement/ | Further results, not machine-checked (see supplement/README.md) |
 
 ## Lean 4
 

@@ -1,6 +1,7 @@
 # Lean 4 check of "A tape in pure S reduction"
 
-Machine check of the proofs in `../Proof.md` (version 1.2, 12 December 2026).
+Machine check of the proofs in `../Proof.md` (version 1.3, 12 December 2026; the proofs and
+Appendix A are unchanged since version 1.2).
 Lean 4.36.0, core library only (no Batteries, no Mathlib). 33 files, about 7,650 non-blank lines.
 
 ## Result in short

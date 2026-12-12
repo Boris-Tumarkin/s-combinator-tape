@@ -1,0 +1,74 @@
+python truth.py
+stored 0 offer 0 distinct trees 633 last depth 32 target reached True
+stored 0 offer 1 distinct trees 61 last depth 60 target reached False
+stored 1 offer 0 distinct trees 1831 last depth 60 target reached False
+stored 1 offer 1 distinct trees 14 last depth 8 target reached True
+
+python bypass.py
+top 0 guess 0 tail guess R diversion None stop fork present, reader accepts True
+top 1 guess 0 tail guess R diversion 0 stop fork present, reader accepts False
+top 0 guess 0 tail guess L diversion 2 stop fork present, reader accepts False
+
+python quick.py
+input (empty) budget 2048 accept True crossings 1 output -
+input 11 budget 2048 accept True crossings 1 output -
+input (empty) budget 2048 accept True crossings 1 output -
+input 11 budget 2048 accept True crossings 1 output -
+input 1 budget 8192 accept True crossings 14 output -
+input 0 budget 4096 accept False crossings 17 output -
+input 11 budget 4096 accept False crossings 20 output -
+input 0 budget 262144 accept True crossings 113 output 1
+input 11 budget 262144 accept True crossings 208 output 100
+
+python indexed_run.py
+switch through length 0 checked 1 accepted 0
+switch through length 1 checked 3 accepted 1
+switch through length 2 checked 7 accepted 3
+switch through length 3 checked 15 accepted 7
+switch 1111 input leaves, reachable nodes, height 4181427121790148512 4170 817
+  sparse witness reachable nodes and height 12306 2851
+switch through length 4 checked 31 accepted 15
+switch 31 words, parallel bound 8192 accepted 15 resets 1 2
+drift through length 0 checked 1 accepted 0
+drift through length 1 checked 3 accepted 0
+drift through length 2 checked 7 accepted 0
+drift through length 3 checked 15 accepted 0
+drift 1111 input leaves, reachable nodes, height 18086086218 1656 449
+  sparse witness reachable nodes and height 28215 8277
+drift through length 4 checked 31 accepted 0
+drift 31 words, parallel bound 8192 accepted 0 resets 3 4
+increment through length 0 checked 1 accepted 1
+increment through length 1 checked 3 accepted 3
+increment through length 2 checked 7 accepted 7
+increment through length 3 checked 15 accepted 15
+increment 1111 input leaves, reachable nodes, height 40018521394300014179710 7795 1021
+  sparse witness reachable nodes and height 409874 182008
+increment through length 4 checked 31 accepted 31
+increment 31 words, parallel bound 262144 accepted 31 resets 5 17
+
+python test_run.py
+switch through length 0 checked 1 accepted 0
+switch through length 1 checked 3 accepted 1
+switch through length 2 checked 7 accepted 3
+switch through length 3 checked 15 accepted 7
+switch 1111 input leaves, reachable nodes, height 4181427121790148512 4170 817
+  sparse witness reachable nodes and height 12306 2851
+switch through length 4 checked 31 accepted 15
+switch 31 words, parallel bound 8192 accepted 15 resets 1 2
+drift through length 0 checked 1 accepted 0
+drift through length 1 checked 3 accepted 0
+drift through length 2 checked 7 accepted 0
+drift through length 3 checked 15 accepted 0
+drift 1111 input leaves, reachable nodes, height 18086086218 1656 449
+  sparse witness reachable nodes and height 28215 8277
+drift through length 4 checked 31 accepted 0
+drift 31 words, parallel bound 8192 accepted 0 resets 3 4
+increment through length 0 checked 1 accepted 1
+increment through length 1 checked 3 accepted 3
+increment through length 2 checked 7 accepted 7
+increment through length 3 checked 15 accepted 15
+increment 1111 input leaves, reachable nodes, height 40018521394300014179710 7795 1021
+  sparse witness reachable nodes and height 409874 182008
+increment through length 4 checked 31 accepted 31
+increment 31 words, parallel bound 262144 accepted 31 resets 5 17
+

@@ -1,0 +1,10 @@
+python gate_check.py 60 6 300000
+marked packet stored 0 offer 1: trees 61, depth 60, packet or a field applied in 0, packet call present in 0, exits 0
+marked packet stored 1 offer 0: trees 1831, depth 60, packet or a field applied in 0, packet call present in 0, exits 0
+marked packet stored 1 offer 1: trees 92, depth 14, visits 92, releases seen 2, exits 16 (wrong place 0, not verified 0), parallel ticks: exit first at tick 6, stays True, lands at the packet call or its contractum True
+marked packet stored 0 offer 0: trees 5113, depth 60, visits 6555, releases seen 196, exits 1678 (wrong place 0, not verified 0), parallel ticks: exit first at tick 11, stays True, lands at the packet call or its contractum True
+plain packet  stored 0 offer 1: trees 61, depth 60, packet or a field applied in 0, packet call present in 0, exits 0
+plain packet  stored 1 offer 0: trees 1831, depth 60, packet or a field applied in 0, packet call present in 0, exits 0
+plain packet  stored 1 offer 1: trees 92, depth 14, visits 92, releases seen 2, exits 16 (wrong place 0, not verified 0), parallel ticks: exit first at tick 6, stays True, lands at the packet call or its contractum True
+plain packet  stored 0 offer 0: trees 5113, depth 60, visits 6555, releases seen 196, exits 1678 (wrong place 0, not verified 0), parallel ticks: exit first at tick 11, stays True, lands at the packet call or its contractum True
+failures: 0

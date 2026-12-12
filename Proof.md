@@ -1,10 +1,12 @@
 # A tape in pure S reduction
 
 **A proposed solution to the Wolfram S Combinator Challenge**  
-Boris Tumarkin · atikot@gmail.com · 12 December 2026 · version 1.2  
+Boris Tumarkin · atikot@gmail.com · 12 December 2026 · version 1.3  
 Prepared with two AI systems. Section 8 states who did what.  
+I thank my father, Dr. Yuri Tumarkin, an applied mathematician (PhD, Institute of Chemical Physics, Moscow), for reading the paper.  
 Theorem 2 is machine-checked in Lean 4. Theorem 1 is machine-checked except for two properties: that the tree test is effectively constructible, and that the output reading as a whole is finite-state. Its output part is checked for the reader defined in Appendix A. Section 8 states the limits of that check.  
-Paper, programs, Wolfram Language package and Lean files: <https://github.com/Boris-Tumarkin/s-combinator-tape>
+Paper, programs, Wolfram Language package and Lean files: <https://github.com/Boris-Tumarkin/s-combinator-tape>  
+The same repository holds a supplement with further results, which are not machine-checked. Section 8 lists them.
 
 ## Abstract
 
@@ -530,6 +532,17 @@ STapeSelfTest[] makes 68 checks. They cover the encoder sizes, the flag and clau
 
 The package was written as a function-by-function transliteration of wolfram/stape_ref.py. The clause tables of that Python file are identical to those of automaton.py.
 
+### Supplement
+
+The folder supplement of the repository holds further results. Theorems 1 and 2 do not depend on them. Their proofs are written out in the notes of that folder, in the notation of this paper. They are not machine-checked.
+
+* **Theorem 3, the program in the term.** A compiler maps a deterministic one-tape machine M and an input w to one closed S term. Two fixed first-order tests on raw trees, Φ and Φ⁺, contain no machine table. M halts on w if and only if some parallel innermost iterate of that term passes Φ, if and only if some innermost reduct passes Φ, if and only if some unrestricted reduct passes Φ⁺. A fixed decoder, also without the table, reads the final tape from an accepting snapshot. In Section 6 a finite transition table is part of the detector. Here the table is part of the term. The tests still verify a path of unbounded length, and branches for wrong proposals still develop.
+* **Theorem 4, no finite marker.** Given the decidability of normalization for S terms, it is decidable whether a tree from a finite list of exact finite trees ever occurs as a subtree under innermost reduction. No such list can therefore signal halting under innermost reduction. Patterns with holes of unbounded size are not covered.
+* **Two control systems.** For leaf splitting, and for a rule with the left-hand side of S that copies and rotates its operands, reachability of a regular tree language is decidable.
+* **An equality gate.** A closed S construction compares a stored bit with an offered bit under innermost reduction. On a mismatch the protected packet is never applied. On a match it is released. With three such gates at each crossing, the test of Theorem 3 compares nothing with stored data. The test must still check the route. Selecting the site of a comparison without a path is open.
+
+The README of that folder states for each part what was tested, what was not tested, and the known errors. ChatGPT wrote these notes and their programs. Claude tested them in separate sessions, each with the instruction to break the result, and wrote that README.
+
 ### Provenance
 
 This work was done with two AI systems, in sessions started and directed by the author. The statement below names every contributor.
@@ -539,6 +552,8 @@ This work was done with two AI systems, in sessions started and directed by the 
 * **Claude** (Anthropic, model Claude Fable 5.2) reviewed every draft in separate sessions. Its reviews motivated the criterion that the observer be a fixed regular tree test. It rebuilt the construction on literal S contractions, checked the innermost theorem on all schedules for short scripts, and found the single outer step that fools the plain detector. That counterexample led to the guarded detector and to Theorem 2. It proposed the decomposition of Lemma 3a and ran the exact search based on it, asked for the position audit of Section 7.4, compared the equations of Section 5 with the compiled automaton, checked the citations, wrote the Wolfram Language package and the programs in the review folder, wrote the Lean 4 formalization described under Checks and limits, and wrote Appendix A from the definitions of that formalization.
 
 Every check reported in this section can be run again with the programs in the repository named on the first page, in Python, in Wolfram Language and in Lean 4.
+
+**Acknowledgment.** I thank my father, Dr. Yuri Tumarkin, for reading this paper. Dr. Tumarkin holds a BSc and an MSc in mathematics from the University of Kharkiv, Ukraine, and a PhD from the Institute of Chemical Physics, Moscow. He worked for more than 30 years in applied mathematics and in algorithm development for electromagnetics and optics at a scientific institute near Moscow, and later as lead RF and radar engineer at Transtech.
 
 ## Appendix A. The output reader as a definition
 
