@@ -1,0 +1,39 @@
+Revision 2. Additional checks with the reviewer's external Python programs.
+These are logs of separate bounded tests. They are not used by the proof.
+The commands assume the review scripts are available and the working directory
+contains the draft's automaton.py and tape.py.
+
+python tape_nodes.py 01 24 32 64
+32 scripts of 24 crossings, depth bound 64, terms 2529943
+kind of position | labels possible per stage (- = both children normal) | positions
+<U,C>.D(Z)  (restart)              | - > F                      | 3929
+<U,C>.W                            | - > F                      | 3052
+<X,[[X]]>.W                        | - > L                      | 1455
+G.W  (empty pop)                   | - > - > R                  | 277
+G.Z                                | - > - > R                  | 768
+I_j.Z  (tag count)                 | - > F                      | 2442
+I_j.Z  (tag count)                 | - > R                      | 13351
+J_i.[X]                            | - > -L > R                 | 1455
+K_i.X                              | - > - > F                  | 1455
+M_j(V).W  (under the extra D)      | - > - > F                  | 474
+P.X  (machine boundary)            | - > F                      | 1455
+Z.D(Z)                             | - > F                      | 768
+cell.W                             | - > - > F                  | 1968
+cell.W                             | - > R                      | 474
+environment.D(Z)  (restart)        | - > F                      | 768
+environment.D(Z)  (restart)        | - > R                      | 3929
+environment.W                      | - > F                      | 277
+environment.W                      | - > R                      | 3052
+menu.X                             | - > F                      | 4954
+
+python tape_modelcheck.py . 01 2 96 - 0 1 10
+alphabet '01', scripts up to 2 crossings: 73 machines; detector has 12397 bits, 25206 clauses
+word ''     depth 96: accepted in some reduct 21, in no reduct 52; depth at which all true scripts of length n appear: {0: 1, 1: 28, 2: 59}; terms 287485, questions 402596
+word '0'    depth 96: accepted in some reduct 21, in no reduct 52; depth at which all true scripts of length n appear: {0: 1, 1: 32, 2: 67}; terms 907127, questions 1767983
+word '1'    depth 96: accepted in some reduct 21, in no reduct 52; depth at which all true scripts of length n appear: {0: 1, 1: 32, 2: 67}; terms 643224, questions 1273715
+word '10'   depth 96: accepted in some reduct 21, in no reduct 52; depth at which all true scripts of length n appear: {0: 1, 1: 32, 2: 67}; terms 877751, questions 2155006
+TOTAL false positives 0, true scripts not yet reached at this depth 0
+
+The second test covers all 73 scripts of zero to two crossings on four words.
+The bound 96 limits contractions along a nested path in the review model.
+It is not a bound on total contractions or a count of parallel rounds.

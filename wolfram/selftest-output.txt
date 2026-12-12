@@ -1,0 +1,70 @@
+Wolfram Language 15.0.0 for Microsoft Windows (64-bit) (June 2, 2026)
+ok    alphabet of 3 symbols gives 18 tags
+ok    P has 707 leaves
+ok    start term of the empty word has 1414 leaves
+ok    start term of 101 has 3628 leaves
+ok    increment detector has 4276 flags
+ok    increment detector has 9637 clauses
+ok    increment 0: start term is not accepted
+ok    increment 0: snapshot is accepted
+ok    increment 0: output 1
+ok    increment 0: crossings and contractions
+ok    increment 0: leaves of the snapshot
+ok    increment 0: read-only reading agrees
+ok    increment 1: start term is not accepted
+ok    increment 1: snapshot is accepted
+ok    increment 1: output 10
+ok    increment 1: crossings and contractions
+ok    increment 1: leaves of the snapshot
+ok    increment 1: read-only reading agrees
+ok    increment 10: start term is not accepted
+ok    increment 10: snapshot is accepted
+ok    increment 10: output 11
+ok    increment 10: crossings and contractions
+ok    increment 10: leaves of the snapshot
+ok    increment 10: read-only reading agrees
+ok    increment 11: start term is not accepted
+ok    increment 11: snapshot is accepted
+ok    increment 11: output 100
+ok    increment 11: crossings and contractions
+ok    increment 11: leaves of the snapshot
+ok    increment 11: read-only reading agrees
+ok    increment 101: start term is not accepted
+ok    increment 101: snapshot is accepted
+ok    increment 101: output 110
+ok    increment 101: crossings and contractions
+ok    increment 101: leaves of the snapshot
+ok    increment 101: read-only reading agrees
+ok    guarded increment detector has 4278 flags and 9637 clauses
+ok    witness 0: guarded detector accepts
+ok    witness 0: guarded detector rejects the run that left probes open
+ok    witness 0: guarded detector rejects the start term
+ok    witness 0: output, crossings, contractions, leaves
+ok    witness 1: guarded detector accepts
+ok    witness 1: guarded detector rejects the run that left probes open
+ok    witness 1: guarded detector rejects the start term
+ok    witness 1: output, crossings, contractions, leaves
+ok    witness 11: guarded detector accepts
+ok    witness 11: guarded detector rejects the run that left probes open
+ok    witness 11: guarded detector rejects the start term
+ok    witness 11: output, crossings, contractions, leaves
+ok    witness 101: guarded detector accepts
+ok    witness 101: guarded detector rejects the run that left probes open
+ok    witness 101: guarded detector rejects the start term
+ok    witness 101: output, crossings, contractions, leaves
+ok    witness 0: plain detector accepts it too
+ok    witness 1: plain detector accepts it too
+ok    witness 11: plain detector accepts it too
+ok    witness 101: plain detector accepts it too
+ok    outer-step example: built
+ok    outer-step example: plain detector accepts a false halt
+ok    outer-step example: guarded detector rejects it
+ok    outer-step example: 17 innermost steps, one outer step, 10 innermost steps
+ok    outer-step example: 38570 leaves
+ok    one-step detector has 1028 flags and 1961 clauses
+ok    raw expressions: leaf counts of ticks 0 to 8
+ok    raw expressions: the tick is a use of the S rule
+ok    store: leaf counts of ticks 0 to 30
+ok    parallel ticks: detector first accepts at tick 30
+ok    parallel ticks: the snapshot at tick 30 reads symbol 1 and halts
+checks: 68, failed: 0, seconds: 65

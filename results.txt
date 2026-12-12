@@ -1,0 +1,50 @@
+Revision 4 checks
+
+python certificates.py
+False halt after 27 inner and one outer contraction.
+Original test and guarded test: [True, False]
+192 positive witnesses and 576 altered reads passed
+273 single outer mutations, 819 false histories rejected
+6552 follow-up steps, 1553 non-innermost, 19656 false histories rejected
+Increment 0 accepted after 444 individual steps
+Increment 3 accepted after 899 individual steps
+Increment 5 accepted after 919 individual steps
+
+python histories.py
+Nondeterministic histories: 170 trees, 320 matching histories
+Input contractions leaves reachable_DAG_nodes height_in_edges
+0 444 17815020 786 377
+11 899 893910213 1418 721
+101 919 1004522164 1452 728
+1111 1335 28149588377 2042 1057
+
+python audit.py
+Complete parallel trees, first hits [24, 30] opposite tests never accepted in 35 ticks
+54 sparse innermost reducts verified, 21 positive, 33 negative
+
+python demo.py
+Detector uses 4276 Boolean flags and 9637 clauses
+0 -> 1 halt
+1 -> 10 halt
+10 -> 11 halt
+11 -> 100 halt
+101 -> 110 halt
+111 -> 1000 halt
+1011 -> 1100 halt
+1111 -> 10000 halt
+101010 -> 101011 halt
+1111111 -> 10000000 halt
+11111111 -> 100000000 halt
+11111101010 -> 11111101011 halt
+
+python check.py
+explicit snapshots 36 scripts 16 longest trace 1 DAG nodes 298023
+5120 five-step scripts checked
+24 long scripts checked 1791996 DAG nodes
+
+python local.py
+Local symbolic S derivations passed, tag indices 0 through 35
+
+python stages.py
+Both audit tables cover the same 19 positions in order
+19 proof rows checked in 774 position tests
