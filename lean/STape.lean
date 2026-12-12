@@ -26,3 +26,12 @@ import STape.TM
 import STape.Fair
 import STape.Regular
 import STape.Theorems
+import STape.FairExists
+import STape.Path
+import STape.PathSound
+import STape.Reader
+import STape.Output
+import STape.Whole
+import STape.Mono
+import STape.Fuel
+import STape.OutputCheck

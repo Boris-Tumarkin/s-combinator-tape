@@ -17,32 +17,52 @@ namespace STape
 open Tm
 
 variable {k : Nat} {Qc : Type} {α : Type} {μ : Mode} {cl : α → List (Clause α)}
+  {Q : α → Clause α → Tm → Prop}
 
 /-! ### Certificates
 
-`Cert μ cl t e` is a derivation of the test `e` at `t` in which every label is justified by
+`Cert μ cl Q t e` is a derivation of the test `e` at `t` in which every label is justified by
 permanent facts: at an F both children fail, at an R the left child is normal and the right
 child fails, at an L the left child fails and the right child is normal.  A certificate
 implies that the detector's test holds.  In plain mode it survives every innermost step
-("each successful test is permanent", Section 5). -/
+("each successful test is permanent", Section 5).
 
-inductive Cert (μ : Mode) (cl : α → List (Clause α)) : Tm → Ex α → Prop
-  | u {t : Tm} : uf μ t = true → Cert μ cl t .u
-  | v {t : Tm} : vf μ t = true → Cert μ cl t .v
-  | flag {t : Tm} {n : α} {c : Clause α} : c ∈ cl n → Cert μ cl t c.toEx → Cert μ cl t (.flag n)
-  | F {l r : Tm} {p q : Ex α} : Fails l → Fails r → Cert μ cl l p → Cert μ cl r q →
-      Cert μ cl (l ⬝ r) (.F p q)
-  | R {l r : Tm} {p : Ex α} : Normal l → Fails r → Cert μ cl r p → Cert μ cl (l ⬝ r) (.R p)
-  | L {l r : Tm} {p : Ex α} : Fails l → Normal r → Cert μ cl l p → Cert μ cl (l ⬝ r) (.L p)
-  | orL {t : Tm} {p q : Ex α} : Cert μ cl t p → Cert μ cl t (.or p q)
-  | orR {t : Tm} {p q : Ex α} : Cert μ cl t q → Cert μ cl t (.or p q)
+The parameter `Q` records an extra fact `Q n c x` at every use of a clause `c` for a named
+flag `n` at a node `x`.  The halting theorems use the trivial record `NoQ`; the output
+reading (Reader.lean) records what is certified below the next boundary. -/
+
+inductive Cert (μ : Mode) (cl : α → List (Clause α)) (Q : α → Clause α → Tm → Prop) :
+    Tm → Ex α → Prop
+  | u {t : Tm} : uf μ t = true → Cert μ cl Q t .u
+  | v {t : Tm} : vf μ t = true → Cert μ cl Q t .v
+  | flag {t : Tm} {n : α} {c : Clause α} : c ∈ cl n → Q n c t → Cert μ cl Q t c.toEx →
+      Cert μ cl Q t (.flag n)
+  | F {l r : Tm} {p q : Ex α} : Fails l → Fails r → Cert μ cl Q l p → Cert μ cl Q r q →
+      Cert μ cl Q (l ⬝ r) (.F p q)
+  | R {l r : Tm} {p : Ex α} : Normal l → Fails r → Cert μ cl Q r p → Cert μ cl Q (l ⬝ r) (.R p)
+  | L {l r : Tm} {p : Ex α} : Fails l → Normal r → Cert μ cl Q l p → Cert μ cl Q (l ⬝ r) (.L p)
+  | orL {t : Tm} {p q : Ex α} : Cert μ cl Q t p → Cert μ cl Q t (.or p q)
+  | orR {t : Tm} {p q : Ex α} : Cert μ cl Q t q → Cert μ cl Q t (.or p q)
+
+/-- The trivial record. -/
+def NoQ : α → Clause α → Tm → Prop := fun _ _ _ => True
+
+/-- Nothing is recorded at a clause other than `F(u,u)`. -/
+def BdOnly (Q : α → Clause α → Tm → Prop) : Prop := ∀ n c x, c ≠ .F .u .u → Q n c x
+
+theorem bdOnly_noQ : BdOnly (NoQ : α → Clause α → Tm → Prop) := fun _ _ _ _ => trivial
+
+theorem pathEx_f0_ne_u (p : List Instr) (e : Ex α) : pathEx p (f0 e) ≠ .u := by
+  cases p with
+  | nil => simp [pathEx, f0]
+  | cons i p => cases i <;> simp [pathEx, f0, f1]
 
 /-- A certified test holds. -/
-theorem Cert.holds {t : Tm} {e : Ex α} (h : Cert μ cl t e) : holds μ cl t e = true := by
+theorem Cert.holds {t : Tm} {e : Ex α} (h : Cert μ cl Q t e) : holds μ cl t e = true := by
   induction h with
   | u h => rw [holds_u]; exact h
   | v h => rw [holds_v]; exact h
-  | flag hc _ ih => exact holds_flag.mpr ⟨_, hc, ih⟩
+  | flag hc _ _ ih => exact holds_flag.mpr ⟨_, hc, ih⟩
   | F hl hr _ _ ih1 ih2 =>
     exact holds_F_app.mpr ⟨label_eq_F.mpr ⟨hl.not_normal, hr.not_normal⟩, ih1, ih2⟩
   | R hl hr _ ih => exact holds_R_app.mpr ⟨label_eq_R.mpr ⟨hl, hr.not_normal⟩, ih⟩
@@ -50,13 +70,13 @@ theorem Cert.holds {t : Tm} {e : Ex α} (h : Cert μ cl t e) : holds μ cl t e =
   | orL _ ih => exact holds_or.mpr (.inl ih)
   | orR _ ih => exact holds_or.mpr (.inr ih)
 
-/-- In plain mode a certificate survives an innermost step. -/
-theorem Cert.istep {t t' : Tm} {e : Ex α} (h : Cert .plain cl t e) (hs : IStep t t') :
-    Cert .plain cl t' e := by
+/-- In plain mode a certificate survives an innermost step, if the recorded facts do. -/
+theorem Cert.istep (hQ : ∀ n c x x', Q n c x → IStep x x' → Q n c x') {t t' : Tm} {e : Ex α}
+    (h : Cert .plain cl Q t e) (hs : IStep t t') : Cert .plain cl Q t' e := by
   induction h generalizing t' with
   | u _ => exact .u rfl
   | v _ => exact .v rfl
-  | flag hc _ ih => exact .flag hc (ih hs)
+  | flag hc hq _ ih => exact .flag hc (hQ _ _ _ _ hq hs) (ih hs)
   | F hl hr hp hq ih1 ih2 =>
     cases hs with
     | root ha hb _ => exact (hl.not_normal (.two ha hb)).elim
@@ -76,9 +96,9 @@ theorem Cert.istep {t t' : Tm} {e : Ex α} (h : Cert .plain cl t e) (hs : IStep 
   | orR _ ih => exact .orR (ih hs)
 
 /-- In plain mode a certificate survives every finite innermost reduction. -/
-theorem Cert.ired {t t' : Tm} {e : Ex α} (h : Cert .plain cl t e) (hs : IRed t t') :
-    Cert .plain cl t' e :=
-  Star.preserve (P := fun t => Cert .plain cl t e) (fun _ _ hs h => h.istep hs) hs h
+theorem Cert.ired (hQ : ∀ n c x x', Q n c x → IStep x x' → Q n c x') {t t' : Tm} {e : Ex α}
+    (h : Cert .plain cl Q t e) (hs : IRed t t') : Cert .plain cl Q t' e :=
+  Star.preserve (P := fun t => Cert .plain cl Q t e) (fun _ _ hs h => h.istep hQ hs) hs h
 
 /-! ### Untouched calls pass the guards -/
 
@@ -146,38 +166,38 @@ theorem vf_cell_arm (μ : Mode) {V T : Tm} (hV : NPair V) (hT : NPair T)
 /-- A one-branch fork: develop the left call, leave the right call untouched. -/
 theorem build_fork_left {a b z m : Tm} {e : Ex α} (ha : Normal a) (hb : Normal b)
     (hz : Normal z) (hl : Fails (a ⬝ z)) (hr : Fails (b ⬝ z)) (hu : uf μ (b ⬝ z) = true)
-    (hm : IRed (a ⬝ z) m) (he : Cert μ cl m e) :
-    ∃ t, IRed (S ⬝ a ⬝ b ⬝ z) t ∧ Cert μ cl t (.F e .u) :=
+    (hm : IRed (a ⬝ z) m) (he : Cert μ cl Q m e) :
+    ∃ t, IRed (S ⬝ a ⬝ b ⬝ z) t ∧ Cert μ cl Q t (.F e .u) :=
   ⟨m ⬝ (b ⬝ z), .head (.root ha hb hz) (IRed.app hm .refl),
     .F (hl.ired hm) hr he (.u hu)⟩
 
 /-- A one-branch fork: develop the right call, leave the left call untouched. -/
 theorem build_fork_right {a b z m : Tm} {e : Ex α} (ha : Normal a) (hb : Normal b)
     (hz : Normal z) (hl : Fails (a ⬝ z)) (hr : Fails (b ⬝ z)) (hu : uf μ (a ⬝ z) = true)
-    (hm : IRed (b ⬝ z) m) (he : Cert μ cl m e) :
-    ∃ t, IRed (S ⬝ a ⬝ b ⬝ z) t ∧ Cert μ cl t (.F .u e) :=
+    (hm : IRed (b ⬝ z) m) (he : Cert μ cl Q m e) :
+    ∃ t, IRed (S ⬝ a ⬝ b ⬝ z) t ∧ Cert μ cl Q t (.F .u e) :=
   ⟨a ⬝ z ⬝ m, .head (.root ha hb hz) (IRed.app .refl hm),
     .F hl (hr.ired hm) (.u hu) he⟩
 
 /-- The exit R of `D(f)·z → [z](f·z)`. -/
 theorem build_D {f z m : Tm} {e : Ex α} (hf : Normal f) (hz : Normal z)
-    (hfail : Fails (f ⬝ z)) (hm : IRed (f ⬝ z) m) (he : Cert μ cl m e) :
-    ∃ t, IRed (D f ⬝ z) t ∧ Cert μ cl t (.R e) :=
+    (hfail : Fails (f ⬝ z)) (hm : IRed (f ⬝ z) m) (he : Cert μ cl Q m e) :
+    ∃ t, IRed (D f ⬝ z) t ∧ Cert μ cl Q t (.R e) :=
   ⟨S ⬝ z ⬝ m, .head (.root .leaf hf hz) (IRed.app .refl hm),
     .R (.one hz) (hfail.ired hm) he⟩
 
 /-- The exit R of `G·z → D(z)·D(z) → [D(z)](z·D(z))`. -/
 theorem build_G {z m : Tm} {e : Ex α} (hz : Normal z) (hs : isSealed z = true)
-    (hm : IRed (z ⬝ D z) m) (he : Cert μ cl m e) :
-    ∃ t, IRed (G ⬝ z) t ∧ Cert μ cl t (.R e) := by
+    (hm : IRed (z ⬝ D z) m) (he : Cert μ cl Q m e) :
+    ∃ t, IRed (G ⬝ z) t ∧ Cert μ cl Q t (.R e) := by
   obtain ⟨t, ht, hh⟩ :=
     build_D (μ := μ) (cl := cl) hz (.two .leaf hz) (fails_self_D hz hs) hm he
   exact ⟨t, .head (.root (.one .leaf) (.one .leaf) hz) ht, hh⟩
 
 /-- The menu route to `Kᵢ·z`; every unused arm is an untouched menu call. -/
 theorem build_menu (n : Nat) : ∀ (lo i : Nat), i < n → ∀ {z m : Tm} {e : Ex α}, Normal z →
-    inQ z = true → IRed (K (lo + i) ⬝ z) m → Cert μ cl m e →
-    ∃ t, IRed (menu lo n ⬝ z) t ∧ Cert μ cl t (pathEx (route n i) e) := by
+    inQ z = true → IRed (K (lo + i) ⬝ z) m → Cert μ cl Q m e →
+    ∃ t, IRed (menu lo n ⬝ z) t ∧ Cert μ cl Q t (pathEx (route n i) e) := by
   induction n using Nat.strongRecOn with
   | _ n ih =>
     intro lo i hi z m e hz hq hm he
@@ -205,8 +225,8 @@ theorem build_menu (n : Nat) : ∀ (lo i : Nat), i < n → ∀ {z m : Tm} {e : E
 `X·[X]`. -/
 theorem build_K (i : Nat) {X m : Tm} {e : Ex α} (hX : NPair X) (hs : isSealed X = true)
     (hfail : Fails (X ⬝ cellM i X)) (hm : IRed (X ⬝ cellM i X) m)
-    (he : Cert μ cl m e) :
-    ∃ t, IRed (K i ⬝ X) t ∧ Cert μ cl t (f0 (.R (.L e))) := by
+    (he : Cert μ cl Q m e) :
+    ∃ t, IRed (K i ⬝ X) t ∧ Cert μ cl Q t (f0 (.R (.L e))) := by
   have hXn := hX.normal
   have hW : Normal (cellM i X) := cellM_normal i hXn
   have hbX : Normal (br X) := .one hXn
@@ -216,7 +236,7 @@ theorem build_K (i : Nat) {X m : Tm} {e : Ex α} (hX : NPair X) (hs : isSealed X
   -- the L stage
   have rL : IRed (pr X (br (br X)) ⬝ cellM i X) (m ⬝ pr (br X) (cellM i X)) :=
     .head (.root hXn hbbX hW) (IRed.app hm .refl)
-  have hL : Cert μ cl (m ⬝ pr (br X) (cellM i X)) (.L e) :=
+  have hL : Cert μ cl Q (m ⬝ pr (br X) (cellM i X)) (.L e) :=
     .L (hfail.ired hm) (.two hbX hW) he
   -- the R stage
   have rJ : IRed (J i ⬝ br X) (pr (br X) (cellM i X) ⬝ (m ⬝ pr (br X) (cellM i X))) := by
@@ -224,7 +244,7 @@ theorem build_K (i : Nat) {X m : Tm} {e : Ex α} (hX : NPair X) (hs : isSealed X
     refine .head (.left _ (.root (.one .leaf) .leaf hbX)) ?_
     refine .head (.left _ (.root .leaf hbX hbbX)) ?_
     exact .head (.root hbbX (.two hXn hbbX) hW) (IRed.app .refl rL)
-  have hR : Cert μ cl (pr (br X) (cellM i X) ⬝ (m ⬝ pr (br X) (cellM i X))) (.R (.L e)) :=
+  have hR : Cert μ cl Q (pr (br X) (cellM i X) ⬝ (m ⬝ pr (br X) (cellM i X))) (.R (.L e)) :=
     .R (.two hbX hW) (f5.ired rL) hL
   -- the fork
   obtain ⟨t, ht, hh⟩ := build_fork_left (μ := μ) (cl := cl) (J_normal i) hXn hbX
@@ -234,8 +254,8 @@ theorem build_K (i : Nat) {X m : Tm} {e : Ex α} (hX : NPair X) (hs : isSealed X
 /-- The tag test `Rʲ(F(e,u))` at `Iⱼ·Z`; at the terminal fork the right `G` call is left
 untouched. -/
 theorem build_tag (j : Nat) {Z m : Tm} {e : Ex α} (hZ : Normal Z) (hs : isSealed Z = true)
-    (hm : IRed (G ⬝ Z) m) (he : Cert μ cl m e) :
-    ∃ t, IRed (tagI j ⬝ Z) t ∧ Cert μ cl t (Rpow j (.F e .u)) := by
+    (hm : IRed (G ⬝ Z) m) (he : Cert μ cl Q m e) :
+    ∃ t, IRed (tagI j ⬝ Z) t ∧ Cert μ cl Q t (Rpow j (.F e .u)) := by
   induction j with
   | zero =>
     exact build_fork_left G_normal G_normal hZ (fails_G hZ hs) (fails_G hZ hs)
@@ -248,8 +268,8 @@ theorem build_tag (j : Nat) {Z m : Tm} {e : Ex α} (hZ : Normal Z) (hs : isSeale
 /-- A bare cell `Mⱼ(V)·T`: the untouched right child `T·⟨V,T⟩` must pass `v`. -/
 theorem build_bare (j : Nat) {V T m : Tm} {e : Ex α} (hV : Normal V) (hT : Normal T)
     (hs : isSealed T = true) (hv : vf μ (T ⬝ pr V T) = true) (hm : IRed (G ⬝ pr V T) m)
-    (he : Cert μ cl m e) :
-    ∃ t, IRed (cellM j V ⬝ T) t ∧ Cert μ cl t (bareEx j e) := by
+    (he : Cert μ cl Q m e) :
+    ∃ t, IRed (cellM j V ⬝ T) t ∧ Cert μ cl Q t (bareEx j e) := by
   have hZ : Normal (pr V T) := .two hV hT
   have hsZ : isSealed (pr V T) = true := by simp [hs]
   obtain ⟨t₁, ht1, hh1⟩ := build_tag (μ := μ) (cl := cl) j hZ hsZ hm he
@@ -264,8 +284,8 @@ theorem build_bare (j : Nat) {V T m : Tm} {e : Ex α} (hV : Normal V) (hT : Norm
 /-- A stored cell `Dᵉ(Mⱼ(V))·T`. -/
 theorem build_cell (b : Bool) (j : Nat) {V T m : Tm} {e : Ex α} (hV : Normal V)
     (hT : Normal T) (hs : isSealed T = true) (hv : vf μ (T ⬝ pr V T) = true)
-    (hm : IRed (G ⬝ pr V T) m) (he : Cert μ cl m e) :
-    ∃ t, IRed (wrapD b (cellM j V) ⬝ T) t ∧ Cert μ cl t (cellEx j e) := by
+    (hm : IRed (G ⬝ pr V T) m) (he : Cert μ cl Q m e) :
+    ∃ t, IRed (wrapD b (cellM j V) ⬝ T) t ∧ Cert μ cl Q t (cellEx j e) := by
   obtain ⟨t₁, ht1, hh1⟩ := build_bare (μ := μ) (cl := cl) j hV hT hs hv hm he
   cases b with
   | false => exact ⟨t₁, ht1, .orL hh1⟩
@@ -298,15 +318,15 @@ def Machine.entry (q : Qc) (o : Side) (X : Env k) : Tag k :=
 
 /-- `Back(q,o)` from an older environment `Y`: R then F₀ at every `D` case, down to the
 boundary `P·X′`; each unused arm is an untouched stored-cell call. -/
-theorem build_back (q : Qc) (o : Side) (X' : Env k) : ∀ (Y : Env k) {m : Tm},
-    IRed (P (6 * k) ⬝ X'.tm) m → Cert μ M.clauses m (.flag (.go q o)) →
-    ∃ t, IRed (Y.tm ⬝ X'.tm) t ∧ Cert μ M.clauses t (.flag (.back q o)) := by
+theorem build_back {Q : Fl k Qc → Clause (Fl k Qc) → Tm → Prop} (hQ : BdOnly Q) (q : Qc)
+    (o : Side) (X' : Env k) : ∀ (Y : Env k) {m : Tm},
+    IRed (P (6 * k) ⬝ X'.tm) m → Cert μ M.clauses Q m (.flag (.back q o)) →
+    ∃ t, IRed (Y.tm ⬝ X'.tm) t ∧ Cert μ M.clauses Q t (.flag (.back q o)) := by
   intro Y
   induction Y with
   | base =>
     intro m hm he
-    cases he with
-    | flag hc hcl => exact ⟨m, hm, .flag (List.mem_append_left _ hc) hcl⟩
+    exact ⟨m, hm, he⟩
   | cons U e j V ihU _ =>
     intro m hm he
     obtain ⟨t₁, ht1, hh1⟩ := ihU hm he
@@ -320,19 +340,20 @@ theorem build_back (q : Qc) (o : Side) (X' : Env k) : ∀ (Y : Env k) {m : Tm},
       (lemma1_sealed (.two U.tm_normal hC) X'.tm_normal (by simp [sealed_inQ _ U.tm_sealed])
         X'.tm_inQ) ht2 hh2
     exact ⟨t₃, ht3, .flag (c := .R (f0 (.flag (.back q o))))
-      (List.mem_append_right _ (List.mem_singleton.mpr rfl)) hh3⟩
+      (List.mem_append_right _ (List.mem_singleton.mpr rfl)) (hQ _ _ _ (by simp)) hh3⟩
 
 /-- `Next = R(f₀(Back(q′,o′)))` at `G·Z`, `Z = ⟨V,T⟩`: the exit from `G`, the fork `Z·D(Z)`
 with the call `T·D(Z)` left untouched, then `Back` from `V` to the new boundary. -/
-theorem build_next (q' : Qc) (o' : Side) (V X' : Env k) {T m : Tm} (hT : NPair T)
+theorem build_next {Q : Fl k Qc → Clause (Fl k Qc) → Tm → Prop} (hQ : BdOnly Q) (q' : Qc)
+    (o' : Side) (V X' : Env k) {T m : Tm} (hT : NPair T)
     (hs : isSealed T = true) (hX' : X'.tm = D (pr V.tm T))
     (hm : IRed (P (6 * k) ⬝ X'.tm) m)
-    (he : Cert μ M.clauses m (.flag (.go q' o'))) :
-    ∃ t, IRed (G ⬝ pr V.tm T) t ∧ Cert μ M.clauses t (.R (f0 (.flag (.back q' o')))) := by
+    (he : Cert μ M.clauses Q m (.flag (.back q' o'))) :
+    ∃ t, IRed (G ⬝ pr V.tm T) t ∧ Cert μ M.clauses Q t (.R (f0 (.flag (.back q' o')))) := by
   have hTn := hT.normal
   have hZ : Normal (pr V.tm T) := .two V.tm_normal hTn
   have hDZ : Normal (D (pr V.tm T)) := .two .leaf hZ
-  obtain ⟨t₁, ht1, hh1⟩ := build_back (μ := μ) M q' o' X' V hm he
+  obtain ⟨t₁, ht1, hh1⟩ := build_back (μ := μ) M hQ q' o' X' V hm he
   rw [hX'] at ht1
   obtain ⟨t₂, ht2, hh2⟩ := build_fork_left (μ := μ) (cl := M.clauses) V.tm_normal hTn hDZ
     (V.fails_call hDZ (by simp)) (lemma1_sealed hTn hDZ hs (by simp)) (uf_call μ hT hDZ)
@@ -340,15 +361,16 @@ theorem build_next (q' : Qc) (o' : Side) (V X' : Env k) {T m : Tm} (hT : NPair T
   exact build_G hZ (by simp) ht2 hh2
 
 /-- **The search**, constructively: if the search result `Y.find d` passes the pointer and
-write checks and the next boundary has an accepted innermost reduct, then `Y·W` has an
-innermost reduct on which `Seekᵢ(d)` holds. -/
-theorem build_seek (q : Qc) (o : Side) (X : Env k) (i : Tag k) : ∀ (Y : Env k) (d : Ptr)
+write checks and `Back` of the successor control is certified at an innermost reduct of the
+next boundary, then `Y·W` has an innermost reduct on which `Seekᵢ(d)` is certified. -/
+theorem build_seek {Q : Fl k Qc → Clause (Fl k Qc) → Tm → Prop} (hQ : BdOnly Q) (q : Qc)
+    (o : Side) (X : Env k) (i : Tag k) : ∀ (Y : Env k) (d : Ptr)
     {m : Tm}, (Y.find d).ptrOK i.other →
     (M.delta q ((Y.find d).read M.blank)).1 = i.sym →
     IRed (P (6 * k) ⬝ (X.cross i (Y.find d)).tm) m →
-    Cert μ M.clauses m
-      (.flag (.go (M.delta q ((Y.find d).read M.blank)).2 (M.pop q).opp)) →
-    ∃ t, IRed (Y.tm ⬝ cellM i.idx X.tm) t ∧ Cert μ M.clauses t (.flag (.seek q o i d)) := by
+    Cert μ M.clauses Q m
+      (.flag (.back (M.delta q ((Y.find d).read M.blank)).2 (M.pop q).opp)) →
+    ∃ t, IRed (Y.tm ⬝ cellM i.idx X.tm) t ∧ Cert μ M.clauses Q t (.flag (.seek q o i d)) := by
   have hWp : NPair (cellM i.idx X.tm) := cellM_pair _ X.tm_normal
   have hW := hWp.normal
   have hDWp : NPair (D (cellM i.idx X.tm)) := D_pair hW
@@ -360,7 +382,7 @@ theorem build_seek (q : Qc) (o : Side) (X : Env k) (i : Tag k) : ∀ (Y : Env k)
     have hw' : (M.delta q M.blank).1 = i.sym := hw
     -- the restart from `G·⟨X,D(W)⟩`
     obtain ⟨t₁, ht1, hh1⟩ :=
-      build_next (μ := μ) M _ _ X (.cons X true i X) hDWp (by simp) rfl hm he
+      build_next (μ := μ) M hQ _ _ X (.cons X true i X) hDWp (by simp) rfl hm he
     -- the offered cell `W·D(W)`
     obtain ⟨t₂, ht2, hh2⟩ := build_cell (μ := μ) (cl := M.clauses) false i.idx X.tm_normal
       hDWp.normal (by simp) (vf_cell_arm μ X.tm_pair hDWp (.inl (first_pr .leaf hW))) ht1 hh1
@@ -371,7 +393,8 @@ theorem build_seek (q : Qc) (o : Side) (X : Env k) (i : Tag k) : ∀ (Y : Env k)
     obtain ⟨t₄, ht4, hh4⟩ := build_fork_left (μ := μ) (cl := M.clauses) G_normal
       (menu_normal _ _) hW (fails_G hW (cellM_sealed _ _)) (fails_menu 0 _ hW (cellM_inQ _ _))
       (uf_call μ (menu_pair _ _) hW) ht3 hh3
-    refine ⟨t₄, ht4, .flag (c := .F (.R (cellEx i.idx (M.nextEx q M.blank))) .u) ?_ hh4⟩
+    refine ⟨t₄, ht4, .flag (c := .F (.R (cellEx i.idx (M.nextEx q M.blank))) .u) ?_
+      (hQ _ _ _ (by simp)) hh4⟩
     simp [Machine.clauses, hE, hw']
   | cons U e j V ihU _ =>
     intro d m hptr hw hm he
@@ -385,41 +408,75 @@ theorem build_seek (q : Qc) (o : Side) (X : Env k) (i : Tag k) : ∀ (Y : Env k)
         (cellM_inQ _ _)
     -- it suffices to build the fork `A·W` below the R of `D(A)·W`
     suffices hfork : ∃ t, IRed (pr U.tm (Env.cellTm e j V) ⬝ cellM i.idx X.tm) t ∧
-        Cert μ M.clauses t (.flag (.fork q o i d)) by
+        Cert μ M.clauses Q t (.flag (.fork q o i d)) by
       obtain ⟨t₁, ht1, hh1⟩ := hfork
       obtain ⟨t₂, ht2, hh2⟩ :=
         build_D (μ := μ) (cl := M.clauses) (.two U.tm_normal hC) hW hfA ht1 hh1
-      exact ⟨t₂, ht2, .flag (c := .R (.flag (.fork q o i d))) (by simp [Machine.clauses]) hh2⟩
+      exact ⟨t₂, ht2, .flag (c := .R (.flag (.fork q o i d))) (by simp [Machine.clauses])
+        (hQ _ _ _ (by simp)) hh2⟩
     cases d with
     | E =>
       obtain ⟨t₁, ht1, hh1⟩ := ihU .E hptr hw hm he
       obtain ⟨t₂, ht2, hh2⟩ := build_fork_left (μ := μ) (cl := M.clauses) U.tm_normal hC hW
         hfU hfC (uf_call μ hCp hW) ht1 hh1
       exact ⟨t₂, ht2, .flag (c := .F (.flag (.seek q o i .E)) .u) (by simp [Machine.clauses])
-        hh2⟩
+        (hQ _ _ _ (by simp)) hh2⟩
     | L =>
       -- develop the left search, and independently the right tag test to its terminal fork
       obtain ⟨t₁, ht1, hh1⟩ := ihU j.other hptr hw hm he
-      obtain ⟨t₂, ht2, hh2⟩ := build_cell (μ := μ) (cl := M.clauses) (e := .u) e j.idx
+      obtain ⟨t₂, ht2, hh2⟩ := build_cell (μ := μ) (cl := M.clauses) (Q := Q) (e := .u) e j.idx
         V.tm_normal hW (cellM_sealed _ _)
         (vf_cell_arm μ V.tm_pair hWp (.inr (first_cellM _ X.tm_normal))) .refl
         (.u (uf_call μ G_pair (.two V.tm_normal hW)))
       refine ⟨t₁ ⬝ t₂, .head (.root U.tm_normal hC hW) (IRed.app ht1 ht2),
         .flag (c := .F (.flag (.seek q o i j.other)) (cellEx j.idx .u)) ?_
-          (.F (hfU.ired ht1) (hfC.ired ht2) hh1 hh2)⟩
+          (hQ _ _ _ (by simp)) (.F (hfU.ired ht1) (hfC.ired ht2) hh1 hh2)⟩
       simp only [Machine.clauses, List.mem_map]
       exact ⟨j, mem_allTags j, rfl⟩
     | R =>
-      obtain ⟨t₁, ht1, hh1⟩ := build_next (μ := μ) M _ _ V (.cons V false i X) hWp
+      obtain ⟨t₁, ht1, hh1⟩ := build_next (μ := μ) M hQ _ _ V (.cons V false i X) hWp
         (cellM_sealed _ _) rfl hm he
       obtain ⟨t₂, ht2, hh2⟩ := build_cell (μ := μ) (cl := M.clauses) e j.idx V.tm_normal hW
         (cellM_sealed _ _) (vf_cell_arm μ V.tm_pair hWp (.inr (first_cellM _ X.tm_normal)))
         ht1 hh1
       obtain ⟨t₃, ht3, hh3⟩ := build_fork_right (μ := μ) (cl := M.clauses) U.tm_normal hC hW
         hfU hfC (uf_call μ U.tm_pair hW) ht2 hh2
-      refine ⟨t₃, ht3, .flag (c := .F .u (cellEx j.idx (M.nextEx q j.sym))) ?_ hh3⟩
+      refine ⟨t₃, ht3, .flag (c := .F .u (cellEx j.idx (M.nextEx q j.sym))) ?_
+        (hQ _ _ _ (by simp [cellEx])) hh3⟩
       simp only [Machine.clauses, List.mem_map, List.mem_filter, decide_eq_true_eq]
       exact ⟨j, ⟨mem_allTags j, hptr.symm, hw⟩, rfl⟩
+
+/-- **One certified crossing**, constructively: from a certified `Back` of the successor
+control at an innermost reduct of the next boundary `P·X′`, an innermost reduct of `P·X` on
+which `Go(q,o)` is certified. -/
+theorem build_cross {Q : Fl k Qc → Clause (Fl k Qc) → Tm → Prop} (hQ : BdOnly Q) (q : Qc)
+    (o : Side) (X : Env k) (hq : M.halts q = false) {m : Tm}
+    (hm : IRed (P (6 * k) ⬝ (X.cross (M.entry q o X) (X.find (M.d0 q o).toPtr)).tm) m)
+    (he : Cert μ M.clauses Q m
+      (.flag (.back (M.delta q ((X.find (M.d0 q o).toPtr).read M.blank)).2 (M.pop q).opp))) :
+    ∃ t, IRed (P (6 * k) ⬝ X.tm) t ∧ Cert μ M.clauses Q t (.flag (.go q o)) := by
+  have hi : (M.entry q o X).tail ≠ M.d0 q o := Side.opp_ne _
+  have hptr : (X.find (M.d0 q o).toPtr).ptrOK (M.entry q o X).other := Found.ptrOK_ptr _
+  have hw : (M.delta q ((X.find (M.d0 q o).toPtr).read M.blank)).1 = (M.entry q o X).sym :=
+    rfl
+  have hW : Normal (cellM (M.entry q o X).idx X.tm) := cellM_normal _ X.tm_normal
+  obtain ⟨t₁, ht1, hh1⟩ :=
+    build_seek (μ := μ) M hQ q o X (M.entry q o X) X (M.d0 q o).toPtr hptr hw hm he
+  obtain ⟨t₂, ht2, hh2⟩ := build_K (μ := μ) (cl := M.clauses) (M.entry q o X).idx X.tm_pair
+    X.tm_sealed (X.fails_call hW (cellM_inQ _ _)) ht1 hh1
+  obtain ⟨t₃, ht3, hh3⟩ := build_menu (μ := μ) (cl := M.clauses) (6 * k) 0
+    (M.entry q o X).idx (M.entry q o X).idx_lt X.tm_normal X.tm_inQ
+    (by rw [Nat.zero_add]; exact ht2) hh2
+  obtain ⟨t₄, ht4, hh4⟩ := build_fork_right (μ := μ) (cl := M.clauses) G_normal
+    (menu_normal _ _) X.tm_normal (fails_G X.tm_normal X.tm_sealed)
+    (fails_menu 0 _ X.tm_normal X.tm_inQ) (uf_call μ G_pair X.tm_normal) ht3 hh3
+  refine ⟨t₄, ht4, .flag (c := .F .u (pathEx (route (6 * k) (M.entry q o X).idx)
+    (f0 (.R (.L (.flag (.seek q o (M.entry q o X) (M.d0 q o).toPtr))))))) ?_
+    (hQ _ _ _ (by simp [pathEx_f0_ne_u])) hh4⟩
+  show _ ∈ M.goClauses q o
+  simp only [Machine.goClauses, hq, Bool.false_eq_true, ite_false, List.mem_map,
+    List.mem_filter, decide_eq_true_eq]
+  exact ⟨M.entry q o X, ⟨mem_allTags _, hi⟩, rfl⟩
 
 /-! ### Existence of witnesses -/
 
@@ -428,7 +485,7 @@ halts from the configuration represented by `q`, `o`, `X`, then `P·X` has an in
 on which `Go(q,o)` holds. -/
 theorem complete_go (μ : Mode) {c : Cfg k Qc} (h : M.HaltsFrom c) : ∀ (q : Qc) (o : Side)
     (X : Env k), c = cfgOf q o X →
-    ∃ t, IRed (P (6 * k) ⬝ X.tm) t ∧ Cert μ M.clauses t (.flag (.go q o)) := by
+    ∃ t, IRed (P (6 * k) ⬝ X.tm) t ∧ Cert μ M.clauses NoQ t (.flag (.go q o)) := by
   induction h with
   | halt hq =>
     intro q o X hc
@@ -437,7 +494,7 @@ theorem complete_go (μ : Mode) {c : Cfg k Qc} (h : M.HaltsFrom c) : ∀ (q : Qc
     -- at the last boundary contract `P·X` once and leave both arms unopened
     refine ⟨G ⬝ X.tm ⬝ (menu 0 (6 * k) ⬝ X.tm),
       .single (.root G_normal (menu_normal _ _) X.tm_normal),
-      .flag (c := .F .u .u) ?_ (.F (fails_G X.tm_normal X.tm_sealed)
+      .flag (c := .F .u .u) ?_ trivial (.F (fails_G X.tm_normal X.tm_sealed)
         (fails_menu 0 _ X.tm_normal X.tm_inQ) (.u (uf_call μ G_pair X.tm_normal))
         (.u (uf_call μ (menu_pair _ _) X.tm_normal)))⟩
     show _ ∈ M.goClauses q o
@@ -451,23 +508,12 @@ theorem complete_go (μ : Mode) {c : Cfg k Qc} (h : M.HaltsFrom c) : ∀ (q : Qc
     have hw : (M.delta q ((X.find (M.d0 q o).toPtr).read M.blank)).1 = (M.entry q o X).sym :=
       rfl
     obtain ⟨m, hm, he⟩ := ih _ _ _ (cross_cfg M q o X _ hi hptr hw).symm
-    have hW : Normal (cellM (M.entry q o X).idx X.tm) := cellM_normal _ X.tm_normal
-    obtain ⟨t₁, ht1, hh1⟩ :=
-      build_seek (μ := μ) M q o X (M.entry q o X) X (M.d0 q o).toPtr hptr hw hm he
-    obtain ⟨t₂, ht2, hh2⟩ := build_K (μ := μ) (cl := M.clauses) (M.entry q o X).idx X.tm_pair
-      X.tm_sealed (X.fails_call hW (cellM_inQ _ _)) ht1 hh1
-    obtain ⟨t₃, ht3, hh3⟩ := build_menu (μ := μ) (cl := M.clauses) (6 * k) 0
-      (M.entry q o X).idx (M.entry q o X).idx_lt X.tm_normal X.tm_inQ
-      (by rw [Nat.zero_add]; exact ht2) hh2
-    obtain ⟨t₄, ht4, hh4⟩ := build_fork_right (μ := μ) (cl := M.clauses) G_normal
-      (menu_normal _ _) X.tm_normal (fails_G X.tm_normal X.tm_sealed)
-      (fails_menu 0 _ X.tm_normal X.tm_inQ) (uf_call μ G_pair X.tm_normal) ht3 hh3
-    refine ⟨t₄, ht4, .flag (c := .F .u (pathEx (route (6 * k) (M.entry q o X).idx)
-      (f0 (.R (.L (.flag (.seek q o (M.entry q o X) (M.d0 q o).toPtr))))))) ?_ hh4⟩
-    show _ ∈ M.goClauses q o
-    simp only [Machine.goClauses, hq, Bool.false_eq_true, ite_false, List.mem_map,
-      List.mem_filter, decide_eq_true_eq]
-    exact ⟨M.entry q o X, ⟨mem_allTags _, hi⟩, rfl⟩
+    -- the certified `Go` of the successor control is also a certified `Back`
+    have he' : Cert μ M.clauses NoQ m
+        (.flag (.back (M.delta q ((X.find (M.d0 q o).toPtr).read M.blank)).2 (M.pop q).opp)) := by
+      cases he with
+      | flag hc _ hcl => exact .flag (List.mem_append_left _ hc) trivial hcl
+    exact build_cross M bdOnly_noQ q o X hq hm he'
 
 /-- **Existence of witnesses** (Section 7.5): if the machine halts on `w`, some finite
 innermost reduct of the start term `E(w)` is accepted, by H (`μ = .plain`) and by H⁺
@@ -483,6 +529,6 @@ theorem complete (μ : Mode) (q0 : Qc) (w : List (Fin k)) (h : M.HaltsFrom ⟨q0
 theorem complete_permanent (q0 : Qc) (w : List (Fin k)) (h : M.HaltsFrom ⟨q0, [], w⟩) :
     ∃ t, IRed (encode w) t ∧ ∀ t', IRed t t' → M.accepts .plain q0 t' = true := by
   obtain ⟨t, ht, hh⟩ := complete_go M .plain h q0 .R (encodeEnv w) (cfgOf_encode q0 w).symm
-  exact ⟨t, ht, fun t' ht' => (hh.ired ht').holds⟩
+  exact ⟨t, ht, fun t' ht' => (hh.ired (fun _ _ _ _ h _ => h) ht').holds⟩
 
 end STape

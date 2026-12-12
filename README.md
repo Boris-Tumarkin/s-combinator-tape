@@ -13,18 +13,23 @@ some iterate of E(w) under plain parallel innermost reduction lies in H (Theorem
 for every fair innermost order). No controller chooses the reduction steps. A guarded test H+ gives
 the same equivalence over all reducts in any order (Theorem 2).
 
-**Status.** Not peer reviewed. Machine-checked in Lean 4 (folder lean): Theorem 2 as stated, and
-the halting part of Theorem 1 (no false positive on any finite innermost reduct; on every fair
-innermost schedule and on the parallel ticks a halting run is detected and stays detected), with
-all the lemmas, the soundness of both detectors and their regularity. Not formalized: the output
-reading of Theorem 1 (the decoded trace and the output word), the bound on parallel time, the
-existence of a universal Turing machine, and Sections 6, 7.6 and 8. Section 8 of the paper and
-lean/README.md state the exact limits. Every check reported in the paper can be run again with the
-programs here. Releases are frozen versions; later fixes get a new version number and a list of
-changes.
+**Status.** Not peer reviewed. Machine-checked in Lean 4 (folder lean): Theorem 2 as stated, the
+halting part of Theorem 1 (no false positive on any finite innermost reduct; on every fair
+innermost schedule and on the parallel ticks a halting run is detected and stays detected), and
+the output part of Theorem 1 for the output reader defined in Appendix A of the paper (the decoded
+trace is a prefix of the machine's trace, it only grows, every finite prefix is eventually decoded,
+and on halting it is the whole trace), with all the lemmas, the soundness of both detectors and
+their regularity. Not formalized: that the regular test is effectively constructible, that the
+output reader as a whole is a finite-state device, the bound on parallel time, the existence of a
+universal Turing machine, and Sections 6, 7.6 and 8. Section 8 of the paper and lean/README.md
+state the exact limits. Every check reported in the paper can be run again with the programs here.
+Releases are frozen versions; later fixes get a new version number and a list of changes.
 
 **Versions.** v1.0 (12 December 2026): first version. v1.1 (12 December 2026): adds the Lean 4
-check listed under Status; the mathematical text is unchanged.
+check of Theorem 2 and of the halting part of Theorem 1. v1.2 (12 December 2026): the Lean check
+now also covers the output part of Theorem 1 and the existence of a fair schedule; the paper gets
+Appendix A, which states the output reader as a definition, and Section 8 is updated. The Abstract
+and Sections 1 to 7 are unchanged in all three versions.
 
 **Licence.** Programs: MIT (see LICENSE). Paper (Proof.md, Proof.html, Proof.pdf): CC BY 4.0,
 <https://creativecommons.org/licenses/by/4.0/>.
@@ -53,7 +58,7 @@ No other library is used.
     lake build
     lake env lean STape/Audit.lean
 
-`lake build` ends with `Build completed successfully (50 jobs)`, in under two minutes. The second
+`lake build` ends with `Build completed successfully (68 jobs)`, in under two minutes. The second
 command prints the axioms behind each main theorem: only propext, Classical.choice and Quot.sound
 appear. The two final statements, in lean/STape/Theorems.lean:
 
@@ -63,6 +68,9 @@ appear. The two final statements, in lean/STape/Theorems.lean:
 
     theorem TM.theorem1_ticks (q0 : Q) (w : List (Fin k)) :
         T.HaltsOn q0 w ↔ ∃ n, T.H q0 (ticks n (encode w))
+
+The output part of Theorem 1 is TM.output_assertions in lean/STape/Mono.lean, with
+TM.output_at_halt in lean/STape/Whole.lean.
 
 | File | Paper | Main theorems |
 |---|---|---|
@@ -89,17 +97,30 @@ appear. The two final statements, in lean/STape/Theorems.lean:
 | lean/STape/Fair.lean | Fair innermost schedules; a fair schedule and the parallel ticks overtake every innermost reduct | IRun.cofinal, ticks_cofinal |
 | lean/STape/Regular.lean | Bottom-up tree automata with Boolean flags; both detectors are regular | Machine.accepts_regular |
 | lean/STape/Theorems.lean | Theorem 1 (halting part) and Theorem 2 | TM.theorem1_halting, TM.theorem1_ticks, TM.theorem2, TM.theorem2_statement |
-| lean/STape/Audit.lean | Prints the axioms of 81 main theorems | |
+| lean/STape/FairExists.lean | A fair innermost schedule from E(w) exists | fair_exists, TM.theorem1_fair_nonvacuous |
+| lean/STape/Path.lean | Appendix A.2: subtrees at an address, tracked derivations, the top-down walk | walk, Der.to_holds |
+| lean/STape/PathSound.lean | Section 5, Output: all successful alternatives give the same crossing | der_cross |
+| lean/STape/Reader.lean | Appendix A.1 and A.3: the one-crossing detector and the reader; prefix; every finite prefix is decoded on some innermost reduct and stays decoded | Machine.once, Machine.read, Machine.walk_cross, Machine.read_prefix, Machine.read_complete |
+| lean/STape/Output.lean | Theorem 1, output part, for a Turing machine: the trace, first crossings, the decoded trace | TM.output_prefix, TM.output_fair, TM.output_ticks, TM.output_halting, TM.theorem1_output |
+| lean/STape/Whole.lean | On every innermost reduct in H the decoded trace is the whole trace; every flag of the reader is regular | TM.output_at_halt, Machine.once_flag_regular |
+| lean/STape/Mono.lean | Appendix A.4: every test the reader uses is permanent; monotonicity; the four statements in one | Machine.read_mono, TM.decode_mono, TM.output_assertions |
+| lean/STape/Fuel.lean | The reader is one function of the tree: a crossing goes to a smaller node | Machine.walk_go_back_size, Machine.read_eq_fuel |
+| lean/STape/OutputCheck.lean | Runs of the reader on parallel ticks of three small machines | (`#eval` checks) |
+| lean/STape/Audit.lean | Prints the axioms of 144 main theorems | |
 
 lean/README.md has the full table of statements, every difference between a Lean statement and the
 wording of the paper, and the recorded outputs (build-output.txt, audit-output.txt).
 
-Limits of the Lean check. The output reading of Theorem 1 is not formalized: the paper describes
-the output reader in one paragraph, without the definitions a formal statement needs. Also not
-formalized: the bound on parallel time, the existence of a universal Turing machine (the Lean
-theorems hold for every machine), the equivalence of the two-stack tape with a tape indexed by
-integers, and Sections 6, 7.6 and 8. That the Lean detectors agree with the Python and Wolfram
-Language detectors on every tree is not proved; the build compares their flag and clause counts.
+Limits of the Lean check. The paper describes the output reader in one paragraph of Section 5 and
+does not define it there. The Lean files define a reader, Appendix A of the paper states that
+definition, and the output statements are proved for it; that the reader as a whole is a
+finite-state device is not formalized (each of its named flags Go, Back, Seek and Fork is proved
+regular). Also not
+formalized: that the regular test is effectively constructible, the bound on parallel time, the
+existence of a universal Turing machine (the Lean theorems hold for every machine), the
+equivalence of the two-stack tape with a tape indexed by integers, and Sections 6, 7.6 and 8. That
+the Lean detectors and reader agree with the Python and Wolfram Language ones on every tree is not
+proved; the build compares the flag and clause counts of the detectors.
 
 ## Wolfram Language
 

@@ -14,9 +14,8 @@ What is proved here (see README.md for the exact list of differences from the pa
   `TM.theorem1_halting`.
 * Theorem 2: `TM.theorem2` and the summary `TM.theorem2_statement`.
 
-Not formalized: the output reading of Theorem 1 and the statement that the decoded trace of
-transitions is a prefix of the machine's trace (only its consequence for the halt test is
-proved), and the recursively-enumerable-completeness corollaries for a universal machine.
+The output part of Theorem 1 is in Reader.lean and Output.lean, for a reader defined there.
+Not formalized: the recursively-enumerable-completeness corollaries for a universal machine.
 -/
 import STape.TM
 import STape.Fair
