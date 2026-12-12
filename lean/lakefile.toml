@@ -1,0 +1,5 @@
+name = "stape"
+defaultTargets = ["STape"]
+
+[[lean_lib]]
+name = "STape"
