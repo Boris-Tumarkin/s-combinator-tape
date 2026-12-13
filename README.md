@@ -1,7 +1,58 @@
-# A tape in pure S reduction
+# Universal computation in pure S: two machine-checked results
 
 Proposed solution to the [Wolfram S Combinator Challenge](https://www.combinatorprize.org/).
-Author: Boris Tumarkin. 12 December 2026.
+Author: Boris Tumarkin. Two papers, submitted to the prize on 12 and on 13 December 2026.
+Not peer reviewed. Both papers were prepared with two AI systems; each paper states who did what.
+
+The only rule is `S x y z -> x z (y z)`. Terms are built from S and application alone.
+
+## 1. Main result: exact computation under innermost reduction
+
+Paper: [Emulation.pdf](Emulation.pdf) (version 2.0, 13 December 2026; also Emulation.html,
+Emulation.md). Folder: [supplement-2](supplement-2/README.md).
+
+For every deterministic Turing machine T and every input x there is a closed S term, computable
+and, for a fixed machine, of size linear in the input, such that under innermost reduction:
+
+* one fixed pattern D with two holes occurs as a subtree of some tree of the run exactly when T
+  halts on x;
+* one fixed computable reader returns, from that tree, the exact halted state and tape, and never
+  returns anything else.
+
+This holds for the parallel innermost tick and for every fair innermost order. The pattern and
+the reader do not contain the rules of the machine, and no controller chooses the reduction
+steps: the program is in the term. With a universal Turing machine as T, one encoding, one
+stopping test and one reader compute every computable function.
+
+Machine-checked in Lean 4.36.0: theorem `G3.TapeSource.emulation` in
+[supplement-2/lean-g3/G3/Emulation.lean](supplement-2/lean-g3/G3/Emulation.lean). No `sorry`, the
+three standard axioms only, replayed in a fresh kernel with `leanchecker --fresh`.
+
+Limits: innermost reduction only. The terms are very large. The existence of a universal Turing
+machine is the textbook theorem and is not formalized. The running-time arguments are written
+arguments.
+
+## 2. Complementary result: reduction in any order
+
+Paper: [Proof.pdf](Proof.pdf) (version 1.3, 12 December 2026), Theorem 2.
+
+With a linear-size encoding E of words into closed S terms and one fixed regular tree language
+H+: a fixed universal Turing machine halts on w exactly when some reduct of E(w), under S
+contractions in any order, lies in H+. No finite reduction in any order gives a false positive.
+
+Machine-checked in Lean 4: theorem `TM.theorem2` in
+[lean/STape/Theorems.lean](lean/STape/Theorems.lean). A Wolfram Language package
+([wolfram/STape.wl](wolfram/STape.wl)) runs the construction; its 68 checks pass in Wolfram
+Language 15.0.0.
+
+Limits: the statement is about existence. An infinite reduction can avoid the accepted trees.
+The rules of the universal machine are part of the test H+; the program and its input are in
+the term.
+
+Theorem 1 of the same paper is the statement for innermost reduction with such a regular test.
+The main result above replaces that test by the fixed pattern and adds the exact output.
+
+## The first paper: A tape in pure S reduction (version 1.3)
 
 Read [Proof.pdf](Proof.pdf) (or Proof.html, Proof.md: the same paper). Section 8 of the paper states
 who did what.
@@ -35,7 +86,9 @@ are unchanged in all four versions. On 13 December 2026 the folder supplement-2 
 the same day its second edition with a Lean 4 proof of the halting equivalence, and then its
 third edition with a Lean 4 proof of exact input-output emulation of Turing machines; the paper,
 the Lean files in the folder lean and the folder supplement were not changed, and the paper is
-still version 1.3.
+still version 1.3. Also on 13 December 2026 the second paper, Emulation.pdf (version 2.0), was
+added: it is the text of supplement-2/Paper.md with a title block, a section on authorship and
+checks, and the notes of supplement-2 as appendices.
 
 **Supplement.** The folder [supplement](supplement/README.md) holds further results that the paper
 does not depend on and that are not machine-checked: the program of the machine inside the term
@@ -56,18 +109,20 @@ builds with Lean 4.36.0 without `sorry` and uses only the three standard axioms.
 proof: the existence of a universal Turing machine (the textbook theorem, needed for "one term
 scheme computes every computable function"), the running-time arguments, and the Python
 programs. The trees are very large and nothing is asserted for other reduction orders. No human
-expert has reviewed it. The text of the result is supplement-2/Paper.md. The README of the
+expert has reviewed it. The paper for this result is Emulation.pdf; its Sections 1 to 9 are
+supplement-2/Paper.md. The README of the
 folder gives the audit of the Lean project, the limits, and the adversarial tests of the first
 edition. The paper of version 1.3 does not depend on it.
 
-**Licence.** Programs: MIT (see LICENSE). Paper (Proof.md, Proof.html, Proof.pdf) and the notes of
-the two supplements: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>.
+**Licence.** Programs: MIT (see LICENSE). Papers (Proof.md, Proof.html, Proof.pdf, Emulation.md,
+Emulation.html, Emulation.pdf) and the notes of the two supplements: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| Proof.pdf, Proof.html, Proof.md | The paper |
+| Emulation.pdf, Emulation.html, Emulation.md | The second paper (version 2.0): the main result |
+| Proof.pdf, Proof.html, Proof.md | The first paper (version 1.3) |
 | wolfram/STape.wl | Wolfram Language package for the whole pipeline |
 | wolfram/run_selftest.wls | Runs the 68 checks of the package |
 | wolfram/selftest-output.txt | Output of that run in Wolfram Language 15.0.0 |

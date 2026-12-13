@@ -1,7 +1,8 @@
 # Supplement 2: exact computation in pure S with a fixed two-hole pattern
 
 This folder holds a paper ([`Paper.md`](Paper.md)), the written construction behind it, its
-programs and a Lean 4 proof. The result: pure S, under innermost reduction, computes the exact
+programs and a Lean 4 proof. The full paper, with a section on authorship and checks and with
+the construction as appendices, is [`../Emulation.pdf`](../Emulation.pdf). The result: pure S, under innermost reduction, computes the exact
 output of every deterministic Turing machine, with one fixed pattern as the stopping test and
 one fixed reader. The earlier paper [`../Proof.md`](../Proof.md) (version 1.3) and the first
 supplement [`../supplement`](../supplement/README.md) do not depend on this folder and are
