@@ -11,8 +11,9 @@ import G3.RouteStart
 import G3.LaunchCatalog
 import G3.Payload
 import G3.Halting
+import G3.Emulation
 
-/- Main result in G3.Halting. Additional facts on the operand trees. -/
+/- Main results in G3.Emulation and G3.Halting. Additional facts on the operand trees. -/
 namespace G3.Supply
 open STape STape.Tm
 

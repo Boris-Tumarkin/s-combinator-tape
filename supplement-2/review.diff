@@ -306,32 +306,30 @@
 +so the tick sequence encounters the same observation.
 --- a/crossing/README.md
 +++ b/crossing/README.md
-@@ -1,8 +1,22 @@
+@@ -1,8 +1,20 @@
  # G3 · A local observation of halting in pure S
  
 -This separate research note gives a proposed proof, a compiler and reproducible checks. The earlier manuscripts and Revision 4 are unchanged.
-+**Lean has checked the fixed-pattern halting equivalence.** The theorem
++The [main paper](../Paper.md) gives the deterministic emulation theorem. [Emulation.lean](../lean-g3/G3/Emulation.lean) proves exact output for two-way tape machines. This chapter introduces the underlying stack reduction and lists the construction appendices.
+ 
+-**Claim.** For one fixed binary pattern with two unrestricted holes, it is undecidable whether any innermost history of a closed S tree ever contains the pattern. When the encoded machine halts, every fair innermost schedule encounters the pattern, including parallel ticks. A fixed walk from that occurrence recovers the output. A stronger version reports top-of-stack transitions, with the old and new stacks, by designated tagged calls.
++**Fixed-pattern halting.** The theorem
 +`G3.Encoding.fixed_pattern` in [Halting.lean](../lean-g3/G3/Halting.lean)
 +quantifies the machine and its input. It proves that the initial
 +pure S tree has just one redex and that halting is equivalent to
 +a hit on some individual innermost history, on every fair
 +innermost schedule and on some parallel tick. The usual undecidability
 +of two-stack halting gives the undecidability consequence.
- 
--**Claim.** For one fixed binary pattern with two unrestricted holes, it is undecidable whether any innermost history of a closed S tree ever contains the pattern. When the encoded machine halts, every fair innermost schedule encounters the pattern, including parallel ticks. A fixed walk from that occurrence recovers the output. A stronger version reports top-of-stack transitions, with the old and new stacks, by designated tagged calls.
++
 +[Verification report](../lean-g3/README.md) · [Changes by review item](../CHANGES.md) · [Small literal run](../small-run/README.md) · [One transition to halt](../one-step/README.md)
 +
 +**Review item 12.** Two independently selected fields can give a false success at the sign level. [Supply §5.5](../paired/Supply.md) records exactly which field survives a payment. [Trace §3](Trace.md) shows how that record forces the earlier comparison. [FullPayment.lean](../lean-g3/G3/FullPayment.lean) proves the artificial success and enforces the three possible sources of a paired exit. The [targeted test](../origin_test.py) reproduces the issue at three sizes.
 +
-+The formal proof also identifies the reachable event tags and
-+decodes the rows used in the proof. The stronger address walk
-+in Theorem §5 is a separate manuscript claim. Linking an arbitrary
-+individual match's two holes to that decoded row is still outside
-+the formal verification.
++[RunOutput](../lean-g3/G3/RunOutput.lean) recovers the old and next stack configurations from the actual left hole of each matching subtree. The executable [walk](../lean-g3/G3/ExactWalk.lean) handles inert wrappers. The final reader is independent of the input width. The timestamps for the separate full trace use that width.
  
  Use the single rule S x y z → (x z)(y z) on normal operands. Write P(x,y)=S x y, [x]=S x and Tᵢ for S with i brackets. The halt test is just a search for this subtree.
  
-@@ -36,4 +50,11 @@
+@@ -36,4 +48,11 @@
  
      python -B reproduce.py
  
@@ -342,7 +340,7 @@
 +table and shorter locks. The large universal encoding is checked
 +by proof. The full-scale Python fixtures remain compressed.
 +
-+This is a separate review edition. The earlier archive and Revision 4
++This is a separate emulation edition. The earlier archive and Revision 4
 +are unchanged.
 --- a/crossing/Theorem.md
 +++ b/crossing/Theorem.md
@@ -356,7 +354,7 @@
  
  There is a stronger statement about top-of-stack operations. It uses the same encoding with additional distinct tags for nonhalting instructions. A designated event is a literal enabled S call with the displayed shape, changing only the tower index 10 to the tag of the event. Each such call carries the true current stacks and their actual successor at the represented step. It is impossible to expose a designated call reporting a wrong top for that step. Conversely every step, including the stop if any, has such a call on every fair schedule. Several copies and an arbitrary order of discovery are allowed. See §5 for the operational scope.
 +
-+**Scope of the Lean proof.** [G3.Encoding.fixed_pattern](../lean-g3/G3/Halting.lean) proves the four equivalent conditions and uniqueness of the initial redex. In the same file `tag_iff` identifies exactly which event indices can occur. [Payload.correct](../lean-g3/G3/Payload.lean) verifies the old and new configurations and time given a successful final row. The address walk in §5 from each particular raw occurrence to that row remains a paper argument. The reduction to the four conditions does not use it. The [verification report](../lean-g3/README.md) gives the scope and reproduction commands.
++**Scope of the Lean proof.** [G3.Encoding.fixed_pattern](../lean-g3/G3/Halting.lean) proves the four equivalent conditions and uniqueness of the initial redex. In the same file `tag_iff` identifies exactly which event indices can occur. [Payload.correct](../lean-g3/G3/Payload.lean) verifies the old and new configurations and time given a successful final row. [ExactSound](../lean-g3/G3/ExactSound.lean) and [RunOutput](../lean-g3/G3/RunOutput.lean) extend the result to the two concrete holes of every match and the structural walk of §5. The [main paper](../Paper.md) derives exact tape-machine output and explains the separate cost bounds. The [verification report](../lean-g3/README.md) gives the reproduction commands.
  
  ## 1. Machine convention
  
@@ -391,6 +389,27 @@
  
  The final kind has phase 1 and cannot be initial. Its distance is positive and divisible by four. Hence it is at distance 4+4s for an integer s≥0. Its checked header and first column give the actual state, requested stack and correct top after s steps. Its predicted columns give the true successor. The halt tag therefore implies halting.
  
+@@ -79,7 +94,19 @@
+ 
+     Vⱼ(t) · P(B,[w]).
+ 
+-Here t begins with the first lock of the final Q header. It contains the first cell and the remaining row through the uniquely exposed packets of its saved bases. Use L and R now for the left and right children of a binary application. From the event take LRR to t. Each sign's tail is at RR. Read the header, then the first B, by the fixed lengths and slots. After each nonlast B read its prescribed tail. At the resulting base x, Supply §5.6 gives the next whole packet at **RLR**. Repeat through the last B. The roles, color and position classes are available in the finite labels. For a fixed machine this is a finite-state walk with bounded local inspections, independent of row width. Emit each old and predicted column, ignoring padding. In particular at a halt this gives the complete output stacks. Counting the tokens gives the width and hence the step number by §4 if desired. The decoder does no simulation.
++Write L and R for the left and right children of an application. Take LRR from the event to obtain t. The following [executable walk](../lean-g3/G3/ExactWalk.lean) handles the inert wrappers as well as the signs. Use these rules in the order shown.
++
++| Current shape | Emit | Continue at |
++| --- | --- | --- |
++| P(G,[y]) | negative | y |
++| P([a],[y]) | positive | y |
++| Any remaining P(l,[y]) | nothing | l |
++| Any remaining P(l,r) | nothing | r |
++| Other | nothing | stop |
++
++By [raw_payload](../lean-g3/G3/ExactSound.lean) the resulting bits are precisely the signs after the mark of a genuine last row, starting with its first header lock. The [slot reader](../lean-g3/G3/TrackDecode.lean) alternates the roles, samples the fixed slots and stops at the penultimate token. The last two tokens are implicit blanks. The [payload reader](../lean-g3/G3/Payload.lean) returns the control and columns, ignoring padding. At a halt this gives both complete output stacks. Counting the tokens gives the width and hence the stack step number by §4 if desired. The decoder does no simulation.
++
++In the explicit unwrapped paths of the [small replays](../raw_walk.py) a sign goes to RR and the exposed continuation uses RLR as in Supply §5.6. The formal theorem uses the table above and needs no claim that a prescribed address spelling occurs at every saved base.
+ 
+ The first two contractions of the event, writing e=P(B,[w]), give
+ 
 --- a/crossing/Trace.md
 +++ b/crossing/Trace.md
 @@ -15,6 +15,22 @@
@@ -416,7 +435,7 @@
  
  Here is the ancestry calculation in more detail.
  
-@@ -31,23 +47,219 @@
+@@ -31,23 +47,221 @@
  
  The table of Supply §5.2 gives every possible entrance with two surviving signed positions. An entrance with just one such position is a common source. A terminal exit before the hit contributes only a passive field. It cannot supply one of the two descendants in a later hit. The two cases of a double entrance are as follows.
  
@@ -533,6 +552,8 @@
 +This implication establishes existence of the required sign
 +reading without having to recover a unique ancestry from
 +the shape of a raw occurrence.
++
++The stronger result retains the left hole of the specified hit. A continuation is backed if its chosen successors end at the actual terminal base. A missing successor fails this condition. [ExactJoint](../lean-g3/G3/ExactJoint.lean) transfers this evidence from the terminal side to the marked side in a successful comparison. [ExactExit](../lean-g3/G3/ExactExit.lean) carries the implication through a full payment. Thus [raw_word](../lean-g3/G3/ExactSound.lean) preserves the bits read from that very hole. The [main paper](../Paper.md) gives this argument in §5.
  
  ## 4. The source of the resulting reading
  

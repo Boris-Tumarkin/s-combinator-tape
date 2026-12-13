@@ -1,19 +1,61 @@
-# Supplement 2: a fixed two-hole pattern for halting
+# Supplement 2: exact computation in pure S with a fixed two-hole pattern
 
-This folder holds one research note with its programs and a Lean 4 proof of its main theorem.
-The paper [`../Proof.md`](../Proof.md) (version 1.3) and the first supplement
-[`../supplement`](../supplement/README.md) do not depend on it and are unchanged.
+This folder holds a paper ([`Paper.md`](Paper.md)), the written construction behind it, its
+programs and a Lean 4 proof. The result: pure S, under innermost reduction, computes the exact
+output of every deterministic Turing machine, with one fixed pattern as the stopping test and
+one fixed reader. The earlier paper [`../Proof.md`](../Proof.md) (version 1.3) and the first
+supplement [`../supplement`](../supplement/README.md) do not depend on this folder and are
+unchanged.
 
-**Status, second edition (13 December 2026): the main theorem is checked in Lean 4.** The Lean
-project in [`lean-g3`](lean-g3/README.md) proves the theorem below for every deterministic
-two-stack machine and every input. It was built from source and audited on a second computer;
-the result of that audit is in this README. Three things are outside the Lean proof. They are
-listed under "What the Lean proof does not cover". No human expert has reviewed the work.
+**Status, third edition (13 December 2026): the emulation theorem is checked in Lean 4.** The
+Lean project in [`lean-g3`](lean-g3/README.md) proves both theorems below for every machine and
+every input. It was built from source and audited on a second computer; the result of that
+audit is in this README. What is outside the Lean proof is listed under "What the Lean proof
+does not cover". No human expert has reviewed the work.
 
-The first edition of this folder (commit 792ae9d, 13 December 2026) held the note without a
-Lean proof, as a proposed proof. The tests of that edition are kept below.
+Earlier editions of this folder, all of 13 December 2026: the first (commit 792ae9d) held the
+written construction as a proposed proof; the second (commit 4dd7feb) added the Lean proof of
+the halting equivalence. The tests of the first edition are kept below.
 
-## The statement
+## The emulation theorem
+
+A tape machine T has the states 0 to m, where m is the halt state, and the symbols 0 to n,
+where 0 is the blank. A rule gives the next state, the symbol to write and a move to the left,
+to the right or none. Write T(x) ⇓ y when T, started on the configuration x, reaches the halt
+state with the configuration y (state and whole tape).
+
+There are a computable encoding `start T x` into closed S trees, the fixed pattern D below, and
+a computable reader `readout m n` on S trees, which gets the tree and the two numbers m and n
+and nothing else, such that:
+
+1. On every tree t that a finite sequence of innermost contractions reaches from `start T x`:
+   D occurs in t exactly when the reader returns a configuration, and every configuration y it
+   returns satisfies T(x) ⇓ y.
+2. T(x) ⇓ y exactly when the reader returns y on some iterate of the parallel innermost tick.
+3. On every fair innermost run, T(x) ⇓ y exactly when the reader returns y on some tree of the
+   run.
+
+[`lean-g3/G3/Emulation.lean`](lean-g3/G3/Emulation.lean):
+
+    def Computes (T : Machine m n) (x y : Config m n) : Prop :=
+      ∃ s, run (step T) x s = y ∧ y.control.val = m
+
+    theorem emulation (T : Machine m n) (x : Config m n) :
+        (∀ t, IRed (start T x) t →
+          (pattern t ↔ ∃ y, readout m n t = some y) ∧
+          (∀ y, readout m n t = some y → Computes T x y)) ∧
+        (∀ y, Computes T x y ↔ ∃ k, readout m n (ticks k (start T x)) = some y) ∧
+        (∀ r : IRun, r.tree 0 = start T x → r.Fair →
+          ∀ y, Computes T x y ↔ ∃ k, readout m n (r.tree k) = some y)
+
+The same file proves that the initial tree has one redex (`initial_redex`), that its size is
+linear in the length of the input for a fixed machine (`input_linear`), and that every
+configuration the machine passes through is reported by an event, also when the machine never
+halts (`every_configuration`).
+
+## The halting statement
+
+The emulation theorem is built on this statement for two-stack machines.
 
 Notation: `[x] = S x`, `P(x,y) = S x y`, `Tᵢ` is S under i brackets, and a dot is one more
 application. Fix
@@ -59,28 +101,33 @@ numbers m and n, the machine and the input are arbitrary. `seed M x` is the enco
 
 ## What the Lean proof does not cover
 
-1. **Reading the output from a match.** The note also claims that a fixed walk from every
-   single match reads the row of the machine that the match reports. That walk is a written
-   argument ([`crossing/Theorem.md`](crossing/Theorem.md), Section 5). Lean proves less here:
-   `tag_iff` gives the exact set of event tags that can occur, and `Payload.correct` decodes
-   the time and the old and new configurations from a successful final row. The halting
-   equivalence does not use the walk.
-2. **Undecidability of the machine model.** That halting of two-stack machines is undecidable
-   is the textbook fact; `crossing/Theorem.md`, Section 1, gives the simulation of a one-tape
-   machine. It is not formalized.
-3. **The Python programs.** The Lean encoding and the Python compiler enumerate their packets
-   differently. Lean proves nothing about the Python programs, about running times or about the
-   small examples.
+1. **A universal machine.** The theorem is for every tape machine. The step to "one fixed term
+   scheme computes every computable function" (Section 8 of the paper) uses the existence of a
+   universal tape machine, which is the textbook theorem. No universal machine is formalized.
+2. **Running times.** The bounds on the number of tree nodes, on the comparisons of the
+   detector and on the work of the reader are Lean theorems
+   ([`lean-g3/SizeBound.md`](lean-g3/SizeBound.md)). The multitape time bounds of Section 7 of
+   the paper and the time to construct the initial tree
+   ([`lean-g3/Encoder.md`](lean-g3/Encoder.md)) are written arguments.
+3. **The written notes.** The notes in `crossing`, `paired` and `arithmetic` describe the
+   construction for a human reader. The Lean project is the precise version. That the two
+   agree in every detail was not checked.
+4. **The Python programs.** The Lean encoding and the Python compiler enumerate their packets
+   differently. Lean proves nothing about the Python programs or about the small examples.
+
+In the second edition the reading of the output from a match was a written argument. It is now
+part of the Lean proof (`decode_each`, `emulation`).
 
 Further limits of the result itself:
 
-* All four statements are for innermost reduction. Nothing is asserted for other orders.
+* All statements are for innermost reduction. Nothing is asserted for other orders.
 * The match is an event. The matching application is an enabled redex and the next contraction
   can remove it. An observer must test every tree of the history.
 * The trees are very large. In the Lean encoding the central parameter is
-  k = 37,285,423,100 for the smallest machine (m = 0, n = 0) and 152,696,655,100 for m = n = 1.
-  No tree of the general encoding can be built or reduced. The two replays below use special
-  small parameters.
+  k = 37,285,423,100 for the smallest two-stack machine (m = 0, n = 0), and 682,897,007,100 for
+  a tape machine with two states and two symbols. No tree of the general encoding can be built
+  or reduced. The two replays below use special small parameters.
+* No bound is given on the number of contractions or on the size of the trees of a run.
 
 ## Audit of the Lean project
 
@@ -89,21 +136,22 @@ files of this folder, with no build products.
 
 | Check | Result |
 |---|---|
-| Source scan of all 111 Lean files (17,725 lines, 1,324 theorems) | No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `opaque`, `extern`, `implemented_by`. No macros and no elaborators. The only imports are `Std` and the project's own modules. One notation, `⬝` for application. |
-| `lake build` | Exit 0 in 175 s. 109 modules, no error, no warning. |
-| `#print axioms G3.Encoding.fixed_pattern` | `propext`, `Classical.choice`, `Quot.sound`: the three standard axioms, nothing else |
-| `lake env lean Audit.lean` (155 named results) | Output equal to [`lean-g3/audit.txt`](lean-g3/audit.txt) line by line. No result uses another axiom. |
-| The statement as the kernel stores it (`#check`, full names) | Quantified over m, n, the machine and the input. No further hypothesis. |
-| Every definition that the statement uses, printed and read: terms, innermost step, run, fairness, parallel tick, subtree, the constants of D, machine, step, `Halts` | They say what the statement above says. The constants equal G, O, A, B and D as written. |
-| The encoding `G3.Encoding.seed` | An ordinary compiled definition. Its axioms are `propext` and `Quot.sound`, without `Classical.choice`. So the encoding is a computable function. |
-| The five files in `lean-g3/STape` | Byte-identical to [`../lean/STape`](../lean/STape) of the paper. Terms, steps, runs, fairness and the parallel tick are the definitions of the paper's Lean package. |
-| Two concrete machines, in a separate file written for the audit: one that is in the halt state from the start, one that never leaves state 0 | From `fixed_pattern`, Lean derives that the pattern appears on the first seed (on some tick and on every fair run) and never appears on the second. So the statement is not empty in either direction. |
-| `lake env leanchecker --fresh --verbose G3` (replays the project and all that it imports in a new kernel environment, one thread) | Exit 0 in 271 s |
+| Source scan of all 131 Lean files (21,213 lines) | No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `opaque`, `extern`, `implemented_by`. No macros and no elaborators. The only imports are `Std` and the project's own modules. One notation, `⬝` for application. |
+| `lake build` | Exit 0 in 218 s. 129 modules, no error, no warning. |
+| `#print axioms` of `G3.TapeSource.emulation` and of `G3.Encoding.fixed_pattern` | `propext`, `Classical.choice`, `Quot.sound`: the three standard axioms, nothing else |
+| `lake env lean Audit.lean` (237 named results) | Output equal to [`lean-g3/audit.txt`](lean-g3/audit.txt) line by line. No result uses another axiom. |
+| Both statements as the kernel stores them (`#check`, full names) | Quantified over m, n, the machine and the input. No further hypothesis. |
+| Every definition that the statements use, printed and read: terms, innermost step, run, fairness, parallel tick, subtree, the constants of D, both machine models, their steps, `Halts`, `Computes`, `start`, `readout` | They say what the statements above say. The constants equal G, O, A, B and D as written. |
+| The reader `readout`, read as a program | It gets the tree and the numbers m and n, and nothing else. It finds the first match of D, makes one descent through the left hole that emits one bit for each sign, takes the slots at fixed distances, and looks them up in a finite table. It does not get the rules of the machine or the input, and it does not simulate the machine. |
+| `start` and `readout` | Ordinary compiled definitions, so they are computable functions. Small parts of the encoder were evaluated. `readout` returns nothing on small trees without a match. |
+| The five files in `lean-g3/STape` | Byte-identical to [`../lean/STape`](../lean/STape) of the earlier paper. Terms, steps, runs, fairness and the parallel tick are the definitions of that Lean package. |
+| Two concrete tape machines, in a separate file written for the audit | A machine that writes one symbol, moves right and halts: from `emulation`, Lean derives that some tick makes the reader return exactly that tape, and that the reader returns nothing else on any reachable tree. A machine that never halts: the reader returns nothing and D never occurs. So the statement is not empty. (The second edition had the same check for two two-stack machines and `fixed_pattern`.) |
+| `lake env leanchecker --fresh --verbose G3` (replays the project and all that it imports in a new kernel environment, one thread) | Exit 0 in 367 s |
 | `lake env lean RunLocks.lean` | 35,238 distinct factors of length 128, none of period two |
 
-The audit read the statement, the definitions and the axioms. It did not read the 17,725 lines
-of proof; the Lean kernel checks those. The audit file with the two machines is not in this
-folder.
+The audit read the statements, the definitions and the axioms. It did not read the 21,213 lines
+of proof; the Lean kernel checks those. The audit files with the concrete machines are not in
+this folder.
 
 To repeat it, with [elan](https://github.com/leanprover/elan) installed:
 
@@ -119,9 +167,12 @@ To repeat it, with [elan](https://github.com/leanprover/elan) installed:
 
 | Path | Content |
 |---|---|
-| [`lean-g3/`](lean-g3/README.md) | The Lean 4 project. The main theorem is in `G3/Halting.lean`. |
-| [`CHANGES.md`](CHANGES.md), `review.diff` | What changed in the notes from the first edition to the second, by remark |
-| [`crossing/README.md`](crossing/README.md) | The note's own overview |
+| [`Paper.md`](Paper.md) | The paper: model, emulation theorem, outline of the construction, costs, the consequence for universality, scope |
+| [`lean-g3/`](lean-g3/README.md) | The Lean 4 project. The emulation theorem is in `G3/Emulation.lean`, the halting equivalence in `G3/Halting.lean`. |
+| [`lean-g3/SizeBound.md`](lean-g3/SizeBound.md) | The bounds that are Lean theorems: size of the initial tree, comparisons of the detector, work of the reader |
+| [`lean-g3/Encoder.md`](lean-g3/Encoder.md) | A written argument for the time to construct the initial tree |
+| [`CHANGES.md`](CHANGES.md), `review.diff` | What changed in the notes since the first edition, by remark |
+| [`crossing/README.md`](crossing/README.md) | The overview of the written construction |
 | [`crossing/Theorem.md`](crossing/Theorem.md) | The statement, the machine model, the row format, soundness and completeness, reading the output |
 | [`paired/Local.md`](paired/Local.md) | The reduction rules that are used: returns, the nonreturn lemma, the table of calls |
 | [`paired/Supply.md`](paired/Supply.md) | The seed, the intended route, what the other branches can deliver, the menu theorem, the origin of a paid pair |
@@ -133,8 +184,9 @@ To repeat it, with [elan](https://github.com/leanprover/elan) installed:
 | [`small-run/`](small-run/README.md), [`one-step/`](one-step/README.md) | Two small complete reductions from a seed to the pattern, with recorded schedules |
 | `origin_test.py`, `raw_walk.py` | The test of pairs of unrelated origin, and the walk from a match to the reported row |
 
-The notes are the second edition of the text. The note's overview mentions an HTML edition. It
-is not included here.
+The notes are the text of the second edition. In this edition, Section 5 of
+`crossing/Theorem.md` describes the walk that the Lean reader performs, and `crossing/Trace.md`
+has one added paragraph. The overview mentions an HTML edition. It is not included here.
 
 ### How the construction works, in short
 
@@ -150,9 +202,9 @@ the list. This can happen only for a true halting history.
 
 | Result | Test for halting | Where the machine table is | Checked in Lean |
 |---|---|---|---|
-| Theorems 1 and 2 (paper) | A regular tree test that follows a path | In the test | Yes, with the limits stated in the paper |
+| Theorems 1 and 2 (paper, version 1.3) | A regular tree test that follows a path | In the test | Yes, with the limits stated in the paper |
 | Theorem 3 (first supplement) | A fixed first-order test that follows a path of unbounded length | In the term | No |
-| This note | One fixed pattern with two holes, anywhere in the tree | In the term | Yes, the halting equivalence |
+| This folder | One fixed pattern with two holes, anywhere in the tree | In the term | Yes: halting and the exact output |
 
 * Theorem 4 of the first supplement shows, given the decidability of normalization, that no
   finite list of exact trees can signal halting under innermost reduction. It does not cover
@@ -163,8 +215,10 @@ the list. This can happen only for a true halting history.
 
 ## The small replays and the programs
 
-All of the following were run again on 13 December 2026 with Python 3.12.9. Every output was
-equal to the recorded one.
+All of the following were run again on 13 December 2026 with Python 3.12.9, for the second
+edition. Every output was equal to the recorded one. In this edition the programs and their
+recorded outputs are byte-identical to those of the second edition. They were not run a third
+time.
 
 | Program | Result |
 |---|---|
@@ -189,9 +243,11 @@ Python 3.10 or newer, standard library only, assertions enabled.
 
 ## Who wrote what
 
-* **ChatGPT** (OpenAI) wrote the note, all programs and the Lean project in this folder.
+* **ChatGPT** (OpenAI) wrote the paper, the notes, all programs and the Lean project in this
+  folder.
 * **Claude** (Anthropic, model Claude Fable 5.2) wrote this README, ran the adversarial tests of
-  the first edition, and did the audit of the Lean project reported above.
+  the first edition, and did the audits of the Lean project (second and third edition) reported
+  above.
 * **Boris Tumarkin** directed both systems and passed the output of each one to the other.
 
 ## Tests of the first edition
@@ -202,8 +258,7 @@ programs written for each test, with reducers and models independent of the note
 Those programs are not in the repository. The counts are given as they were logged.
 
 A test can find an error. It cannot prove a statement about all inputs. Read every count as
-"no counterexample was found". The halting equivalence now rests on the Lean proof, not on
-these tests.
+"no counterexample was found". Both theorems now rest on the Lean proof, not on these tests.
 
 The tests found no counterexample. They found one false sentence and several steps that the
 first edition asserted without an argument: 13 remarks, listed in the README of commit 792ae9d.

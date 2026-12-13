@@ -1,8 +1,10 @@
-# G3 in Lean 4.36.0
+# Exact computation in pure S · Lean 4.36.0
 
-**Main result.** [G3.Encoding.fixed_pattern](G3/Halting.lean) proves the equivalence between halting of an arbitrary deterministic two-stack machine on its input and each of three observations on the same finite pure S term. The initial tree has exactly one redex, at the root, even if arbitrary redexes are counted. A match can be reached by a finite innermost history, it occurs on every fair innermost run, and it occurs on some parallel tick, each exactly when the machine halts.
+**Main theorem.** [G3.TapeSource.emulation](G3/Emulation.lean) proves that a deterministic two-way tape machine T on x halts with configuration y exactly when some parallel innermost tick of the compiled S term returns y under the fixed readout. The same equivalence holds along each fair sequential innermost run. On every finite innermost history, any hit yields an answer and every returned answer is correct. The result includes the entire recorded tape on both sides of the head and the terminal control.
 
-The proposition quantifies the machine, input, state bound and alphabet size. The only machine constraint is part of its definition. A rule replaces a present top with at most two symbols or an empty top with at most one. Control value m is absorbing. No hypotheses about selected packets, lock certificates, intermediate histories or scheduler existence remain.
+The term has only S and binary application, with exactly one initial redex at the root even among unrestricted redexes. The reader takes only the current term and the two fixed machine dimensions. It has no transition table, input, width or time. The definitions are `start`, `readout` and `Computes`. See also `computes_individual`, `readout_at`, `readout_total_at_hit`, `initial_redex`, `input_linear` and `every_configuration` in the same file.
+
+[The source convention](G3/TapeSource.lean) has m+1 states, absorbing state m, n+1 letters and blank symbol 0. The control may write and move left, right or stay. `step_spec` verifies the tape update at every integer coordinate. The compiler implements one instruction with one to three two-stack transitions. [G3.Encoding.fixed_pattern](G3/Halting.lean) gives the two-stack halting equivalence for all finite control and alphabet bounds. A stack rule can replace a present top by at most two letters or an empty top by at most one.
 
 The test `pattern` in [Halting.lean](G3/Halting.lean) quantifies two independent arbitrary subtrees. With [x] = S x, P(x,y) = S x y and the fixed constants from the manuscript, the application being sought is
 
@@ -16,7 +18,7 @@ Use the exact toolchain in `lean-toolchain`. Lean and Lake must be on PATH. The 
 
     python -B verify.py
 
-The script checks sources, builds with Lake, checks the dependencies of the 155 named results against [audit.txt](audit.txt) and reruns the finite certificate generator's checks. For a fresh kernel replay as well, run
+The script checks sources, builds with Lake, checks the dependencies of the 237 named results against [audit.txt](audit.txt) and reruns the finite certificate generator's checks. For a fresh kernel replay as well, run
 
     python -B verify.py --replay
 
@@ -56,11 +58,21 @@ The new type `Program.ExitPair` restricts the input to `Program.restore` to a re
 | True orbit despite reverse comparisons | [Orbit](G3/Orbit.lean), [Physical](G3/Physical.lean), [CheckedRows](G3/CheckedRows.lean) |
 | Constructive proposal for every real step | [PacketHistory](G3/PacketHistory.lean), [PrintBack](G3/PrintBack.lean), [Propose](G3/Propose.lean) |
 | Unconditional sign-level equivalence, observed tags, three schedules | [Halting](G3/Halting.lean), `sign_halting`, `tag_iff`, `fixed_pattern` |
+| Walk on the particular matched subtree, even through inert wrappers | [ExactWalk](G3/ExactWalk.lean), [ExactLow](G3/ExactLow.lean), [ExactDefs](G3/ExactDefs.lean), [ExactStep](G3/ExactStep.lean) |
+| Backed continuations, both orientations, controlled restoration | [ExactJoint](G3/ExactJoint.lean), [ExactCatalog](G3/ExactCatalog.lean), [ExactExit](G3/ExactExit.lean) |
+| A real post-mark suffix for every individual match | [ExactSound](G3/ExactSound.lean), [Track](G3/Track.lean), [TrackRows](G3/TrackRows.lean) |
+| Decoding the signs into the final row, then four stacks | [TrackDecode](G3/TrackDecode.lean), [Payload](G3/Payload.lean) |
+| A fixed pair of holes exists for each requested step | [TimeWitness](G3/TimeWitness.lean), [ExactPositive](G3/ExactPositive.lean), [RunOutput](G3/RunOutput.lean) |
+| First-hit search and independence from the input width | [Collect](G3/Collect.lean), [WithOutput](G3/WithOutput.lean) |
+| Size, whole-tree detection and selected-hole work | [SizeBound](G3/SizeBound.lean), [DecoderBound](G3/DecoderBound.lean) |
+| Simulation, converse at arbitrary halts and the exact input-output graph | [TapeSource](G3/TapeSource.lean), [Emulation](G3/Emulation.lean) |
 
 The finite window computation is discharged in Lean. Running the extra evaluation is a reproducibility check. The axiom set of the main theorem consists of `propext`, `Classical.choice` and `Quot.sound`. Classical choice in the proof includes a hypothetical continuation at a missing entry. This function does not participate in building the input term.
 
-## Scope and remaining work
+## Scope
 
-* The formal statement is a reduction. The usual undecidability theorem for the source machine model and its tape simulation are outside this Lean project. No prize decision follows from the build alone.
-* `Encoding.tag_iff` identifies exactly the set of reachable event tags. The row theorem recovers an actual time, old configuration and next configuration. [Payload](G3/Payload.lean) verifies decoding from the successful strip. The inference from a raw match to the existence of a reading forgets the particular two hole contents. The further claim that walking addresses in **each individual matched subtree** yields exactly that row is outside the formal theorem. The halting equivalence needs no such walk.
-* The Lean compiler enumerates a finite palette and can retain unreachable locally legal packets. The Python compiler uses a different enumeration. The Lean result makes no claim of byte identity or correctness of the Python implementation, scaled experiments, code-generation costs or runtime bounds.
+* `decode_each` in [RunOutput](G3/RunOutput.lean) handles both actual hole contents at every matching address. The executable reader follows the left hole. It strips inert wrappers by inspecting their shape. The proof needs no universal claim about a prescribed sequence of child addresses.
+* `decode_every_time` finds an event for each requested stack time. The time is recoverable given the initial width. At stack times `clock T x s`, `every_configuration` recovers the exact configuration after s tape instructions, even for a nonhalting run. Intermediate control modes may have pending writes. The events may be duplicated or discovered out of order. First-match selection is sufficient for the absorbing halt. To inspect all events one must examine all matching addresses.
+* The [structural bounds](SizeBound.md) are formal. [Construction time](Encoder.md) is a separate algorithmic proof for fixed finite tables. No bound on the time or space of the simulated S evolution is claimed.
+* The Lean theorem covers arbitrary deterministic tape machines. Specialization to a universal machine uses the standard external universality theorem for the source model. The project does not formalize an interpreter for that theorem or a simulation of a nondeterministic branching graph.
+* The Lean compiler enumerates a finite palette and can retain unreachable locally legal packets. The small Python replays use a different enumeration. The Lean statements concern the formal compiler and its observations.

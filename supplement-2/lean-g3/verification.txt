@@ -1,121 +1,145 @@
-> lake build (clean extraction, no previous build products)
-✔ [2/220] Built STape.Basic (2.7s)
-✔ [4/220] Built G3.Certificate (7.3s)
-✔ [6/220] Built G3.Reading (7.5s)
-✔ [8/220] Built G3.Orbit (5.8s)
-✔ [10/220] Built STape.Lemma0 (2.3s)
-✔ [12/220] Built G3.Connect (3.1s)
-✔ [14/220] Built STape.Fair (2.5s)
-✔ [16/220] Built G3.Horizontal (4.6s)
-✔ [18/220] Built STape.Eval (2.2s)
-✔ [20/220] Built G3.Decoder (10s)
-✔ [21/220] Built G3.Schedule (2.3s)
-✔ [24/220] Built STape.Lemma1 (2.2s)
-✔ [26/220] Built G3.Seams (7.1s)
-✔ [28/220] Built G3.MachineRow (4.9s)
-✔ [30/220] Built G3.Routes (2.2s)
-✔ [32/220] Built G3.SeamsScan (3.7s)
-✔ [33/220] Built G3.Automaton (6.4s)
-✔ [36/220] Built G3.Vertical (5.0s)
-✔ [38/220] Built G3.Realize (1.8s)
-✔ [40/220] Built G3.JoinSlots (7.0s)
-✔ [42/220] Built G3.Extension (9.4s)
-✔ [44/220] Built G3.Build (2.4s)
-✔ [46/220] Built G3.CheckedRows (3.5s)
-✔ [48/220] Built G3.Observation (1.7s)
-✔ [50/220] Built G3.Ports (2.7s)
-✔ [52/220] Built G3.SeamsSuffix (2.7s)
-✔ [54/220] Built G3.Existence (1.9s)
-✔ [55/220] Built G3.Exclude (1.9s)
-✔ [56/220] Built G3.Tracks (3.0s)
-✔ [57/220] Built G3.Origin (1.9s)
-✔ [62/220] Built G3.SlotHistory (3.0s)
-✔ [64/220] Built G3.SeamsLaunch (3.1s)
-✔ [65/220] Built G3.Passive (2.5s)
-✔ [68/220] Built G3.Launch (4.1s)
-✔ [70/220] Built G3.PacketRows (6.0s)
-✔ [71/220] Built G3.Mixture (3.3s)
-✔ [72/220] Built G3.Detector (3.0s)
-✔ [76/220] Built G3.Initial (3.2s)
-✔ [78/220] Built G3.Rules (4.2s)
-✔ [80/220] Built G3.Recover (6.6s)
-✔ [82/220] Built G3.EveryBranch (3.0s)
-✔ [84/220] Built G3.Lineage (5.8s)
-✔ [86/220] Built G3.DecodePackets (8.2s)
-✔ [88/220] Built G3.Menu (3.2s)
-✔ [90/220] Built G3.Private (4.5s)
-✔ [92/220] Built G3.Physical (5.7s)
-✔ [93/220] Built G3.MenuSteps (4.4s)
-✔ [96/220] Built G3.ShortGrant (6.2s)
-✔ [97/220] Built G3.LockCheck (81s)
-✔ [99/220] Built G3.Palette (13s)
-✔ [102/220] Built G3.Finite (4.8s)
-✔ [103/220] Built G3.PacketHistory (4.2s)
-✔ [106/220] Built G3.Packets (16s)
-✔ [108/220] Built G3.SeamsGlobal (3.1s)
-✔ [110/220] Built G3.Future (3.4s)
-✔ [112/220] Built G3.SeamsJoins (2.9s)
-✔ [113/220] Built G3.Catalog (2.7s)
-✔ [116/220] Built G3.Live (2.0s)
-✔ [118/220] Built G3.SeamsCommon (2.9s)
-✔ [119/220] Built G3.FullPayment (2.7s)
-✔ [120/220] Built G3.WordShape (3.7s)
-✔ [124/220] Built G3.FirstCut (2.0s)
-✔ [125/220] Built G3.Boundary (2.8s)
-✔ [128/220] Built G3.SeamsRows (3.5s)
-✔ [130/220] Built G3.Encoding (2.0s)
-✔ [131/220] Built G3.Pay (2.9s)
-✔ [134/220] Built G3.Payload (50s)
-✔ [136/220] Built G3.Sound (2.8s)
-✔ [137/220] Built G3.SeamsHistory (2.8s)
-✔ [139/220] Built G3.SeamsCuts (3.0s)
-✔ [142/220] Built G3.Tidy (3.1s)
-✔ [143/220] Built G3.Eliminate (4.7s)
-✔ [146/220] Built G3.SeamsSources (3.4s)
-✔ [148/220] Built G3.Strips (3.5s)
-✔ [150/220] Built G3.Compiler (18s)
-✔ [152/220] Built G3.MachineShape (21s)
-✔ [154/220] Built G3.SeamsPiece (21s)
-✔ [156/220] Built G3.RowWords (21s)
-✔ [158/220] Built G3.InsideGrant (4.5s)
-✔ [160/220] Built G3.Parse (3.1s)
-✔ [162/220] Built G3.CatalogueLayers (8.8s)
-✔ [164/220] Built G3.SeamsVisit (9.0s)
-✔ [166/220] Built G3.RowRail (4.1s)
-✔ [168/220] Built G3.SeamsFrame (15s)
-✔ [169/220] Built G3.RowExit (3.0s)
-✔ [172/220] Built G3.SeamsAt (3.4s)
-✔ [173/220] Built G3.ParseFrame (3.7s)
-✔ [174/220] Built G3.PrintBack (2.9s)
-✔ [178/220] Built G3.SeamsCross (3.1s)
-✔ [179/220] Built G3.InitialStrip (34s)
-✔ [181/220] Built G3.SeamsEnds (34s)
-✔ [184/220] Built G3.ParseEnds (2.0s)
-✔ [185/220] Built G3.SeamsPass (2.0s)
-✔ [186/220] Built G3.Closing (10s)
-✔ [187/220] Built G3.Propose (14s)
-✔ [189/220] Built G3.SeedFacts (13s)
-✔ [194/220] Built G3.SeamsOwn (4.2s)
-✔ [195/220] Built G3.ReadEnd (2.8s)
-✔ [197/220] Built G3.Redex (2.8s)
-✔ [200/220] Built G3.LaunchCatalog (20s)
-✔ [202/220] Built G3.SeedReading (10s)
-✔ [204/220] Built G3.ParseWords (20s)
-✔ [206/220] Built G3.LaunchRead (3.0s)
-✔ [208/220] Built G3.Views (6.7s)
-✔ [210/220] Built G3.ParseLaunch (6.8s)
-✔ [212/220] Built G3.RouteRows (2.6s)
-✔ [214/220] Built G3.RouteStart (2.7s)
-✔ [216/220] Built G3.Halting (2.5s)
-✔ [218/220] Built G3 (1.7s)
-Build completed successfully (220 jobs).
+> lake build G3 G3.ExactSound G3.SizeBound G3.TimeWitness (clean initial build)
+✔ [1/220] Built G3.Certificate (4.8s)
+✔ [2/220] Built STape.Basic (10s)
+✔ [4/220] Built G3.Reading (10s)
+✔ [7/220] Built G3.Orbit (6.6s)
+✔ [8/228] Built STape.Lemma0 (4.2s)
+✔ [11/228] Built G3.Horizontal (9.9s)
+✔ [12/232] Built G3.Connect (14s)
+✔ [13/234] Built STape.Fair (2.2s)
+✔ [17/234] Built G3.Decoder (17s)
+✔ [18/234] Built STape.Eval (2.6s)
+✔ [20/242] Built G3.Schedule (2.7s)
+✔ [23/242] Built G3.MachineRow (4.1s)
+✔ [26/244] Built G3.Seams (5.1s)
+✔ [28/244] Built STape.Lemma1 (2.7s)
+✔ [29/244] Built G3.Automaton (7.8s)
+✔ [31/244] Built G3.Vertical (9.3s)
+✔ [34/244] Built G3.SeamsScan (5.4s)
+✔ [35/244] Built G3.Routes (3.4s)
+✔ [37/244] Built G3.CheckedRows (3.9s)
+✔ [40/244] Built G3.JoinSlots (8.1s)
+✔ [41/244] Built G3.Realize (3.0s)
+✔ [44/244] Built G3.Ports (3.1s)
+✔ [45/244] Built G3.Extension (11s)
+✔ [46/244] Built G3.Build (3.2s)
+✔ [50/244] Built G3.Observation (2.5s)
+✔ [51/244] Built G3.SeamsSuffix (3.4s)
+✔ [53/244] Built G3.Existence (2.6s)
+✔ [56/244] Built G3.SlotHistory (7.5s)
+✔ [57/244] Built G3.Exclude (2.3s)
+✔ [58/244] Built G3.Tracks (3.7s)
+✔ [59/244] Built G3.Origin (2.0s)
+✔ [64/244] Built G3.SeamsLaunch (3.8s)
+✔ [65/244] Built G3.Passive (2.6s)
+✔ [67/244] Built G3.PacketRows (5.0s)
+✔ [70/244] Built G3.Launch (3.3s)
+✔ [72/244] Built G3.Recover (5.3s)
+✔ [73/244] Built G3.Mixture (5.8s)
+✔ [74/244] Built G3.Detector (4.2s)
+✔ [78/244] Built G3.Initial (5.3s)
+✔ [80/244] Built G3.LockCheck (67s)
+✔ [82/244] Built G3.Rules (4.5s)
+✔ [84/244] Built G3.DecodePackets (9.5s)
+✔ [86/244] Built G3.EveryBranch (4.8s)
+✔ [88/244] Built G3.Finite (5.8s)
+✔ [89/244] Built G3.Physical (5.1s)
+✔ [92/244] Built G3.ExactDefs (4.2s)
+✔ [94/244] Built G3.Menu (4.8s)
+✔ [95/244] Built G3.Lineage (5.6s)
+✔ [96/244] Built G3.SeamsGlobal (5.2s)
+✔ [100/244] Built G3.ExactLow (4.6s)
+✔ [102/244] Built G3.Palette (8.9s)
+✔ [103/244] Built G3.MenuSteps (3.6s)
+✔ [105/244] Built G3.Private (4.3s)
+✔ [108/244] Built G3.SeamsJoins (2.0s)
+✔ [109/244] Built G3.PacketHistory (3.4s)
+✔ [112/244] Built G3.Payload (19s)
+✔ [114/244] Built G3.ShortGrant (4.1s)
+✔ [116/244] Built G3.Packets (8.7s)
+✔ [118/244] Built G3.SeamsCommon (4.2s)
+✔ [120/244] Built G3.Future (3.2s)
+✔ [122/244] Built G3.SeamsRows (3.6s)
+✔ [124/244] Built G3.SeamsHistory (3.1s)
+✔ [126/244] Built G3.Catalog (3.7s)
+✔ [128/244] Built G3.Live (3.9s)
+✔ [130/244] Built G3.FullPayment (4.1s)
+✔ [132/244] Built G3.SeamsSources (4.1s)
+✔ [134/244] Built G3.WordShape (4.3s)
+✔ [136/244] Built G3.Encoding (4.5s)
+✔ [138/244] Built G3.SeamsCuts (4.6s)
+✔ [139/244] Built G3.FirstCut (9.4s)
+✔ [141/244] Built G3.Boundary (9.7s)
+✔ [144/244] Built G3.Pay (3.7s)
+✔ [146/244] Built G3.Tidy (4.0s)
+✔ [148/244] Built G3.Sound (5.6s)
+✔ [150/244] Built G3.Eliminate (4.2s)
+✔ [152/244] Built G3.Compiler (17s)
+✔ [154/244] Built G3.Strips (5.2s)
+✔ [155/244] Built G3.SeamsPiece (3.6s)
+✔ [157/244] Built G3.MachineShape (9.2s)
+✔ [160/244] Built G3.SizeBound (18s)
+✔ [161/244] Built G3.RowWords (19s)
+✔ [162/244] Built G3.SeamsVisit (12s)
+✔ [166/244] Built G3.InsideGrant (8.1s)
+✔ [167/244] Built G3.CatalogueLayers (11s)
+✔ [168/244] Built G3.Parse (4.9s)
+✔ [170/244] Built G3.RowRail (5.2s)
+✔ [174/244] Built G3.InitialStrip (8.8s)
+✔ [176/244] Built G3.RowExit (6.1s)
+✔ [178/244] Built G3.SeamsFrame (25s)
+✔ [179/244] Built G3.SeedFacts (15s)
+✔ [181/244] Built G3.PrintBack (4.3s)
+✔ [184/244] Built G3.ParseFrame (5.3s)
+✔ [185/244] Built G3.SeamsAt (4.4s)
+✔ [186/244] Built G3.Closing (17s)
+✔ [188/244] Built G3.SeamsEnds (44s)
+✔ [192/244] Built G3.Redex (3.6s)
+✔ [193/244] Built G3.ParseEnds (5.2s)
+✔ [194/244] Built G3.SeamsCross (6.5s)
+✔ [195/244] Built G3.SeamsOwn (4.4s)
+✔ [200/244] Built G3.Propose (15s)
+✔ [201/244] Built G3.SeamsPass (3.9s)
+✔ [204/244] Built G3.LaunchCatalog (20s)
+✔ [206/244] Built G3.ReadEnd (3.3s)
+✔ [208/244] Built G3.LaunchRead (3.3s)
+✔ [210/244] Built G3.SeedReading (21s)
+✔ [212/244] Built G3.ParseWords (27s)
+✔ [214/244] Built G3.Views (10s)
+✔ [216/244] Built G3.ParseLaunch (10s)
+✔ [218/244] Built G3.RouteRows (4.6s)
+✔ [220/244] Built G3.RouteStart (3.0s)
+✔ [222/244] Built G3.Halting (3.0s)
+✔ [224/244] Built G3.ExactStep (5.3s)
+✔ [226/244] Built G3.Track (6.4s)
+✔ [228/244] Built G3 (6.5s)
+✔ [231/244] Built G3.ExactJoint (4.4s)
+✔ [233/244] Built G3.TrackRows (4.6s)
+✔ [235/244] Built G3.ExactWalk (6.2s)
+✔ [237/244] Built G3.ExactCatalog (3.2s)
+✔ [239/244] Built G3.TimeWitness (4.3s)
+✔ [241/244] Built G3.ExactExit (3.0s)
+✔ [243/244] Built G3.ExactSound (7.7s)
+Build completed successfully (244 jobs).
 
-> python -B verify.py (identical proof modules, final audit with 155 distinct names)
-Source scan passed for 104 G3 modules, 5 STape modules and two checks.
+> lake build (final entry module and all additional dependencies)
+✔ [231/260] Built G3.TapeSource (19s)
+✔ [238/260] Built G3.ExactPositive (19s)
+✔ [246/260] Built G3.TrackDecode (20s)
+✔ [248/260] Built G3.Collect (16s)
+✔ [250/260] Built G3.DecoderBound (16s)
+✔ [252/260] Built G3.RunOutput (6.0s)
+✔ [254/260] Built G3.WithOutput (14s)
+✔ [256/260] Built G3.Emulation (3.1s)
+✔ [258/260] Built G3 (3.0s)
+Build completed successfully (260 jobs).
+
+> python -B verify.py
+Source scan passed for 124 G3 modules, 5 STape modules and two checks.
 > lake env lean --version
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 > lake build
-Build completed successfully (220 jobs).
+Build completed successfully (260 jobs).
 > lake env lean Audit.lean
 'G3.event_enabled' does not depend on any axioms
 'G3.event_action' does not depend on any axioms
@@ -272,7 +296,89 @@ Build completed successfully (220 jobs).
 'G3.Encoding.every_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G3.Encoding.pattern_exact' depends on axioms: [propext]
 'G3.Encoding.fixed_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom checks passed: 155
+'G3.ExactLow.noPos' depends on axioms: [propext, Quot.sound]
+'G3.ExactLow.Rules.succ' depends on axioms: [propext, Quot.sound]
+'G3.ExactLow.exclusion' depends on axioms: [propext, Quot.sound]
+'G3.ExactLow.no_hit' depends on axioms: [propext, Quot.sound]
+'G3.WithTail.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.backed_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.follow_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.Joint.advance' depends on axioms: [propext]
+'G3.WithTail.Group.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.walk_stop' depends on axioms: [propext, Quot.sound]
+'G3.WithTail.walk_spell' depends on axioms: [propext, Quot.sound]
+'G3.WithTail.walk_direct' depends on axioms: [propext, Quot.sound]
+'G3.WithTail.visit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.walk_backed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.Group.no_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.Group.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.raw_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.same_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.WithTail.positive_schedules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.raw_payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.time_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.extract_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.findEvent_sound' depends on axioms: [propext]
+'G3.Encoding.findEvent_eq' depends on axioms: [propext]
+'G3.Encoding.findEvent_iff' depends on axioms: [propext, Quot.sound]
+'G3.Encoding.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.decode_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.decode_every_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.observe_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.computes_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.width_irrelevant' depends on axioms: [propext, Quot.sound]
+'G3.Encoding.answer_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.answer_on_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.answer_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.answer_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.answer_individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.Encoding.computes_exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.SizeBound.seed_exact' depends on axioms: [propext, Quot.sound]
+'G3.SizeBound.seed_width' depends on axioms: [propext, Quot.sound]
+'G3.SizeBound.seed_linear' depends on axioms: [propext, Quot.sound]
+'G3.SizeBound.seed_nodes' depends on axioms: [propext, Quot.sound]
+'G3.SizeBound.scan_eq' depends on axioms: [propext]
+'G3.SizeBound.scan_linear' depends on axioms: [propext, Quot.sound]
+'G3.SizeBound.detect_halt' depends on axioms: [propext, Quot.sound]
+'G3.DecoderBound.scan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.DecoderBound.extract_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.DecoderBound.output_bound' depends on axioms: [propext, Quot.sound]
+'G3.DecoderBound.report_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.DecoderBound.lookup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.DecoderBound.decoder_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.blank' depends on axioms: [propext, Quot.sound]
+'G3.TapeSource.scanned' depends on axioms: [propext]
+'G3.TapeSource.execute_read' depends on axioms: [propext, Quot.sound]
+'G3.TapeSource.step_spec' depends on axioms: [propext, Quot.sound]
+'G3.TapeSource.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.input_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.halt_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.simulate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.cost_bounds' depends on axioms: [propext]
+'G3.TapeSource.clock_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.pattern_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.stack_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.readout_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.readout_total_at_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.computes_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.computes_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.computes_individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.initial_redex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.input_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.every_configuration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.TapeSource.emulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom checks passed: 237
 > lake env lean RunLocks.lean
 Lean evaluation: 35238 distinct, non-period-two factors of length 128
 Checks finished.

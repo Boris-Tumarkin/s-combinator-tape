@@ -154,6 +154,8 @@ This implication establishes existence of the required sign
 reading without having to recover a unique ancestry from
 the shape of a raw occurrence.
 
+The stronger result retains the left hole of the specified hit. A continuation is backed if its chosen successors end at the actual terminal base. A missing successor fails this condition. [ExactJoint](../lean-g3/G3/ExactJoint.lean) transfers this evidence from the terminal side to the marked side in a successful comparison. [ExactExit](../lean-g3/G3/ExactExit.lean) carries the implication through a full payment. Thus [raw_word](../lean-g3/G3/ExactSound.lean) preserves the bits read from that very hole. The [main paper](../Paper.md) gives this argument in §5.
+
 ## 4. The source of the resulting reading
 
 The recorded segments in chronological order now follow actual

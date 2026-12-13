@@ -2,6 +2,10 @@
 
 This edition keeps the earlier section numbers. The [line-by-line diff](review.diff) is against the Markdown in the delivered S-guarded-verification archive. The original six tests and their supporting Python source files are unchanged.
 
+## Exact emulation
+
+The [main paper](Paper.md) adds an exact input-output theorem for deterministic two-way tape machines. [TapeSource](lean-g3/G3/TapeSource.lean) compiles the source model. [Emulation](lean-g3/G3/Emulation.lean) proves equivalence for the actual final readout at all finite dimensions. [RunOutput](lean-g3/G3/RunOutput.lean) gives soundness at every match and completeness at each stack time. The [structural bounds](lean-g3/SizeBound.md) cover the printed seed, detection and decoding. The [time analysis](lean-g3/Encoder.md) gives a sequential construction.
+
 ## Thirteen review items
 
 | Item | Where to retest | Change |
@@ -32,8 +36,8 @@ The [mixed-origin control](origin_test.py) deliberately puts two fields together
 
 The [one-transition example](one-step/README.md) starts in a running state and reaches a halt match after 10,444,652 contractions. The [address checker](raw_walk.py) walks the LRR, RR and RLR paths from all three replayed events. It compares the remaining signs with the expected final row through the terminal B. See the [two five-row results](small-run/walk-log.txt) and the [nine-row result](one-step/walk-log.txt). The replay functions return their final tree to support this check.
 
-[Request B](lean-g3/README.md) includes the Lean source, exact toolchain, audit, clean build and replay logs. [Halting.lean](lean-g3/G3/Halting.lean) contains the main result and the sign-level equivalence. [Sound.lean](lean-g3/G3/Sound.lean) proves the menu invariant and trace. [SeedReading.lean](lean-g3/G3/SeedReading.lean) removes all spelling assumptions for the actual generated seed. [RouteRows.lean](lean-g3/G3/RouteRows.lean) follows the two visits to each canonically parsed row.
+[Request B](lean-g3/README.md) includes the Lean source, exact toolchain, audit, clean build and replay logs. [Halting.lean](lean-g3/G3/Halting.lean) contains the halting reduction and the sign-level equivalence. [Sound.lean](lean-g3/G3/Sound.lean) proves the menu invariant and trace. [SeedReading.lean](lean-g3/G3/SeedReading.lean) removes all spelling assumptions for the actual generated seed. [RouteRows.lean](lean-g3/G3/RouteRows.lean) follows the two visits to each canonically parsed row.
 
-The report distinguishes the four verified clauses from the stronger proposed output walk. The formal proof of a match gives the existence of a correct reading. It does not preserve the two particular hole contents as a decoding witness.
+The stronger proof in [ExactSound](lean-g3/G3/ExactSound.lean) fixes an individual hit and keeps its actual left hole throughout the argument. It excludes the use of hypothetical tails when identifying the reported data. The executable structural walk accounts for inert wrappers. The shorthand addresses exercised by the Python examples are unnecessary in this proof.
 
 The overview and implementation guide now link to these checks. The HTML edition is regenerated from the revised sources. The original test results remain available alongside the [rerun](crossing/retest.txt).

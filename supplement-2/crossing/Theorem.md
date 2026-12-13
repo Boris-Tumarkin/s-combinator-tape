@@ -19,7 +19,7 @@ A match is a literal binary-tree match. The stars denote arbitrary independent s
 
 There is a stronger statement about top-of-stack operations. It uses the same encoding with additional distinct tags for nonhalting instructions. A designated event is a literal enabled S call with the displayed shape, changing only the tower index 10 to the tag of the event. Each such call carries the true current stacks and their actual successor at the represented step. It is impossible to expose a designated call reporting a wrong top for that step. Conversely every step, including the stop if any, has such a call on every fair schedule. Several copies and an arbitrary order of discovery are allowed. See §5 for the operational scope.
 
-**Scope of the Lean proof.** [G3.Encoding.fixed_pattern](../lean-g3/G3/Halting.lean) proves the four equivalent conditions and uniqueness of the initial redex. In the same file `tag_iff` identifies exactly which event indices can occur. [Payload.correct](../lean-g3/G3/Payload.lean) verifies the old and new configurations and time given a successful final row. The address walk in §5 from each particular raw occurrence to that row remains a paper argument. The reduction to the four conditions does not use it. The [verification report](../lean-g3/README.md) gives the scope and reproduction commands.
+**Scope of the Lean proof.** [G3.Encoding.fixed_pattern](../lean-g3/G3/Halting.lean) proves the four equivalent conditions and uniqueness of the initial redex. In the same file `tag_iff` identifies exactly which event indices can occur. [Payload.correct](../lean-g3/G3/Payload.lean) verifies the old and new configurations and time given a successful final row. [ExactSound](../lean-g3/G3/ExactSound.lean) and [RunOutput](../lean-g3/G3/RunOutput.lean) extend the result to the two concrete holes of every match and the structural walk of §5. The [main paper](../Paper.md) derives exact tape-machine output and explains the separate cost bounds. The [verification report](../lean-g3/README.md) gives the reproduction commands.
 
 ## 1. Machine convention
 
@@ -94,7 +94,19 @@ The verified event itself is a literal application
 
     Vⱼ(t) · P(B,[w]).
 
-Here t begins with the first lock of the final Q header. It contains the first cell and the remaining row through the uniquely exposed packets of its saved bases. Use L and R now for the left and right children of a binary application. From the event take LRR to t. Each sign's tail is at RR. Read the header, then the first B, by the fixed lengths and slots. After each nonlast B read its prescribed tail. At the resulting base x, Supply §5.6 gives the next whole packet at **RLR**. Repeat through the last B. The roles, color and position classes are available in the finite labels. For a fixed machine this is a finite-state walk with bounded local inspections, independent of row width. Emit each old and predicted column, ignoring padding. In particular at a halt this gives the complete output stacks. Counting the tokens gives the width and hence the step number by §4 if desired. The decoder does no simulation.
+Write L and R for the left and right children of an application. Take LRR from the event to obtain t. The following [executable walk](../lean-g3/G3/ExactWalk.lean) handles the inert wrappers as well as the signs. Use these rules in the order shown.
+
+| Current shape | Emit | Continue at |
+| --- | --- | --- |
+| P(G,[y]) | negative | y |
+| P([a],[y]) | positive | y |
+| Any remaining P(l,[y]) | nothing | l |
+| Any remaining P(l,r) | nothing | r |
+| Other | nothing | stop |
+
+By [raw_payload](../lean-g3/G3/ExactSound.lean) the resulting bits are precisely the signs after the mark of a genuine last row, starting with its first header lock. The [slot reader](../lean-g3/G3/TrackDecode.lean) alternates the roles, samples the fixed slots and stops at the penultimate token. The last two tokens are implicit blanks. The [payload reader](../lean-g3/G3/Payload.lean) returns the control and columns, ignoring padding. At a halt this gives both complete output stacks. Counting the tokens gives the width and hence the stack step number by §4 if desired. The decoder does no simulation.
+
+In the explicit unwrapped paths of the [small replays](../raw_walk.py) a sign goes to RR and the exposed continuation uses RLR as in Supply §5.6. The formal theorem uses the table above and needs no claim that a prescribed address spelling occurs at every saved base.
 
 The first two contractions of the event, writing e=P(B,[w]), give
 

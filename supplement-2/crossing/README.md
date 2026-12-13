@@ -1,6 +1,8 @@
 # G3 · A local observation of halting in pure S
 
-**Lean has checked the fixed-pattern halting equivalence.** The theorem
+The [main paper](../Paper.md) gives the deterministic emulation theorem. [Emulation.lean](../lean-g3/G3/Emulation.lean) proves exact output for two-way tape machines. This chapter introduces the underlying stack reduction and lists the construction appendices.
+
+**Fixed-pattern halting.** The theorem
 `G3.Encoding.fixed_pattern` in [Halting.lean](../lean-g3/G3/Halting.lean)
 quantifies the machine and its input. It proves that the initial
 pure S tree has just one redex and that halting is equivalent to
@@ -12,11 +14,7 @@ of two-stack halting gives the undecidability consequence.
 
 **Review item 12.** Two independently selected fields can give a false success at the sign level. [Supply §5.5](../paired/Supply.md) records exactly which field survives a payment. [Trace §3](Trace.md) shows how that record forces the earlier comparison. [FullPayment.lean](../lean-g3/G3/FullPayment.lean) proves the artificial success and enforces the three possible sources of a paired exit. The [targeted test](../origin_test.py) reproduces the issue at three sizes.
 
-The formal proof also identifies the reachable event tags and
-decodes the rows used in the proof. The stronger address walk
-in Theorem §5 is a separate manuscript claim. Linking an arbitrary
-individual match's two holes to that decoded row is still outside
-the formal verification.
+[RunOutput](../lean-g3/G3/RunOutput.lean) recovers the old and next stack configurations from the actual left hole of each matching subtree. The executable [walk](../lean-g3/G3/ExactWalk.lean) handles inert wrappers. The final reader is independent of the input width. The timestamps for the separate full trace use that width.
 
 Use the single rule S x y z → (x z)(y z) on normal operands. Write P(x,y)=S x y, [x]=S x and Tᵢ for S with i brackets. The halt test is just a search for this subtree.
 
@@ -56,5 +54,5 @@ adds a replayable path to a literal halt match using a specialized
 table and shorter locks. The large universal encoding is checked
 by proof. The full-scale Python fixtures remain compressed.
 
-This is a separate review edition. The earlier archive and Revision 4
+This is a separate emulation edition. The earlier archive and Revision 4
 are unchanged.
