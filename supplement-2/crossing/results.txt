@@ -1,0 +1,41 @@
+=== crossing/locks.py
+J sha256 a24211d6d397f8cd44baa6623416f701aefef3de9f7a385e65ad6456197eaffe
+H sha256 83f9c4cefc57b22a7fed301b38a98a04467ef7ef3ca30c88be59e6df5629cd4c
+Z sha256 2aa4ca8934b9ab65ad2e0acc4214835d2591ece39b95a63ad8ca7f4f4a14d1b2
+distinct 128-factors 35238
+states in 22 local checks 349313
+=== arithmetic/rails.py
+body, k, c, m0 (312051, 31215100, 93645300, 159044)
+pairs and deletions through an extra cell and terminal (281100982, 312469049)
+row tables, checked tokens, checked joins 264 331056 160644
+literal signs, padding, rejected noises, rejected defects, rejected color flips (38113, 2182, 6, 4, 8)
+=== paired/supply.py
+0 writes, guard 3 steps 306
+1 writes, guard 3 steps 1211
+4 writes, guard 3 steps 3934
+16 writes, guard 3 steps 15202
+64 writes, guard 3 steps 66034
+16 writes, guard 9 steps 27559
+8 writes, guard 3 steps 20406
+short terminal reached with the marked partner in 795 steps
+=== paired/double.py
+two visits to one marked block, k 7 separator False steps 5769
+two visits to one marked block, k 8 separator False steps 6583
+two visits to one marked block, k 16 separator False steps 13095
+two visits to one marked block, k 32 separator False steps 26119
+two visits to one marked block, k 7 separator True steps 7619
+two visits to one marked block, k 16 separator True steps 17096
+two visits to one marked block, k 32 separator True steps 33944
+=== crossing/signs.py
+literal prefix symbols verified by direct construction 2323
+layout launch signs and full prefix symbols checked 154478332 23005818561
+=== crossing/events.py
+two visits to one marked block, k 7 separator True steps 7619
+matched genuine S redex and rejected different action
+direct stack replacements and checked columns 675
+excluded wrong first-column tops 18 and two wrong joins
+slots, k, activation pattern prefix length 1042 625914200 123
+sample packet, terminal and launch lengths 12530814080 16289438405 115290373947
+rows, tokens, recovered event tag [(5, 70, 12), (9, 144, 13), (13, 234, 11), (17, 340, 15), (21, 462, 10)]
+nonhalting push example at step 3 has no stop tag in its true row
+All six programs completed.
