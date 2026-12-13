@@ -1,0 +1,7 @@
+name = "guarded"
+defaultTargets = ["G3"]
+
+[[lean_lib]]
+name = "STape"
+[[lean_lib]]
+name = "G3"

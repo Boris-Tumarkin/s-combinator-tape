@@ -209,23 +209,52 @@ has more than p minuses. Its only possible extra field is a suffix
 of I immediately after a positive. A two-reading launch can
 indeed have a second live reading when the first reaches x.
 
-**Final run.** For either type of site a surviving proper
-body suffix must follow **at least a consecutive positives**
-of that body. Trace the last a negative ancestors of the
-returning x. If a spare started within those negatives there
-were no positive partners. Otherwise the final minus can
-only have been supplied by the penultimate opening, and so
-on through all a openings. None after the first could be
-supplied by a V tail. An intervening opening would lose a
-waiting negative, so follow the actual final copy. At every
-intermediate stage the opened side offers only its next
-negative. The other surviving field must be supplied by one
-V partner, and can undergo only further positive deletions
-before it must pay for the following opening. Thus the same
-run pays for all a openings. The initial minus of each body
-separates it from padding. An internal run of length m can
-leave at most m−a positives. This proof allows a genuine
-launch continuation to be the surviving suffix.
+**Final run.** Here is a proof that counts positions on the two
+actual paths. Work up to the first exit on a given branch. Delete
+steps which only copy, reflect, select or wrap. An ordinary positive
+can advance one position. An opening retaining both paths advances
+one negative and one positive simultaneously. An opening which
+loses a path cannot be used to trace that path further back. If two
+required copies first have the same ancestor, start the comparison
+there. The four ancestry cases in Trace §2 justify this reduction
+even in the presence of retained old copies.
+
+1. Immediately after an exit with an extra signed field, the
+   exiting path has consumed its last minus. The extra field is
+   immediately after the positive which paid it. Stop **at** this
+   operation, before any later exposures. Thus the compared
+   prefixes end in opposite signs.
+2. The exiting path starts before or at the first of the final a
+   minuses. This is automatic for an incoming word containing that
+   run. If the paths start together on a later suffix consisting
+   entirely of minuses, their first two signs would both be
+   negative. They could not make a two-path step. A spare on that
+   suffix has no other source of positives.
+3. Cut the comparison at the instant the exiting reader reaches
+   those a minuses. Its remaining word is all negative. No negative
+   on the other path can now be paid. Every remaining sign on that
+   path up to the exit is positive, with at least one for each of
+   the a minuses. Deleting extra positives only lengthens this
+   consecutive segment. Switching to another negative loses one
+   required path and starts a different comparison.
+4. If the other path still has private padding, the preceding
+   padding count applies. Otherwise its last a positives are
+   consecutive **in the body**, since the first negative separates
+   private padding from body signs. Extend their run to both ends
+   within that body. If its length is m and j positives remain,
+   then a + j ≤ m ≤ c. Hence j ≤ c − a = k. Equality forces m = c
+   and exactly a signs consumed in that run. In particular no
+   earlier deletion from that run or extra deletion during the
+   final payment is possible.
+5. A spare K₀ needs one opening for the minus outside the k
+   negatives of its body. A residual grant with k positives
+   cannot pay k + 1. Retaining the distinction between k and k − 1
+   at the first opening is essential.
+
+The proofs of the cut and the length bound are
+`Lineage.Together.after_run` and `Lineage.AfterRun.grant` in
+`G3/Private.lean`. They also cover paths from two different incoming
+suffixes.
 
 **Reserve writer.** The only negative before T(z) is the one
 in R(z). At its opening a retained Jᵢ has i≤d. Thereafter T
@@ -250,6 +279,25 @@ bounds concern exposed fields. A compiler's private padding
 may be much longer.
 
 ## 5. A closed set of menu and interior states
+
+A **compiler interval** begins when the active branch enters
+the private instruction list of h or one site of L. It includes
+the construction steps and the signed computation on the site
+word, or on any suffix selected by a spare. End the interval on
+first reaching the saved base as active data. A spare at the base
+ends it immediately. In the reserve case the signed word ends at
+T(z). Its first active exposure, alone or with the residual J,
+ends that interval. The spare at T(z) therefore starts an ordinary
+T request. A spare strictly inside the guard starts a solitary
+negative descent to z. A fresh compiler call begins a fresh
+interval, even when nested in a larger unfinished application.
+
+**Sterile work** consists of the auxiliary computations proved
+incapable of a tested call in Local, including normal returns
+blocked forever by the failure of a sibling. A blocked sibling
+can still reduce internally. Its own branch must be checked by
+Local before discarding it. Failure of the parent alone is
+insufficient.
 
 Use now the parameters k,a,c,r,ℓ,d displayed in §1. The following
 word hypotheses suffice.
@@ -284,7 +332,12 @@ branches as O, with an extra blocked returning tower sibling.
 When used as opening partner the literal call is Vₘ(t) on
 P(u,[w]), exactly as for an unmarked positive. Neither
 reflection nor passage through a join or wrapping changes its
-function tree. The marking applies throughout §§1–5.
+function tree. For the application to Trace and to the Lean
+proof take every long grant to be unmarked. Require nonempty
+minus-ending remainders A and b in the terminal word as well.
+Trace §1 gives the additional short-prefix and marking conditions
+used to exclude hits there. The length counts alone treat a
+marked positive exactly like an ordinary positive.
 
 **Menu theorem.** Outside compiler intervals, every continuation
 is covered by the following menu states, the descents from these
@@ -312,6 +365,58 @@ partner may be an incoming function on the just opened tail.
 The state description counts the data fields after using that
 partner. A function H or T used there does not become a data
 field by this use.
+
+**Single induction invariant.** Carry the following alternative
+at **each** continuing call, including the two possible children
+of a split separately. Record all saved bases with the same
+stored-input restriction, recursively. Their trees are proper
+subtrees beneath the stored signs or guard.
+
+* A free menu has only unprotected fields. It may have H or T.
+* A waiting menu has a particular negative field F^h(x), h > 0,
+  optional passive fields or full guards, and zero or more
+  contributions. It has no H or T. Restoring x alone must be
+  allowed. For each companion V^n F(t) and **every** j with
+  h + j ≤ n, restoring x with V^j F(t) must also be allowed.
+  A contribution remembers its J, K or S maximum. Its index
+  never exceeds that maximum. At a true block the one full
+  S payment requires the actual paired continuation of §5.5.
+* In a private interval, use the site, its exact saved input and
+  the suffix alternatives of §4. In a live interior, keep the
+  exact bases of all exposed suffixes and the pairwise comparison
+  witnesses specified in §5.3.
+* A branch which has no such continuing call is covered by the
+  sterile or returning cases of Local.
+
+The restoring conditions have explicit destinations. They are
+a stored input alone or with one strictly reduced contribution,
+or a signed interior at the indicated individual or paired
+entrance. This definition does not assume safety of future
+computations. For example a short guard returns to its recorded
+input, and a paid S⁻ can enter with at most S₂. To use closure for
+an arbitrary history, induct on the number of contractions still
+allowed before a proposed hit. With zero allowance there is nothing to check.
+With positive allowance inspect the actual root. After its contraction use the invariant on each possible child
+with a smaller allowance. If a helper returns, follow its explicit
+local formula. This is the induction implemented by `Exclude.rules`
+and `Menu.closed`.
+
+**Equal syntax.** Annotate *occurrences* in an unfolded tree.
+A split P(u,v) · z has one occurrence of each of u and v and
+two copies of z in the result. Copy their annotations accordingly,
+retaining the annotations of untouched nodes. Choice of a redex is
+by address. Equal trees at different addresses therefore do not
+exchange parents or annotations. Erasing annotations commutes with
+each split, and every contraction of the erased tree lifts at its
+specified address. Selection through a join follows the chosen
+child. A coincidence of two descriptions of one value requires
+only the description inherited on that branch. For the common
+continuation used in Trace one may also work by structure. At a
+stored true block the only candidates are the block itself or
+the right child of its designated wrapping. These two shapes have
+different roots in the field description. Removing k leading
+negative constructors is injective. Copying this stored input
+therefore copies the very same continuation.
 
 ### 5.1. Ordinary menu steps and first openings
 
@@ -386,7 +491,17 @@ their own. If a different negative is opened, the waiting F
 cannot keep its origin as partner. It merely reflects on the
 opened side. All other partners are from that unprotected list.
 So §5.1 applies to the new opening, dropping the pending run.
-A bracket restart on a positive likewise keeps just a menu
+To see the quantified condition directly, after paying once
+from V^n F(t) against F^h(x), the bounds are n−1 and h−1.
+Every j with (h−1)+j ≤ n−1 already satisfied h+j ≤ n. Ordinary
+exposure retaining the longer copy adds a shorter copy whose
+condition follows by inclusion. The waiting negative is never
+a positive contributor. If a different negative wins, the
+waiting field is lost and the partner can add only a shorter
+contribution, or nothing. In particular a newly opened K₀ can
+now be joined by at most Sₖ₋₁. If a guard has been restored, its
+new contribution is also strictly shorter than its original
+maximum. A bracket restart on a positive likewise keeps just a menu
 field. This handles abandoned descents without assuming that
 a single origin is voluntarily followed to completion.
 
@@ -410,7 +525,26 @@ as in §4. Its final a openings must have a single positive run
 as partner throughout if there is any extra signed contribution
 on exit. No positive run can cross a body end. Every contributing
 run therefore leaves a suffix Sᵢ with i≤k by the second word
-hypothesis. The opened base is an earlier saved menu. Restoring
+hypothesis. Here is the pairwise invariant used in this argument. Give
+each sign a cursor consisting of its remaining word and its
+particular base. For every ordered pair of live cursors keep
+either a comparison from two incoming cursors, or a comparison
+from one and the same suffix of an incoming cursor. The empty
+comparison handles a cursor paired with itself. For an ordinary
+exposure of a positive, old pairs persist, and each pair involving
+the new tail and an old cursor extends its old witness by deleting
+one positive. On a positive restart there is just the one tail.
+At a negative opening, the two surviving tails extend the old
+pair by one opposite pair. A lone surviving tail has its
+one-cursor witness. A terminal exit contributes a passive B,
+which adds no cursor. A nonterminal exit alone restores the
+stored menu. For an exit beside a live tail the final-run
+calculation uses the witness for precisely those two positions.
+This lists every update of the cursor set, including switch and
+restart. It does not require that all pairs use one global
+comparison.
+
+The opened base is an earlier saved menu. Restoring
 it with this one contribution respects the menu theorem. This
 completes the simultaneous induction.
 
@@ -438,44 +572,127 @@ not exclude that entrance by a freshness assumption.
 
 ### 5.5. Origin of a simultaneous true block and Sₖ
 
-Consider the first coexistence of a particular true block and
-an Sₖ in a menu, following copies backwards through unchanged
-fields and ordinary exposure. This includes coexistence in the
-request that uses the first positive of Sₖ to open the true
-block. This pair **must** have been supplied at the final
-opening of a nonterminal body, either an ordinary Y or I.
-The true block is exactly the one in the saved base of that
-body. The Sₖ comes from a positive run of length exactly c
-with exactly its first a signs consumed as partners of the
-last a minuses of the exiting body. At a private writer or
-launch exit the contributing run is in that same new body.
-At a live interior exit it is a run on the actual concurrent
-reading. This statement permits a common start in a proper
-suffix. It does not require that the two readings have been
-distinct since the beginning of a body.
+**Why this is necessary.** Take a true block whose first header
+bears the mark, and independently take the last k positives of
+the last grant of a terminal packet. With P for a positive, N for
+a negative and M for the mark, these two starts give
 
-Indeed no saved input contains both fields. Initial data have
-no true block. Ordinary menu steps and positive restarts cannot
-create Sₖ from a smaller index or produce a true block. Among
-the four openings in §5.1 only K₀ creates a true block and
-an incoming V partner there can contribute at most Sₖ₋₁.
-An H or T partner can give a fresh invocation, already
-accounted for at its own exit. A guard descent restores only
-a saved z and at most a positive contribution of strictly
-reduced index, so cannot create the pair. A change of strand
-in §5.2 returns to the same opening cases. A reserve compiler
-cannot add Sₖ, including on its spares. This exhausts all
-alternatives to the stated body exits. At either such exit
-the final-run argument of §4 gives the bound c−a=k.
-Equality leaves no room for an earlier deletion from that
-run. This proves the full provenance assertion, including
-the identity of the particular saved continuation.
+    N^k P^ℓ N P M ...
+    P^k N^ℓ P N N
 
-The terminal variant with a final V^c F^ℓ V F F over B
-is covered. Its b is the terminal V F F. A terminal exit
-produces only B on its own side. It cannot restore a saved
-menu, but the terminal run may be the contributing run
-at a different body's exit.
+Every column through M is opposite. This is a successful reading
+even if the choices have nothing to do with one another. An
+argument that permits any two well-formed fields to be paired
+would therefore be false. The question is how the two fields can
+be active **together on one continuing branch**.
+
+**Invariant at a true block.** Use the single menu invariant of
+§5 with the following explicit record for its waiting case.
+Distinguish copies as in §5, even if their S trees agree. A true
+block starts at F^k(A). Along a continuing descent write h for
+the number of these k negatives still pending. Compare the
+waiting field separately to **each** available companion whose
+origin is Sₙ = V^n F^ℓ(b), including its saved base. Then
+
+1. n ≤ h.
+2. If n = h, keep the exit that placed that companion with this
+   block. The exit opened the last negative of a nonterminal
+   body over a particular stored input z. This block is the
+   protected field of z. The record contains the two actual
+   cursors at the exit and their comparison from §4 or §5.3.
+   Its payer consumed the first a positives of one maximal run
+   of length c. Along the chosen copies it then paid exactly
+   k − h of the leading negatives of this block from the next
+   k − h positives of that same run.
+
+Here h = 0 refers to the instant of entry into the interior,
+before any further sign operation. This record is local to one
+pair. No assertion is made that different pairs have taken the
+same route. A true block alone may enter A without such a record.
+For a J or K companion the initial index is at most d+1 < k.
+Until that pair is lost the same update below keeps its index
+strictly less than h.
+
+**Creation and transport of the record.** At the start the
+terminal block is still under K₁. Consider the following complete
+list of ways an intact Sₖ can survive, move, or first meet the
+waiting block. The cases are the request and ordinary columns
+of §2, followed by the possible ends of a private or live interval.
+
+| Operation | Effect on the proposed pair |
+|---|---|
+| Copy, selection through a join or wrapping, reflection, passive request | A retained occurrence keeps its record. Selecting only a proper part can drop the companion or the block. No field from a different child is added. |
+| Ordinary positive with the old mixture retained | Old occurrences keep their records, even when one is Sₖ. The added occurrence is the **tail** of the selected positive. From Sₙ it is Sₙ₋₁. It cannot be an intact new Sₖ. |
+| Positive on a bracket | Only its tail is active. It carries no old block alongside it. An isolated spare returning to an earlier input is covered by the stored-input case below. |
+| H or T acting in an ordinary free menu | A passive field or a full guard can be added, and the input can be saved, with all the old Sₖ fields intact. A free menu has no protected block. On a bracket the new input contains just the passive field or guard. H and T are unavailable in a waiting menu. |
+| Unprotected negative opened, including a switch from a pending descent | The active side is the corresponding entry of §5.1. The old mixture is sealed under the bracket. Only a single selected partner can add a tail. A positive has spent one sign. A negative reflects the opened side. A passive partner supplies no old active field. H or T, if available, can save that side with only a passive field or guard. |
+| Descent of C⁻ | Restores its own stored input, alone or with one contribution that has paid at least d−1 ≥ 1 positives. An intact Sₖ already *inside* that input may reappear. A new contribution cannot be Sₖ. |
+| Descent of S⁻ | Enters b alone or with at most S₂. Any later return from that interior has to pass the separate exit test below. |
+| Stored input restored, including a spare at the base | If it contains an Sₖ, it is free and contains no protected block. If it contains a protected block, it contains no S field. Nested inputs obey this same disjunction separately. An added short contribution may coexist with a block but cannot give equality at h = k. |
+| Reserve writer and its spares | §4 gives the original input, a solitary guard descent, a T request, or T with at most J_d. None combines a recovered Sₖ with a new block. |
+| Ordinary writer, launch or live interior returning to a nonterminal base | At most one extra contribution survives. Private padding yields at most Kᵢ with i ≤ d+1. A body run yields Sₙ with n ≤ k. The only new equality at h = k is the case proved below. |
+| Terminal exit | Its own side contributes only B. A terminal grant may be the **payer** at a different body's nonterminal exit. That case keeps the terminal cursor and the other body's actual base. |
+
+In the unprotected opening row there is a particularly dangerous
+case. K₀ is F(Y(z′)), with Y(z′) = F^k(A). On the request for
+that F the old mixture y acts on P(Y(z′),[y]). There is no
+active copy of y in the new argument. Selecting Sₖ as the old
+function means using V(Sₖ₋₁) on this very argument. The
+ordinary V formula exposes Sₖ₋₁ alongside it. In either
+continuing child the old argument had no other accessible
+Sₖ. A copy of y serving as a function can select another
+partner, but that selection again pays the same one sign to
+contribute its tail. A bracketed copy cannot be reopened by a
+returning sibling, by Local §2. Thus the **extra** minus of K₀
+is outside the k minuses of Y. At h = k the surviving companion
+has index at most k−1. The block may proceed alone.
+
+For the remaining nonterminal exit case write p for the payer's
+base and z for the base just restored. In a private writer or
+launch both are the site's stored argument. In a live interior
+they can differ. The cursor comparison in §5.3 is required for
+these particular occurrences. By §4 the payer has at least a
+consecutive positives immediately before its current suffix.
+If k remain, the maximal run has length at least a+k and at
+most c = a+k. Its left endpoint is therefore exactly the start
+of those a payments. There was no deletion on the paying path
+in this run. Restoring z either gives no block, or gives its
+unique protected block with no S companion in z itself. In the
+latter case attach the record just described. In particular
+the proof never searches a free menu for a suitable block.
+
+**Preservation during the descent.** Opening the waiting
+negative removes all the old active fields from the argument.
+To preserve the proposed pair one must select that positive
+companion as partner. This sends (h,n) to (h−1,n−1). Equality
+is preserved exactly when it held before, and the new opposite
+pair is appended to its witness. Ordinary positive exposure
+which retains the old copy leaves its record alone and gives
+the new one a strict inequality. A restart drops the waiting
+field. Opening a different negative abandons the descent and
+uses the unprotected opening row above. With no positive partner
+the waiting side can continue alone. These are all updates of
+a surviving pair. They also show why positives from different
+copies cannot be pooled to make the final payment.
+
+Consequently at h = 0 a surviving second cursor must be S₀
+and must have the full record. Its k payments follow the
+preceding a without a gap on that path. Neither a true block
+nor an Sₖ needs to be unique in the whole term. The claim
+concerns the two occurrences that reach this entrance.
+
+**Formal version.** The proof of exclusion stores the consequence
+of the record needed at the next entrance. In [Menu](../lean-g3/G3/Menu.lean)
+the `Wait.pay` condition for this companion requires the destination
+for every j with h+j ≤ n. At equality only j = 0 is possible.
+For a short contribution there is no such j. In
+[MenuSteps](../lean-g3/G3/MenuSteps.lean), `Coin.after_partner`,
+`Token.short`, `freeCan` and `waitCan` enforce the loss at K₀,
+including after a switch. `Wait.advance` and `Wait.rules` preserve
+the obligation. [FullPayment](../lean-g3/G3/FullPayment.lean)
+formalizes the artificial success, its exact price and the
+three sources of an exit. The actual destination required
+at equality is proved in [Trace §3](../crossing/Trace.md).
 
 ### 5.6. The address of the true successor
 
@@ -527,8 +744,12 @@ test deliberately uses a short terminal outside §5 and obtains
 an actual marked terminal call in 795 contractions.
 
 The second program goes through two visits to the **same
-marked block** with parameters satisfying §5. It uses artificial
-words so that no tape or state labels are needed. Put
+marked block**. This is a constructive route test only. Its
+artificial words violate §5 hypothesis 2. In Yₑ the final V of A
+meets the initial V^c of Q. The same adjacency occurs in I after
+V^ℓ F V. The resulting run has length c + 1, namely 22, 25, 49 and
+97 at the four tested values of k. No all-branches conclusion is
+drawn from this example. The words are
 
     A = F^k V^ℓ F V       Q = V^c F^ℓ V F       E = F^a
     Y = A Vₘ E           Yₑ = A Q F

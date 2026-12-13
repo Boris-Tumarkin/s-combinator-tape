@@ -194,6 +194,69 @@ including its last instruction and every spare. In
 particular the helper M(u,b) never acts on an arbitrary
 ordinary input in this calculation.
 
+### Why the interface table is exhaustive
+
+Fix the tag being tested. For a concrete application t define
+C(0,t) to hold always. Define C(n+1,t) to mean that no occurrence
+of the marked call is enabled in t and that C(n,t′) holds for
+**every** single innermost successor t′. The excluded observation
+is the genuine call with normal operands. Marker §§2–3 show that
+this suffices for the raw subtree test. Using the bound n keeps
+the proof valid on infinite computations.
+
+At each n keep these obligations together.
+
+* An ordinary call has a represented function field on a
+  represented sealed argument. Each available positive has
+  the prescribed continuation on that argument. A mark with
+  the terminal argument is the one successful exit.
+* A request is a represented field from a mixture y, applied
+  to the bracket of **that same** y. An opening continues with
+  y on the opened tail wrapped by the blocked bracket. This
+  retains the partner set of the request until a field is
+  selected.
+* A site has one of its actual remaining instruction lists
+  on its constructed argument. Its possible spare starts are
+  precisely the suffixes, including the original input and
+  the fully built word. Auxiliary calls are the returning
+  computations displayed in this section or are permanently
+  blocked at the parent with each child checked separately.
+
+Here is the induction rule which makes this list sufficient.
+An application has a root step, a left step, a right step or no
+step. A normal operand allows no step inside it. A split on
+normal operands is therefore forced if a step is taken there.
+In a returned helper follow its displayed finite computation
+until either the budget ends or its result is available.
+When one child cannot return, the parent has no root step at
+any later time. C for the two children then implies C for the
+parent by induction on the budget, reducing the bound for the
+untouched child as well. Failure persists after a step, since
+a return afterwards would be a return before the step.
+When both children return, uniqueness of the two results makes
+the next application independent of their interleaving. Until
+then a hit must be inside one child. This covers partially
+reduced contexts as well as the displayed complete calls.
+
+To close the induction, a join recurs on either child, a
+wrapping on its sealed field, and G on the reflected argument.
+The F ordinary case reflects or blocks as calculated above.
+The F bracket case supplies the opened argument to the
+requesting mixture. V, H and T use the two M branches, with
+the first giving the passive action or the exact compiler site
+and the second applying the old argument to the enlarged data.
+A bracket in that second branch returns locally. The E spare
+and each remaining Push use the compiler case above. O and its
+tag extensions end in the passive cases. Those are all outer
+constructors of Supply §2. Each recursive invocation on a
+new application follows at least one contraction. Selecting a
+subfield without a contraction strictly shortens the remaining
+path in the existing join. Thus induction on the budget and
+then the selection depth suffices. Supply §5 supplies the
+actual closed collection of represented arguments. The formal
+versions are `Exclude.Clear`, `Exclude.Rules` and
+`Exclude.rules`.
+
 All constructed top-level values in the continuing
 calls are now accounted for. A joining operation or
 wrapping preserves sealing. Every compiler step produces

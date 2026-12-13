@@ -1,0 +1,15 @@
+> python -B verify.py
+seed sha256 ae031fa031093526b9a6e43dc6519db10b57eae6f32667f6ab7c085eddf37636
+schedule sha256 820c2a8458ffb50042b86d08caed9c5156adaa9816a3da69eff18d3a7b14e214
+verified 3256650 innermost steps to enabled detector 10
+seed sha256 bcb072e17bf713009402867bd30eff15a4c57d712f65e06b343fa407a1e14c32
+schedule sha256 820c2a8458ffb50042b86d08caed9c5156adaa9816a3da69eff18d3a7b14e214
+verified 3256650 innermost steps to enabled detector 11
+> python -B loop.py
+seed sha256 bcb072e17bf713009402867bd30eff15a4c57d712f65e06b343fa407a1e14c32
+checked 1036266 S leaves, no [A]
+A leaves 28 minimum new right-child leaves 1036261
+> python -B example.py
+local certificate states 364
+{'width': 12, 'slots': 8, 'k': 90, 'b': 64, 'm0': 82, 'menu': 11, 'writes': 27, 'data': 43062, 'instructions': 54664, 'leaves': 1036265}
+{'width': 12, 'slots': 8, 'k': 16400, 'b': 64, 'm0': 82, 'menu': 11, 'writes': 27, 'data': 7170532, 'instructions': 9123024, 'leaves': 173074145}

@@ -4,7 +4,18 @@ Use Python 3.10 or later from the crossing folder. To repeat the finite checks w
 
     python -B reproduce.py
 
-The recorded standard output is in results.txt. No previous package or third-party module is needed.
+The original standard output is in results.txt. The review rerun is in
+[retest.txt](retest.txt). No previous package or third-party module is
+needed. The separate [Lean proofs](../lean-g3/README.md) and
+[small-run replay](../small-run/README.md) have their own entry points.
+
+From the **parent** of this folder, run the additional review checks with
+
+    python -B origin_test.py
+    python -B raw_walk.py small-run
+    python -B raw_walk.py one-step
+
+The first command checks artificial mixed pairs without an ancestry restriction. The next two replay the small S schedules and check the address walk on the resulting trees. The [nine-row example](../one-step/README.md) includes a real control transition to halt. The scripts use the short locks supplied with these examples. None of the three tests is a substitute for the all-branch argument in [Trace](Trace.md).
 
 ## 1. One machine
 
@@ -61,4 +72,12 @@ The raw match needs no machine data. The decoder table is fixed at compilation. 
 | [signs.py](signs.py) | Equality with a direct small S construction, compressed word layouts and prefix arity. |
 | [events.py](events.py) | Raw matcher on an actual small S reduct, direct comparisons of 675 stack updates, wrong-top and join checks, and decoding compressed fixtures for five successive event rows. |
 
-The event fixtures are built from reference rows to exercise the decoder at full word lengths. They are separate from the literal reduction experiment. The universal soundness argument is the combination of the local, supply, observation, reading and trace proofs. Only the finite lock certificate is a computational dependency of that proof.
+The event fixtures use reference rows to exercise the decoder at
+full word lengths. The additional small run replays a specialized
+halting instance in pure S. Neither experiment substitutes for
+the unbounded proof. In Lean the finite lock property is a theorem
+with a checked proof term. Its auxiliary evaluation is optional.
+The formal compiler enumerates the finite legal packet alphabet
+directly. The Python compiler can filter unreachable entries.
+The project contains no formal assertion equating the two
+implementations.

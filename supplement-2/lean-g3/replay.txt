@@ -1,0 +1,5 @@
+Lean 4.36.0
+LEAN_NUM_THREADS=1
+lake env leanchecker --fresh --verbose G3
+replaying G3 with --fresh
+Exit code 0

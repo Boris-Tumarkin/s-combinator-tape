@@ -31,9 +31,9 @@ now also covers the output part of Theorem 1 and the existence of a fair schedul
 Appendix A, which states the output reader as a definition, and Section 8 is updated. v1.3
 (12 December 2026): adds the folder supplement, a subsection of Section 8 that lists its content,
 and an acknowledgment; the proofs of the paper and the Lean files are unchanged. The Abstract and Sections 1 to 7
-are unchanged in all four versions. On 13 December 2026 the folder supplement-2 was added; the
-paper, the Lean files and the folder supplement were not changed, and the paper is still
-version 1.3.
+are unchanged in all four versions. On 13 December 2026 the folder supplement-2 was added, and
+on the same day its second edition with a Lean 4 proof; the paper, the Lean files in the folder
+lean and the folder supplement were not changed, and the paper is still version 1.3.
 
 **Supplement.** The folder [supplement](supplement/README.md) holds further results that the paper
 does not depend on and that are not machine-checked: the program of the machine inside the term
@@ -42,11 +42,15 @@ control systems, and an equality gate in pure S. Its README states what was test
 open.
 
 **Supplement 2.** The folder [supplement-2](supplement-2/README.md), added on 13 December 2026,
-holds a proposed proof of a stronger statement for innermost reduction: a machine halts exactly
-when one fixed pattern with two holes occurs as a subtree, with no path to follow and no machine
-table in the test. It is not machine-checked and not reviewed by a human expert. Three
-adversarial test sessions found no counterexample. Its README lists the tests, their limits and
-the known gaps of the written proof. The paper does not depend on it.
+holds a stronger statement for innermost reduction, with a Lean 4 proof: for every deterministic
+two-stack machine and every input, the machine halts exactly when one fixed pattern with two
+holes occurs as a subtree, with no path to follow and no machine table in the test. The Lean
+theorem is `G3.Encoding.fixed_pattern` in supplement-2/lean-g3/G3/Halting.lean. It builds with
+Lean 4.36.0 without `sorry` and uses only the three standard axioms. Not in the Lean proof:
+reading the output from a match by a fixed walk, the undecidability of the machine model, and
+the Python programs. No human expert has reviewed it. Its README gives the audit of the Lean
+project, the limits, and the adversarial tests of the first edition. The paper does not depend
+on it.
 
 **Licence.** Programs: MIT (see LICENSE). Paper (Proof.md, Proof.html, Proof.pdf) and the notes of
 the two supplements: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>.
@@ -66,7 +70,7 @@ the two supplements: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>.
 | review/ | Independent review tools (see below) |
 | lean/ | Lean 4 formalization (see the next section) |
 | supplement/ | Further results, not machine-checked (see supplement/README.md) |
-| supplement-2/ | A fixed two-hole pattern for halting: proposed proof, not machine-checked (see supplement-2/README.md) |
+| supplement-2/ | A fixed two-hole pattern for halting, with a Lean 4 proof of the halting equivalence in supplement-2/lean-g3 (see supplement-2/README.md) |
 
 ## Lean 4
 

@@ -1,15 +1,17 @@
 # Supplement 2: a fixed two-hole pattern for halting
 
-Added on 13 December 2026. This folder holds one research note with its programs. The paper
-[`../Proof.md`](../Proof.md) (version 1.3) and the first supplement
+This folder holds one research note with its programs and a Lean 4 proof of its main theorem.
+The paper [`../Proof.md`](../Proof.md) (version 1.3) and the first supplement
 [`../supplement`](../supplement/README.md) do not depend on it and are unchanged.
 
-**Status: a proposed proof. It is not machine-checked and no human expert has reviewed it.**
-Three adversarial test sessions found no counterexample. They also found one false sentence and
-several steps that the note asserts without an argument. All of these are listed below.
+**Status, second edition (13 December 2026): the main theorem is checked in Lean 4.** The Lean
+project in [`lean-g3`](lean-g3/README.md) proves the theorem below for every deterministic
+two-stack machine and every input. It was built from source and audited on a second computer;
+the result of that audit is in this README. Three things are outside the Lean proof. They are
+listed under "What the Lean proof does not cover". No human expert has reviewed the work.
 
-A test can find an error. It cannot prove a statement about all inputs. Read every count below
-as "no counterexample was found", never as a proof.
+The first edition of this folder (commit 792ae9d, 13 December 2026) held the note without a
+Lean proof, as a proposed proof. The tests of that edition are kept below.
 
 ## The statement
 
@@ -20,39 +22,119 @@ application. Fix
     B = P(O,T₉)           A = P(O,T₁₀)
     D = P([A],[*]) · P(B,[*])
 
-The two stars are independent holes that match any subtree. The note claims an effective
-encoding E of deterministic two-stack machines with their inputs as closed S trees such that
-these four statements are equivalent:
+The two stars are independent holes that match any subtree. There is a computable encoding E of
+deterministic two-stack machines with their inputs as closed S trees such that these four
+statements are equivalent:
 
 1. The machine halts on the input.
 2. Some finite sequence of single innermost contractions from E reaches a tree that contains D.
 3. Every fair innermost schedule from E reaches a tree that contains D.
 4. Some iterate of the parallel innermost tick from E contains D.
 
-The test is a literal search for D as a subtree. It uses no path to the match, no machine
-table, and no comparison between the two holes. A fixed walk from the match reads the final
-stacks. A second version of the statement reports every machine step by a tagged call of the
-same shape.
+The tree E has exactly one redex, at the root, also when redexes that are not innermost are
+counted. The test is a literal search for D as a subtree. It uses no path to the match, no
+machine table, and no comparison between the two holes.
+
+### The statement in Lean
+
+[`lean-g3/G3/Halting.lean`](lean-g3/G3/Halting.lean):
+
+    def Halts (M : Machine m n) (x : Config m n) : Prop :=
+      ∃ s, (Orbit.run M.step x s).control.val = m
+
+    def pattern (t : Tm) : Prop := ∃ u w : Tm,
+      Inside ((S ⬝ (S ⬝ tag 10) ⬝ (S ⬝ u)) ⬝ (S ⬝ B ⬝ (S ⬝ w))) t
+
+    theorem fixed_pattern (M : Machine m n) (x : Config m n) :
+        (∀ p u, StepAt p (seed M x) u ↔ p = [] ∧ u = firstTick M x) ∧
+        (Halts M x ↔ ∃ t, IRed (seed M x) t ∧ pattern t) ∧
+        (Halts M x ↔ ∀ r : IRun, r.tree 0 = seed M x → r.Fair →
+          ∃ s, pattern (r.tree s)) ∧
+        (Halts M x ↔ ∃ s, pattern (ticks s (seed M x)))
+
+A machine has the states 0 to m, where m is the halt state, and n stack symbols. A state
+selects one of the two stacks. A rule reads the top of that stack, or finds it empty, gives the
+next state and replaces the top by at most two symbols (at most one on an empty stack). The
+numbers m and n, the machine and the input are arbitrary. `seed M x` is the encoding E.
+
+## What the Lean proof does not cover
+
+1. **Reading the output from a match.** The note also claims that a fixed walk from every
+   single match reads the row of the machine that the match reports. That walk is a written
+   argument ([`crossing/Theorem.md`](crossing/Theorem.md), Section 5). Lean proves less here:
+   `tag_iff` gives the exact set of event tags that can occur, and `Payload.correct` decodes
+   the time and the old and new configurations from a successful final row. The halting
+   equivalence does not use the walk.
+2. **Undecidability of the machine model.** That halting of two-stack machines is undecidable
+   is the textbook fact; `crossing/Theorem.md`, Section 1, gives the simulation of a one-tape
+   machine. It is not formalized.
+3. **The Python programs.** The Lean encoding and the Python compiler enumerate their packets
+   differently. Lean proves nothing about the Python programs, about running times or about the
+   small examples.
+
+Further limits of the result itself:
+
+* All four statements are for innermost reduction. Nothing is asserted for other orders.
+* The match is an event. The matching application is an enabled redex and the next contraction
+  can remove it. An observer must test every tree of the history.
+* The trees are very large. In the Lean encoding the central parameter is
+  k = 37,285,423,100 for the smallest machine (m = 0, n = 0) and 152,696,655,100 for m = n = 1.
+  No tree of the general encoding can be built or reduced. The two replays below use special
+  small parameters.
+
+## Audit of the Lean project
+
+Done on 13 December 2026 on a second computer (Windows, Lean 4.36.0, commit 611c117b), from the
+files of this folder, with no build products.
+
+| Check | Result |
+|---|---|
+| Source scan of all 111 Lean files (17,725 lines, 1,324 theorems) | No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `opaque`, `extern`, `implemented_by`. No macros and no elaborators. The only imports are `Std` and the project's own modules. One notation, `⬝` for application. |
+| `lake build` | Exit 0 in 175 s. 109 modules, no error, no warning. |
+| `#print axioms G3.Encoding.fixed_pattern` | `propext`, `Classical.choice`, `Quot.sound`: the three standard axioms, nothing else |
+| `lake env lean Audit.lean` (155 named results) | Output equal to [`lean-g3/audit.txt`](lean-g3/audit.txt) line by line. No result uses another axiom. |
+| The statement as the kernel stores it (`#check`, full names) | Quantified over m, n, the machine and the input. No further hypothesis. |
+| Every definition that the statement uses, printed and read: terms, innermost step, run, fairness, parallel tick, subtree, the constants of D, machine, step, `Halts` | They say what the statement above says. The constants equal G, O, A, B and D as written. |
+| The encoding `G3.Encoding.seed` | An ordinary compiled definition. Its axioms are `propext` and `Quot.sound`, without `Classical.choice`. So the encoding is a computable function. |
+| The five files in `lean-g3/STape` | Byte-identical to [`../lean/STape`](../lean/STape) of the paper. Terms, steps, runs, fairness and the parallel tick are the definitions of the paper's Lean package. |
+| Two concrete machines, in a separate file written for the audit: one that is in the halt state from the start, one that never leaves state 0 | From `fixed_pattern`, Lean derives that the pattern appears on the first seed (on some tick and on every fair run) and never appears on the second. So the statement is not empty in either direction. |
+| `lake env leanchecker --fresh --verbose G3` (replays the project and all that it imports in a new kernel environment, one thread) | Exit 0 in 271 s |
+| `lake env lean RunLocks.lean` | 35,238 distinct factors of length 128, none of period two |
+
+The audit read the statement, the definitions and the axioms. It did not read the 17,725 lines
+of proof; the Lean kernel checks those. The audit file with the two machines is not in this
+folder.
+
+To repeat it, with [elan](https://github.com/leanprover/elan) installed:
+
+    cd lean-g3
+    lake build
+    lake env lean Audit.lean
+    lake env lean RunLocks.lean
+    lake env leanchecker --fresh --verbose G3
+
+[`lean-g3/README.md`](lean-g3/README.md) says which file proves which part.
 
 ## What is here
 
-Read the files in this order. The links inside the notes use these three folders.
-
-| File | Content |
+| Path | Content |
 |---|---|
+| [`lean-g3/`](lean-g3/README.md) | The Lean 4 project. The main theorem is in `G3/Halting.lean`. |
+| [`CHANGES.md`](CHANGES.md), `review.diff` | What changed in the notes from the first edition to the second, by remark |
 | [`crossing/README.md`](crossing/README.md) | The note's own overview |
 | [`crossing/Theorem.md`](crossing/Theorem.md) | The statement, the machine model, the row format, soundness and completeness, reading the output |
 | [`paired/Local.md`](paired/Local.md) | The reduction rules that are used: returns, the nonreturn lemma, the table of calls |
-| [`paired/Supply.md`](paired/Supply.md) | The seed, the intended route (reserve, delivery, write, launch), what the other branches can deliver, the menu theorem |
+| [`paired/Supply.md`](paired/Supply.md) | The seed, the intended route, what the other branches can deliver, the menu theorem, the origin of a paid pair |
 | [`crossing/Marker.md`](crossing/Marker.md) | D can arise only when the last negative sign is opened with the marked positive sign as partner |
 | [`crossing/Locks.md`](crossing/Locks.md) | Three lock words of 6,000 signs and their certificate |
 | [`arithmetic/Rails.md`](arithmetic/Rails.md) | The sign words, the two readings, the entry lemma and the colour lemma |
 | [`crossing/Trace.md`](crossing/Trace.md) | Every S history with a match gives one synchronized reading of one list |
 | [`crossing/Guide.md`](crossing/Guide.md) | The compiler and how to run the programs |
+| [`small-run/`](small-run/README.md), [`one-step/`](one-step/README.md) | Two small complete reductions from a seed to the pattern, with recorded schedules |
+| `origin_test.py`, `raw_walk.py` | The test of pairs of unrelated origin, and the walk from a match to the reported row |
 
-The files are unchanged copies of the text that was tested. Known errors are listed below and
-are not corrected in the files. The note's overview mentions an HTML edition. It is not
-included here.
+The notes are the second edition of the text. The note's overview mentions an HTML edition. It
+is not included here.
 
 ### How the construction works, in short
 
@@ -62,51 +144,72 @@ configuration. Two readings of the same list, one row apart, compare each row wi
 Every token of a row is a word of positive and negative signs. A step of the two readings
 consumes one positive and one negative sign together, or deletes one positive sign. The pattern
 D appears when the marked positive sign of the last row header meets the last negative sign of
-the list. The note claims that this can happen only for a true halting history.
+the list. This can happen only for a true halting history.
 
 ### Relation to the paper and to the first supplement
 
-| Result | Test for halting | Where the machine table is |
-|---|---|---|
-| Theorems 1 and 2 (paper, Lean-checked) | A regular tree test that follows a path | In the test |
-| Theorem 3 (first supplement) | A fixed first-order test that follows a path of unbounded length | In the term |
-| This note | One fixed pattern with two holes, anywhere in the tree | In the term |
+| Result | Test for halting | Where the machine table is | Checked in Lean |
+|---|---|---|---|
+| Theorems 1 and 2 (paper) | A regular tree test that follows a path | In the test | Yes, with the limits stated in the paper |
+| Theorem 3 (first supplement) | A fixed first-order test that follows a path of unbounded length | In the term | No |
+| This note | One fixed pattern with two holes, anywhere in the tree | In the term | Yes, the halting equivalence |
 
 * Theorem 4 of the first supplement shows, given the decidability of normalization, that no
   finite list of exact trees can signal halting under innermost reduction. It does not cover
   patterns with holes of unbounded size. The pattern D has two such holes. The two results do
   not contradict each other.
 * The first supplement leaves a goal open: to select the true cell without a path (G3). This
-  note does not reach that goal in that form. It uses a different construction, and it says
-  itself that it does not change the earlier linked-stack program.
-* The machine model is a finite control with two stacks. `crossing/Theorem.md`, Section 1,
-  gives the simulation of a one-tape machine.
+  note does not reach that goal in that form. It uses a different construction.
 
-### Limits that the note states itself
+## The small replays and the programs
 
-* All four statements are for innermost reduction. The note makes no assertion for outermost
-  contractions.
-* The match is an event. The matching application is an enabled redex and the next contraction
-  can remove it. An observer must test every tree of the history.
-* Wrong candidate histories exist inside the term and are reduced as well. Only the pattern D
-  is claimed to be reliable.
-* The constants are very large. For the four example machines of the tests the words of one
-  seed have between 2·10¹⁵ and 10¹⁷ signs. No program reduces a whole machine to its halt, and
-  none can at this size.
+All of the following were run again on 13 December 2026 with Python 3.12.9. Every output was
+equal to the recorded one.
+
+| Program | Result |
+|---|---|
+| `small-run/verify.py` | A seed of 1,036,265 leaves for a machine that starts in its halt state reaches D after 3,256,650 innermost contractions. A second seed, for a machine that loops, reaches after the same number of contractions the pattern with tower index 11 in place of 10, and that tree does not match D. Each contraction is checked to be innermost. |
+| `small-run/loop.py`, `example.py`, `guide.py` | The premises of the argument that the looping seed never shows D; the word conditions and sizes; the two readings on one word |
+| `one-step/verify.py` | A seed of 2,595,832 leaves for a machine that makes one real step and then halts reaches D after 10,444,652 innermost contractions |
+| `raw_walk.py small-run`, `raw_walk.py one-step` | From each of the three matches the fixed walk reaches the expected final row |
+| `origin_test.py` | Among 45, 8,096 and 16,896 pairs of fields put together without regard to origin, only the marked block beside an intact Sₖ gives a successful reading |
+| `crossing/reproduce.py` | The six programs of the first edition, unchanged, give the output in `crossing/results.txt` |
+
+These replays use short lock words and a palette restricted to the packets of the example. They
+are special cases of the construction, not instances of the Lean encoding. The programs
+`small-run/run.py` and `one-step/run.py`, which search for the schedules, were not run again.
+
+    python -B origin_test.py
+    python -B raw_walk.py small-run
+    python -B raw_walk.py one-step
+    cd crossing
+    python -B reproduce.py
+
+Python 3.10 or newer, standard library only, assertions enabled.
 
 ## Who wrote what
 
-* **ChatGPT** (OpenAI) wrote the note and all programs in this folder.
-* **Claude** (Anthropic, model Claude Fable 5.2) wrote this README. It ran the tests reported
-  below in three separate sessions and one follow-up, each with the instruction to break one
-  part of the note.
+* **ChatGPT** (OpenAI) wrote the note, all programs and the Lean project in this folder.
+* **Claude** (Anthropic, model Claude Fable 5.2) wrote this README, ran the adversarial tests of
+  the first edition, and did the audit of the Lean project reported above.
 * **Boris Tumarkin** directed both systems and passed the output of each one to the other.
 
-The adversarial tests used programs written for each test, with reducers and models that are
-independent of the note's programs. Those test programs are not in the repository. The counts
-below are given as they were logged.
+## Tests of the first edition
 
-## What was tested
+Before the Lean proof existed, the first edition of the note was tested in three separate
+sessions and one follow-up, each with the instruction to break one part of it. The tests used
+programs written for each test, with reducers and models independent of the note's programs.
+Those programs are not in the repository. The counts are given as they were logged.
+
+A test can find an error. It cannot prove a statement about all inputs. Read every count as
+"no counterexample was found". The halting equivalence now rests on the Lean proof, not on
+these tests.
+
+The tests found no counterexample. They found one false sentence and several steps that the
+first edition asserted without an argument: 13 remarks, listed in the README of commit 792ae9d.
+The second edition answers each remark; [`CHANGES.md`](CHANGES.md) says where. The revised text
+was not tested again. The section numbers below are those of the first edition, which the
+second edition keeps.
 
 ### The reduction rules and the pattern (`paired/Local.md`, `crossing/Marker.md`, `paired/Supply.md` Sections 1 to 3 and 5.6)
 
@@ -142,101 +245,23 @@ needs cost 4.
 |---|---|
 | The three lock words recomputed with independent code | The hashes agree. Length 6,000, weight 0, every fragment weight at most 2 in absolute value, all 35,238 factors of length 128 distinct. Off the intended alignment the longest opposite stretch is 52. |
 | A reading engine written by the tester, against explicit search on 60 random instances | Equal |
-| All lists of palette packets up to 17 packets, on a row format without machine content and without guesses (28,486 games) | Accepted: the true history and 16 lists with a passage in the reverse direction. The real row automaton rejects these 16 by its guesses (see remark 3). |
+| All lists of palette packets up to 17 packets, on a row format without machine content and without guesses (28,486 games) | Accepted: the true history and 16 lists with a passage in the reverse direction. The real row automaton rejects these 16 by its guesses. |
 | Every alternative that `Rails.md`, Section 1, permits at an entry, at every entry: 547 changed lists, 307 viable prefixes and 150 of their extensions | Only the true list is accepted |
-| The real row automaton for two small machines: true histories, and 344 wrong lists (wrong top symbol, state, row kind, data, guesses or header; skipped, repeated or exchanged rows; early end; wrong width) | The true histories are accepted. 18 wrong lists are accepted; all 18 differ from a true history only in a guess about a row that does not exist. |
+| The real row automaton for two small machines: true histories, and 344 wrong lists (wrong top symbol, state, row kind, data, guesses or header; skipped, repeated or exchanged rows; early end; wrong width) | The true histories are accepted. 18 wrong lists are accepted; all 18 differ from a true history only in a guess about a row that does not exist. They report no false halt and no wrong step. |
 | Full size: locks of 6,000 signs, k = 15,612,500, the true history and all 243 lists that deviate in one packet | Equal to the packet-level prediction in every case |
 | 13,312 common starting points of the two readings outside the launch padding | None succeeds |
 | Common starts inside the private word of a writer, at every run of the word: on the format without machine content (10,229 starts on true histories; all 21 packets with every palette list; 880,572 starts with the alternatives present), on two real machines (206,195 starts), and at full size (1,090,894 starts) | None succeeds |
 | The pairs that a writer can leave at its first return (its base beside K, or beside a suffix of the same packet), and every start in the launch word other than the padding | None succeeds. The start in the padding succeeds every time. |
-| Pairs of fields of unrelated origin, at the sign level only: a true block beside a suffix Sᵢ, two suffixes, K beside a suffix | A true block beside Sₖ can succeed: 123 of 2,686 pairs, of which 21 are the states of the true reading (see remark 13). No other pair succeeds. |
+| Pairs of fields of unrelated origin, at the sign level only: a true block beside a suffix Sᵢ, two suffixes, K beside a suffix | A true block beside Sₖ can succeed: 123 of 2,686 pairs, of which 21 are the states of the true reading. No other pair succeeds. So the sign readings alone do not give soundness; the proof needs the origin of the pair (`Supply.md` 5.5, `Trace.md` Section 3; in Lean `FullPayment.lean`, `MenuSteps.lean`, `Boundary.lean`, `Sound.lean`). |
 | The row automaton against an independent simulator of two-stack machines: 111,800 rows, 8 machines, pops on an empty stack, replacements of length 0, 1 and 2 | Equal |
 | The sign slots against a direct statement of the vertical test: 245,000 pairs | Equal |
 | All accepted lists of real packets up to 13 rows, 8 machines with 3 inputs each: 218,452 nodes, 414 accepted lists | Every row D and the final row lie on the true orbit of the machine. The halt tag appears only after a halt. Rows Q off the orbit occur, up to 7 in a case, before a passage in the reverse direction; they report nothing. |
 | Parameters across `Rails.md`, `Supply.md` and `Trace.md`, on the words of one real machine | Consistent. The word hypotheses of `Supply.md`, Section 5, hold. |
 
-### The note's own programs
+### Limits of these tests
 
-`python -B reproduce.py` in the folder `crossing` runs six programs. On 13 December 2026 with
-Python 3.12.9 each of the six gave output identical to `crossing/results.txt`. These programs
-test parts of the construction at reduced size and on the intended route.
-
-### Not tested
-
-* No whole machine was reduced to its halt, at any size.
 * All branches were explored completely only up to cost 3, and only for words with k ≤ 7. The
   trap above is complete only to cost 3; beyond that the runs were restricted or random.
 * The real compiler tables (452 slots and more) were not used in the full-size reading.
 * That the reading rules of `Rails.md`, Section 1, describe S reduction was compared with
   literal reduction only up to cost 2.
-* The converse direction of `Trace.md`, Section 5, was replayed on one instance only.
-* The size of the S tree and the time to build it were not measured, only the numbers of signs.
-* Nothing is formalized in a proof assistant.
-
-## Known errors and remarks
-
-1. `paired/Supply.md`, Section 6, says that the words of `double.py` satisfy the hypotheses of
-   Section 5. They do not: two of the words contain a positive run of length c + 1 (22, 25, 49
-   and 97 signs for k = 7, 8, 16 and 32). No effect was found. Among the 811,557 states of the
-   complete exploration of these words, none violates the menu theorem.
-2. The word "fair" is not defined. The proofs hold with this meaning: every enabled redex is
-   contracted after finitely many steps.
-3. `crossing/Theorem.md`, Section 4, allows a passage from a row D to the next row Q in the
-   reverse direction. There the next row is shorter, so "each row has one more token" is not
-   true of the physical rows. The last cell of that row D is then never compared (655 cases in
-   the search above), and the argument needs that its content is forced. A change of row kind
-   across such a passage is excluded by the guesses, which the text does not say. In the search
-   above, no accepted list has a row D or a final row off the true orbit.
-4. `arithmetic/Rails.md`, Section 7, holds for the launch word only if "packet" is read as the
-   last packet of the launch.
-5. `crossing/Trace.md`, Section 3, uses "fewer than L positives in a row" for the b entrance.
-   The step needs more: fewer than L positives before the third negative of b. This stronger
-   fact holds for the layout; the number is at most 4.
-6. `crossing/Trace.md`, Section 4, and `crossing/Theorem.md`, Section 4, exclude every common
-   start of the two readings outside the launch padding in one sentence that cites
-   `Rails.md`, Sections 7 and 8. One of the cases is a start inside the private word of a
-   writer, which `Rails.md` does not treat. A test of these starts found none that succeeds
-   (see the table). The written argument is still missing.
-7. `arithmetic/Rails.md`, Section 5, entry lemma: its hypothesis on the other reading is
-   asserted at every arrival. It is not derived as an invariant of the readings.
-8. `paired/Supply.md`, Section 5: the terms "compiler interval" and "sterile work" and the end
-   of a private interval are not delimited. The paragraph on a change of strand in 5.2 and
-   Section 5.3 are stated with little argument. Fields are identified "by origin"; the note
-   does not argue that two equal trees of different origin cannot exchange roles. All of this
-   was tested as described above, not proved.
-9. `paired/Local.md`, Section 2, last paragraph, and `crossing/Marker.md`, Sections 2 and 3,
-   argue completeness by a list of cases without a stated invariant. For the main claim of
-   `Marker.md` a tester gave a shorter argument: every node outside the two starting operands
-   has a right child with at least as many leaves as the starting argument, so the small trees
-   [B] and [[A]] are never built again; a node [B] · q then arises only as a child call of the
-   last negative sign on a bracket, and a node [[A]] · q only from a marked positive sign on a
-   bracket; so every occurrence of D is an enabled redex of a marked positive sign on the
-   opened last negative sign.
-10. `paired/Supply.md`, Section 4, "Final run", is short. It is the source of the bound
-    c − a = k, which has a margin of exactly one sign.
-11. Packets that are not in the palette can pass: a mark on another header, or the other form
-    of a tail, on an otherwise true history. The compiler cannot write such packets. Soundness
-    therefore needs the palette exactly as `Rails.md`, Section 3, and `Theorem.md`, Section 3,
-    define it.
-12. The 18 accepted wrong lists of the test with the real row automaton carry a wrong guess in
-    the final row about a following row. No such row exists, and `Rails.md`, Section 3, leaves
-    that guess free. They do not report a false halt or a wrong step.
-13. The sign readings alone do not exclude a true block beside a suffix Sₖ of unrelated origin.
-    In the test, 102 such pairs give a successful reading. The smallest one reads no list at
-    all: a packet with the marked header as the block, beside the suffix Sₖ of the last grant of
-    the terminal packet. The note says this itself (`Trace.md`, end of Section 4, and
-    `Rails.md`, end of Section 7). Soundness therefore rests on the origin claim of
-    `Supply.md` 5.5 and on the backward tracing of `Trace.md`, Section 3: such a pair can arise
-    only at the end of a packet, beside that packet's own continuation, from the other reading.
-    The claim 5.5 was tested on all branches up to cost 3 with no violation. It is the step of
-    the proof that carries the most weight.
-
-## How to run
-
-Python 3.10 or newer, standard library only, assertions enabled.
-
-    cd crossing
-    python -B reproduce.py
-
-The six programs take less than a minute together. `crossing/results.txt` holds the expected
-output. `crossing/Guide.md` explains the compiler and what each program checks.

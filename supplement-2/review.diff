@@ -1,0 +1,1123 @@
+--- a/arithmetic/Rails.md
++++ b/arithmetic/Rails.md
+@@ -19,7 +19,7 @@
+ 
+ Only the bound and initial behavior of the alternatives in items 2 and 3 will be used at a legitimate crossing. The first lock in a B body has no long positive run. The separate result in §7 about a comparison **starting with** a suffix requires that the suffix come from a packet whose own continuation is this very X. A start already inside a grant of a terminal dummy is excluded from that result.
+ 
+-The theorem here concerns a reading beginning in the launch. It includes beginnings inside the leading positive padding. A start involving a second independent launch, or a common start elsewhere in the writer, needs its own analysis.
++We study finite readings ending with the two stopping signs paired. The launch case starts the two paths in copies of the same launch over the same X. They may have different amounts of its leading padding left. Section 8 treats a common position farther inside the launch. A start involving a second independent launch, or a common start elsewhere in the writer, needs its own analysis.
+ 
+ ## 2. Tape and the two roles
+ 
+@@ -48,6 +48,8 @@
+ * The unique terminal pair A,B of the final Q row.
+ 
+ Require the final kind to end only in the terminal packet. A D header occurs only as the extra header in the third case. Initial and second headers occur only in the fixed launch. Distinguish the within-row states by role, phase and kind. In particular an A entered by an ordinary horizontal join is never a header.
++
++**Palette hypothesis.** Every whole packet in §1, including a Y′ under an extra minus, must come from this palette with exactly the marks, preludes and tails of §4. The initial and second headers are reserved for their stated literal positions. The extra choices at X in §1 do not enlarge the palette of whole packets. This restriction is an input to soundness. For example, on a genuine history one could insert an extra marked P before J of an intermediate Q header and delete it on each visit. One could also exchange tail₁ followed by A₁ for tail₂ followed by A₂ at an ordinary join, or conversely, keeping all body labels fixed. The two constructions in §5 would still pass that join. They force the two forms to agree across a cut. The palette ties the forms to the labels and determines which headers carry a mark.
+ 
+ The only unchecked within-row joins in this packaging are from B to A. Every such join is opposite an A-to-B pair **inside one packet**. The physical boundary of §§4–5 enforces equality of a bit on the B leaving this join and on the A entering it. Use color 1 for phases 1 and 2 modulo four and color 2 for phases 3 and 0. Two possible neighboring phases of a given phase always have different colors.
+ 
+@@ -106,24 +108,40 @@
+ 
+ After aligned final H locks the A path has N^r and the B path P^r. After aligned separator locks it is the Z side that has P^r and the bar(Z) side that has N^r. In both cases the P^r is followed by minuses. To see that the lock ends must be simultaneous, start at an aligned cut in the last locks. When one finishes, let u be the unread suffix of the other lock. The number of singles is minus the weight of u and is at least its length. Hence a nonempty u consists entirely of N and must be on the complemented lock. In the H case the finished A path now has N^r facing u, impossible. In the Z case the finished path has P^r against u followed by N^r, again impossible. So both locks end together. The two r runs must then pair exactly.
+ 
+-The ordinary crossing uses the next observation wherever a P^c meets N^a and an entry. Paying N^a leaves at most k positives. The observation also applies when a row crossing leaves fewer.
++**Invariant at cuts.** Fix a successful finite reading, with the actual alternative selected at each visit. Regard a literal join inside I as a singleton entry. In order along each path, every entry passed so far on the packet sequence has used its intended packet with that packet's own continuation. At the next cut, up to interchanging the paths, the unread signs have one of the following forms.
++
++* At a comparison they begin at aligned preludes. For real bodies the two tokens occupy the same column of the two rows being compared, counting their headers as column zero. At a separator we retain the pending comparison of the real bodies. A dummy is possible only at the endpoint.
++* After real bodies and the r pairs, the B just checked is either nonlast, with the two grants of the opposite B facing the remainder of its colored tail, or last, with the two row endings of §6 still to cross.
++* At an entry X, the other path has
++
++      P^i N^L P N R,      0 ≤ i ≤ k,
++
++  where R starts with a full B body or bar(Z), or is the last N of the terminal dummy. Any continuation beyond the displayed lock is unrestricted for this test. During a return to a further entry through an alternative of §1 the same description holds with a smaller i.
++
++These are cuts in the reading, with the moves between them accounted for below. In particular we must establish the last condition **before** using the entry lemma. The following observation does that for any passage through N^a X. Until the last of these a minuses has been paid, the opposite path can consume only consecutive positives. If all runs of at least a available there are grants P^c, the payment uses part of one such grant. Its unread residue has the displayed form, since c−a=k and the continuation of the grant is fixed. This argument permits deletions, a grant already partly spent and an empty residue. The color argument below identifies the available runs in an ordinary passage. Section 6 does so separately for the row endings and initializes the invariant from the launch.
+ 
+ **Entry lemma.** Against at most k positives followed by N^L P N and an ordinary B body, a separator lock or the terminal dummy end, the only successful entry is the intended packet beginning with N^k. All k positives are needed.
+ 
+-Indeed N^k can be paid only with all k. Consider a suffix Sᵢ or S⁻. Both paths have at most k positives before their negative runs of length at least L−1. Whichever negative run comes first requires at least L−1 of the other's positives, leaving at most two. The second negative run now cannot be paid. The first path has only the isolated positive before the next minus, and a subsequent short-run body. It cannot pass its first lock on a budget of two more positives in order to reach any other long grant. The terminal dummy has no further grant at all.
+-
+-For all remaining alternatives the leading positives are fewer than L. In P^u N Y′ the consecutive k+1 minuses are too many. In P^v N P N^d the single intervening positive cannot join the first v, and neither can pay N^L. The same holds for the shorter alternatives. A return to any entry through these last words costs at least d−1 of the available positives and leaves fewer than k. No number of such returns can help. This proves the lemma. It also covers starts inside a shorter grant on the opposite side. In particular one extra debit before a genuine N^k is fatal in this interface.
+-
+-**Color lemma.** After A has checked against a nonlast B, the next B within that A,B packet has two grants. The opposite continuation is a colored tail, an entry and the next A.
++Here are all the cases at X. No mark or final negative is available before the indicated negative runs.
++
++1. The intended packet starts with N^k. The other path must have i=k, with no deletion. The next cut has the packet's A prelude against N^L P N R.
++2. For Sᵢ or S⁻, both paths have at most k initial positives before runs of at least L−1=k−2 minuses. The first of those runs to begin must finish using the other path's initial positives, leaving at most two. At that cut one path starts with P N followed by a lock or the dummy end. The other has at most two positives and then at least L−1 minuses. The first path cannot finish the lock before the second finishes those minuses, since the lock itself needs 3,000 positives. Nor can the second finish first. Its consumed weight would be at most 2−(L−1), while a prefix of P N and the lock has weight at most two. Their sum would be negative. For the dummy there is only one positive after the cut, insufficient to pay the other run, and neither prefix offers a mark. Thus this case fails in both orders.
++3. In P^u N Y′ we have u≤d+1<L. The opposing N^L cannot be passed on u positives. The N and the beginning of Y′ instead require k+1 consecutive payments out of at most k.
++4. In P^v N P N^d X′ the first v≤d positives cannot pay N^L. The single N therefore consumes one of the i positives. The isolated P cannot pay N^L either, so N^d must also be paid from those positives. If X′ is reached the opposing word still has the same N^L P N R, now with at most i−1−d positives left.
++5. In P N^d X′ the same argument gives at most i−d positives at X′. In N^j X′ all j≥d−1 payments come directly from the i positives. A negative upper bound in any case means the passage is impossible.
++
++In the return cases the entry condition is preserved and the nonnegative integer i strictly decreases. Induction on i rules out every chain of returns, since the only successful first case requires k positives. This proves the entry lemma even if some entries lack an intended packet or the return choices lead to unrelated menus. Consequently every successful passage through N^a X described above uses **all** c positives of a hitherto untouched grant, paying N^a N^k with no deletion. After it the two preludes are aligned.
++
++**Color lemma.** After A has checked against a nonlast B, the next B within that A,B packet has two grants. The r pairs put the first grant exactly opposite the first negative run of the colored tail on the nonlast B side. In particular no menu is reached on the grant side during this payment, since the grant is followed immediately by N^L.
+ 
+ * For tail₁ the first grant must pay N^a and the entry. By the entry lemma it pays exactly N^a N^k. The next preludes must align. The B path supplies bar(Z), so only A₁ can continue. A₂ has a real J instead, and even a putative marked stop cannot pay a whole separator. After Z and bar(Z) the r runs pair and N^c consumes the second grant exactly. This gives aligned real body preludes.
+ * For tail₂ the first grant pays the whole N^c. The ensuing opposite separator locks align, then the r runs pair. Now the second grant must pay N^a and the entry. By the same lemma it pays exactly N^a N^k. This time the B path has a real bar(J), forcing the plain A₂. A header is excluded by the label test against the B inside an A,B pair.
+ 
+-Thus the next A is a non-header with the same color as the preceding B. Section 3 enforces the opposite horizontal join. In either case the two grants are consumed exactly, and the stated pairings also give the constructive passage.
++In both cases the B inside the pair is a cell. The body test excludes a header opposite it, including a Q header using the exceptional plain form. Thus the next A is a non-header with the same color as the preceding B. Section 3 enforces the whole horizontal join, including the phase and kind. In either case the two grants are consumed exactly. We have restored the comparison cut one column later with the roles interchanged, using the intended next packet. The stated pairings also give the constructive passage.
+ 
+ ## 6. The extra cell and the endpoint
+ 
+-When the B is last, the A must be penultimate and the following B in its packet is the extra blank. Its horizontal validity is already checked by the packet itself. Here is the complete row crossing. Start immediately after the two bodies. The B last path has U followed by either
++When the B is last, the position test forces the opposite A to be penultimate. The following B in its packet is the fixed blank last cell with blank prediction. The packet checks that transition even though this B has no opposite token. The phase test gives one Q and one D, and the palette fixes their endings. This works with either row shorter. In a comparison begun at the headers, all earlier joins have already been checked by §5, so neither row can have changed kind at a preceding cut. Start immediately after the two bodies. The B last path has U followed by either
+ 
+     N P^r N^a X          if D ends,        or
+     P N^r P^c N^L P N …  if Q ends.
+@@ -139,23 +157,39 @@
+ * On D it is the N^a of the displayed D continuation.
+ * On Q, if the continuation contains a new D header, consider the first long negative run in its outgoing tail, N^a for tail₁ or N^c for tail₂. With a terminal dummy there is no such run on Q.
+ 
+-Either kind requires a **whole untouched** P^c grant. For N^c this is immediate. For N^a it follows from the entry lemma as soon as the next entry is reached, since at most k positives can remain. All these long negative runs are immediately preceded by N P^r. For D the isolated N is the one after U, and for the new D header the last sign of its body is N.
++At least one such run must start. D has no stopping sign before its N^a, even if Q has reached the dummy. At the first such start neither path can have entered a new menu. On D the first menu lies beyond this N^a. On Q any new menu lies beyond the indicated tail run, and the dummy has none. Thus we can list the available payments using only the two displayed words, without any assumption about the choices to be made at those menus.
++
++Up to the indicated runs the only positive runs of length at least a are the two grants of the extra B and the single grant of the Q continuation. Indeed the B body has length b<k and ends in N. In U the pieces separated by negatives have length at most the largest of r, L, 1+6000+r and m₀+1, all below a. The last bound includes the continuation P on Q. The intervening preludes and bar(Z) have no such run either. A shorter payment cannot continue through a negative on the paying side. Consequently N^c needs a **whole untouched** P^c. For N^a the residue is precisely of the entry form in §5, with R beginning in bar(Z), a B body or the dummy end. The entry lemma now forces a whole untouched grant in this case too. This proves the required entry condition without assuming alignment inside U.
++
++All the indicated long negative runs are immediately preceded by N P^r. For D the isolated N is the one after U, and for the new D header the last sign of its body is N.
+ 
+ Neither of the two grants inside the extra B can serve. Indeed the opposite path begins its U after the initial r pairs with q minuses. They cannot be paid before the first extra grant, so that grant cannot be used intact. The second extra grant is immediately preceded by the last N of bar(Z) and another r minuses. To use the grant untouched, the opposite path must first pass the last N before its own P^r. The positive paying that N has to be **before** these r+1 minuses, since no positive separates them and none of the grant may yet be spent. Only r positives remain on the opposite path to pay r+1 minuses, impossible. This argument does not assume that the separator inside U has aligned or that surplus positives were spent in a specified order.
+ 
+-The only remaining grant is the Q continuation's header or terminal grant. Hence D reaches its N^a first and uses exactly this grant. The entry lemma then forces the intended packet. No separator is present before the header or terminal, so its opposite cannot be A₁, which would require one. A real D header enforces a Q header by the vertical test. The terminal dummy instead requires the mark, again on a Q header.
++The only remaining grant is on Q, so the first long run must be D's N^a. The payment leaves k positives of that grant opposite X. The entry lemma forces the intended packet and consumes those k against its N^k. No separator is present before the header or terminal, so its opposite cannot be A₁, which would require one. A real D header enforces a Q header by the vertical test, restoring the comparison cut at column zero. The terminal dummy instead requires the mark, again on a Q header. In particular the Q path could not already have consumed that terminal grant. These are all exits from the row crossing.
+ 
+ For existence pair the leading P^r and N^r. Use q of the first extra grant to pay N^q, delete its other positives, pair P^L against N^L, and pair N P Z against P N bar(Z). Pair the next two r runs. Again use q of the second extra grant, delete its surplus and pair P^L against N^L. Use the single negative in U against the next positive. The remaining P^m₀ can pay the isolated negative, every negative of the extra B body and the 2q+2+3000 negatives of the other U. Delete all other positives on the two sides up to the continuation cuts. The N and P in the continuations pair. The P^r pays N^r and P^c pays N^a N^k. This gives the next aligned prelude. At the terminal prelude use the final negative on the mark.
+ 
+-The launch is forced. At the later departure from its padding one reading must pay the full N^a N^k. The other path has left the padding and must pay from a P^c grant starting exactly at that point. The initial Q header has the plain A₂ form, so a separator grant or terminal grant cannot work. An aligned comparison against the special initial header follows. Its sole permitted partner is the fixed second header. This first D header is unique and lies entirely in the fixed launch. A reading can indeed get there by spending the launch positives against all the preceding minuses on the faster copy, deleting all unused positives.
+-
+-Inducting through ordinary entries and row crossings now gives comparisons of consecutive physical rows. Both readings are using the very same choice at each entry of their common sequence. This is where uniqueness of the intended packet in X matters. Between boundaries, §3 validates every horizontal transition. At the unmatched extra B, the forced blank last cell supplies the unique completion. In particular the physical sequence is the same on the two visits to a row. Each compared pair of configurations gives a true transition in the direction prescribed by the phases. Even if phases allow a reversal on a malformed history, eventual halting is invariant on these undirected edges of a deterministic transition function with halting self-loops. The special initial row is the specified input.
++**The launch is forced.** Call the paths slow and fast in order of *later* and *earlier* departure from the padding, breaking a tie arbitrarily. Allow either path to start with any remaining amount from zero through p. Stop immediately when the slow path has used its remaining padding. Neither stopping sign occurs in the padding. Until this cut every minus consumed on the fast path has required one of those slow positives. Hence at most p fast minuses have been passed. The grant of the first D header is preceded by exactly p minuses, and followed by N^L. The fast path cannot have passed even the first of these L minuses. In particular it cannot have visited the first variable entry, regardless of the alternatives offered there.
++
++The slow path now begins N^a N^k, a single run of c minuses. Here is the complete list of possibilities at the fast cut.
++
++1. The next sign is N, including the case of simultaneous departure at the initial minuses. No move is possible.
++2. The next run has fewer than c positives left. This includes any partly spent grant. The fast path reaches a minus before it can make c payments. Outside the padding only the displayed grants can have length c. The bounds for U above apply, and the A and B bodies, the preludes with their locks, and the tails all have their shorter positive runs separated from grants by negatives.
++3. An untouched first grant of a two-grant B pays all c. After payment the initial plain A₂ prelude would put J against bar(Z), excluded by §5.
++4. An untouched second grant of such a B pays all c. The real bodies must then pass the vertical test. This B is a cell, including the possibility of a last cell, so it cannot face the initial header.
++5. The untouched grant of Bhead pays all c. There is just one Bhead in this prefix, the fixed second header in the last packet of I. Its comparison with the initial header starts the invariant at column zero.
++
++There is no terminal dummy or other header grant in the bounded prefix. In case 5 all p slow positives were needed before the cut. Conversely, use the full padding on the slow copy, delete any fast padding, and pay each fast minus up to the specified grant, deleting the intervening fast positives. Pair the untouched grant with N^a N^k. This constructs the starting cut.
++
++**Induction over the cuts.** The two positions at launch are the headers of the initial Q and the following D. A real-body comparison in §5 either fails or reaches the cut after the r pairs. A nonlast B leads by the color lemma to the next column, including any separator comparison. A last B leads by the row crossing above to the next two headers or the stopping pair. These steps exhaust the alternatives because every A has its B in the same packet. Every step consumes signs, so induction on the remaining length of the finite reading reaches the stopping pair. Every entry encountered in this induction has the form proved in §5 or in the row crossing. The supplementary choices of §1 were available independently on every visit.
++
++To see which headers follow a row crossing, write the physical order as Q₁,D₁,Q₂,D₂,… . From Qᵢ,Dᵢ the Q path continues to Dᵢ in the same end packet, while the D path takes the entry for Qᵢ₊₁. From Dᵢ,Qᵢ₊₁ the D path takes that same entry for Qᵢ₊₁, while the Q path reaches Dᵢ₊₁ or the dummy. At every replay the header and then each whole packet and its own continuation are fixed by the preceding choice and the uniqueness in §1. Thus the physical row is the same on both visits. Between boundaries, §3 validates every horizontal transition. Each compared pair of configurations gives a true transition in the direction prescribed by the phases. Even if phases allow a reversal on a malformed history, eventual halting is invariant on these undirected edges of a deterministic transition function with halting self-loops. The special initial row is the specified input.
+ 
+ A terminal dummy can occur only after the last packet of the final Q row. On a successful traversal its additional B has been certified as the forced blank if it was the extra cell. That row has passed its horizontal halting check. The path stopping at the mark need not inspect that Q row, since the path reaching the terminal has done so. Conversely a genuine halting history extended to an allowed height supplies all packets and guesses. Ordinary allowed slots use opposite pairs or two positive deletions. The launch and extension instructions just given reach the genuine marker against the last negative.
+ 
+ ## 7. A suffix beside its own continuation
+ 
+-Suppose a comparison begins with one Sᵢ from a nonterminal packet with continuation X and the other path at that same X. Assume all subsequent menus satisfy §1. By the entry lemma, only i=k and the intended packet at X can have any chance. Call its first two tokens A′,B′.
++Suppose a comparison begins with one Sᵢ from a nonterminal packet with continuation X and the other path at that same X. Here a packet means **one** of the forms in §4. In particular, when X is the variable entry after I, only a grant of the **last packet of I** qualifies. A grant in an earlier fixed packet qualifies with the singleton entry immediately after that packet. No conclusion here concerns a grant taken arbitrarily far back in I beside the variable entry after I. Assume all subsequent menus satisfy §1. By the entry lemma, only i=k and the intended packet at X can have any chance. Call its first two tokens A′,B′.
+ 
+ The suffix may begin in either grant of a B, including a B last. At the first grant the aligned preludes must lead to Z and bar(Z), so A′ must have the A₁ form. Then the r runs and the N^c of A₁ against the second grant pair exactly. Starting instead at the second grant, or at the only grant of Bhead, forces the plain A₂ form because a real body follows immediately. In all cases the first actual body comparison is the B of this suffix against A′. This reasoning does not require that some outgoing tail color was checked before the start.
+ 
+@@ -173,6 +207,8 @@
+ 
+ ## 9. Realizing a successful reading
+ 
++The following construction gives a finite route. For the separate schedule assertion of [Theorem](../crossing/Theorem.md), an innermost redex is enabled when its proper subtrees are normal. A schedule is **fair** if every enabled occurrence is contracted after finitely many further steps. A finite fair schedule ends in normal form.
++
+ On the constructive path of Supply §3 the final launch gives G on the literal launch over the prepared sequence. Reflection provides self access. We explain why the successful reading of §§5–6 can then be realized. A self state need only expose the two intended unread choices as functions and in its argument, allowing extra choices. At a single positive use the second V branch twice, which adds the tail to this access without losing the other choice. At a pair use the positive's first branch and the O request, open the selected F and choose the indicated positive itself as partner. Marker §1 gives the same operations with the marked variant. At a nonfinal pair this places the positive sign on the actual wrapping of the negative tail. Its second branch supplies that tail as functions on a join containing both unread tails. The selected next sign in the negative tail can reflect if F, or use its own second branch if V, giving access to both tails again. At a physical join the intended whole packet is available in the exposed fields of the saved input. No help from its other fields is needed. The last pair puts Vₐ on the result of opening F(B₀), exactly the raw observation of Marker.
+ 
+ ## 10. Checks
+--- a/crossing/Guide.md
++++ b/crossing/Guide.md
+@@ -4,7 +4,18 @@
+ 
+     python -B reproduce.py
+ 
+-The recorded standard output is in results.txt. No previous package or third-party module is needed.
++The original standard output is in results.txt. The review rerun is in
++[retest.txt](retest.txt). No previous package or third-party module is
++needed. The separate [Lean proofs](../lean-g3/README.md) and
++[small-run replay](../small-run/README.md) have their own entry points.
++
++From the **parent** of this folder, run the additional review checks with
++
++    python -B origin_test.py
++    python -B raw_walk.py small-run
++    python -B raw_walk.py one-step
++
++The first command checks artificial mixed pairs without an ancestry restriction. The next two replay the small S schedules and check the address walk on the resulting trees. The [nine-row example](../one-step/README.md) includes a real control transition to halt. The scripts use the short locks supplied with these examples. None of the three tests is a substitute for the all-branch argument in [Trace](Trace.md).
+ 
+ ## 1. One machine
+ 
+@@ -61,4 +72,12 @@
+ | [signs.py](signs.py) | Equality with a direct small S construction, compressed word layouts and prefix arity. |
+ | [events.py](events.py) | Raw matcher on an actual small S reduct, direct comparisons of 675 stack updates, wrong-top and join checks, and decoding compressed fixtures for five successive event rows. |
+ 
+-The event fixtures are built from reference rows to exercise the decoder at full word lengths. They are separate from the literal reduction experiment. The universal soundness argument is the combination of the local, supply, observation, reading and trace proofs. Only the finite lock certificate is a computational dependency of that proof.
++The event fixtures use reference rows to exercise the decoder at
++full word lengths. The additional small run replays a specialized
++halting instance in pure S. Neither experiment substitutes for
++the unbounded proof. In Lean the finite lock property is a theorem
++with a checked proof term. Its auxiliary evaluation is optional.
++The formal compiler enumerates the finite legal packet alphabet
++directly. The Python compiler can filter unreachable entries.
++The project contains no formal assertion equating the two
++implementations.
+--- a/crossing/Marker.md
++++ b/crossing/Marker.md
+@@ -20,24 +20,130 @@
+ 
+ ## 2. The right side fixes the source of the match
+ 
+-Write X for the initial argument in the seed G · X. Both operands are normal, X strictly contains B and X has more leaves than either [B] or [[A]]. A new application created by a contraction with argument z has right child z or a whole application to z. Every later contraction argument has at least as many leaves as X. To see this, the initial redex has argument X. As long as an original normal subvalue is carried intact no contraction takes place inside it. Every new application takes one of the indicated right children, and further changes to a right child cannot reduce its leaf count. This proves the assertion inductively, including at older applications enabled when their children finish. In particular a new occurrence of the small tree [B] cannot be built. For a changed subtree of small size the same bound follows from the first contraction inside it.
++Write X for the initial argument in G · X and put m = leaves(X).
++For the right-side argument we need just three facts about the seed.
+ 
+-In the starting normal operands every [B] is the **right** field of F(B). There is no P(B,u) there. To see the occurrence assertion, B has the distinctive pure right tower T₉, different from the passive tag of H and from A. It occurs as the terminal parameter and nowhere in the compiler templates. The sign immediately above it is F. A copied F(B) stays intact until it is used as a function. It cannot be split in any other way, since proper subterms of a normal value cannot contract. On splitting, the piece [B] is used as the function of the normal child call [B] · z, giving P(B,z). In that value [B] is now just a raw left prefix. A prefix cannot subsequently be detached as an operand. The pieces detached in splitting P(u,v) · z are u, v and z, all right children. Thus a right side P(B,[*]) of the detector must originate as [B] · [w] in an F(B) contraction. An ordinary nonbracket argument z could not change into a bracket inside the normal child call.
++1. G and X are normal and m is strictly larger than leaves([B]).
++2. Every occurrence of l · [B] has l = [G].
++3. No occurrence of [B] · [w] is present.
+ 
+-In the operational rows, F(B) at a bracket can only be opened by a request on a sealed mixture w. In detail, T and H have sealed continuing inputs, even when used on a bracket. The private lists use their constructed suffixes on sealed inputs and issue the indicated requests on them. The auxiliary calls of a Push at a bracket act on its static M and the requested data. An isolated spare of O has only reflection. The sign F(B) cannot occur as a helper of a compiler or as a sign manufactured by one, since that would require creating the small right field [B]. It is the final sign of the terminal word. These are precisely the request and ordinary rows of Supply §§2–4. In particular its bracket argument is the bracket of the actual requesting mixture.
++**Syntax proof.** The normal-value constructors are S, a bracket
++on a value and P on two values. Each list entry is normal and
++each Push, join, sign or wrapping made from such values is normal.
++The terminal ends in F(B) = [G] · [B]. This occurrence of [B] is
++strictly inside X, proving the size inequality.
++
++For the other two facts use the following simultaneous test at
++each constructor. Record whether the entire result equals B or
++[B], whether every right child [B] has left sibling [G], and
++whether [B] is ever a left child. At an application inherit the
++two child tests and check the new edge on each side. A bracket
++equals [B] only on B. A pair equals B only when its fields are
++O and T₉. Towers consist solely of nested brackets. G and O
++pass the tests by substitution. The passive tag has tower 8
++and all prescribed event towers have indices other than 9.
++Tower indices are distinguished by their leaf counts. The
++terminal F(B) passes the parent test by the displayed formula
++and is itself neither B nor [B]. Starting with this one
++exceptional constructor, all enclosing negatives and positives
++have their usual first fields and a bracketed tail. Neither
++can equal B, and the tail is never B. In the compiler the
++entries G and brackets of actions pass the tests. In making
++the next M or E the bracketed functions and the S field of E
++cannot form O,T₉ as the two fields. A single Push has this E
++form. A nonsingleton menu joins sealed sites or submenus, so
++its right field is not a tower. The H and terminal choices
++are M forms. The two outer joins have a pair on the right,
++and the seed application has a pair on the left. Thus no
++other constructor makes the exceptional child, and it is
++never a left child initially. These inductions are
++`Supply.initial_syntax` and `Supply.initial_size`.
++
++**Invariant under individual contractions.** At every depth
++a nonnormal application has a left child different from S
++and a right child with at least m leaves. This holds initially.
++At an innermost split P(a,b) · z the argument z is normal and
++has at least m leaves. The new calls a · z and b · z satisfy
++the invariant. If either function is S its child call is
++already normal. The outer application has a nonleaf left child
++and the right child b · z contains z. At an untouched ancestor
++a changed left child cannot become S, and a changed right child
++cannot shrink in leaves. A previously normal ancestor cannot
++contain a contraction. This proves the invariant at every step.
++It implies that **every bracket has normal contents**, including
++one inside a partially reduced term.
++
++Fact 2 persists. The right children in a newly split application
++are z or b · z, both too large to be [B]. A changed right child
++at an older application contains the result of a contraction
++and is likewise too large. If the old right child is [B],
++its sibling [G] is normal and cannot change.
++
++Consider the first new occurrence of [B] · [w]. Neither bracket
++can be created by changing a subtree into a bracket. A root split
++has an application as its left child, a change on the left
++cannot produce S, and a change inside a bracket is impossible.
++At a fresh split the outer node has left child a · z too large
++to be [B]. The child a · z would require a = [B], but then
++S · a in the old function contradicts fact 2. The child b · z
++requires b = [B] and z = [w]. Fact 2 applied to [a] · b forces
++a = G. The parent redex is exactly F(B) · [w]. Old occurrences
++copied into new subtrees trace back one step. This proves the
++birth assertion without enumerating reduction orders.
+ 
+ ## 3. No transient left side can counterfeit the tag
+ 
+-Let b=P(B,[w]), c=[w] and g=P(S,c). The new node b first appears beside the left child G · c. While b is the right child, the possible left trees of that application are exactly
++At any raw match the two holes occur inside brackets. By §2
++their contents are normal. The fixed fields A and B are normal
++as well. Consequently the matched application is already an
++enabled innermost redex. This argument works even if the parent
++or a sibling is still reducing. It does not require a size
++bound on either hole or a separate argument that [[A]] cannot
++be rebuilt. See `G3.enabled_of_raw`.
+ 
+-    G · c,        g · g,        [g] (c · g) = P(g,P(w,g)).
++For completeness, apply the call invariant in Local §2 to the
++enabled occurrence. In every ordinary call check the function
++at the root *before* taking its split. A request bracket is
++never the required pair argument. A join has a sealed field
++where a bracket would be needed. D has a leaf there. In either
++one-sided wrapping the sealed field again prevents a match.
++G and F have different first fields. O and Push have the S
++field of E, and passive towers cannot be the required pair.
++A passive tag has its own two fixed fields O and a tower,
++with O different from [A]. For an M call the first parameter
++must be exactly A. Neither the builder h nor the data menu L
++equals A. A single site has right field S and a nonsingleton
++menu has a sealed right field, whereas A has right field T₁₀.
++An ordinary positive uses O and a differently marked positive
++uses a different tower. In the two helper splits the intermediate
++functions and arguments are the explicit bracket applications
++of Local. Their helper actions are the remaining compiler,
++G or a passive field, and the auxiliary M receives a bracket.
++In the F(B) bracket case the initial left partner is G · [w],
++which is not normal. Its return is P(g,P(w,g)) for g=P(S,[w]),
++whose right field is a pair. Further selection is through w
++on P(B,[w]). The failed-branch and returning-helper rules
++of Local exclude a new parent call from an unused sibling.
+ 
+-The first two are enabled redexes, and the last is normal. Neither G nor g is the literal [[A]], and g is not [A]. None of these three states matches the required function P([A],[*]). The last one splits on b. Its two children have functions g and P(w,g), neither of the required form. Splitting the latter gives w on b and g on b. The g calls only return P(b,P(w,b)) and are trapped beside the failed w branch. In particular those normal results do not transfer b into a new application as its right child. While being computed, the g split produces S on b and c on b as normal child applications. Neither S nor c can be the tested function. The application of their returns is P(b,P(w,b)) with right child P(w,b), which cannot be b.
++The only surviving function is therefore the marked sign.
++In the represented argument P(B,[w]) the exposed left field
++is the terminal base. The right-side birth proof and the
++request rule identify the actual negative opening. The
++complete case check for a represented argument is
++`Exclude.noPos` and `Exclude.rules`. This step distinguishes
++an arbitrary raw pattern from the particular route used to
++construct one.
+ 
+-More generally follow any use of this particular b as a right child. Before its first use it was paired with the left child just enumerated. In an enabled split on b, the only new applications having this normal value as immediate right operand are the two child calls. The outer application has a right operand strictly larger than b, including after any changes. If a child call on b is normal, b stays under that application until the containing normal piece is passed to another split. In the present case b is sealed, w on b fails, and any returning sibling on b is blocked by that failure or used locally as in the preceding paragraph. For clarity, the following size argument avoids relying on blocking alone.
+-
+-Below any enabled call on b, subsequent arguments along a continuing path either remain b by pair descents or strictly increase in size at an update of two returning children. In the latter case no fresh application can again have this same b as immediate right child. Old normal subterms of the two operands which already contain a match would have exhibited it earlier. A normal child application u · b cannot later become a match by changing u, since u is itself normal. If it is returned or copied, its left child stays unchanged until that application is destroyed. Thus for a **first** match on b after the initial three states it suffices to check exposed functions on b. The same argument applies to each independent birth of a value of the required right shape.
+-
+-The requesting mixture has only the exposed choices of Supply. Their sealed joins and D and right wrappings do not have [A] as left field. A left wrapping P([v],x) with sealed x does not have a bracket on the right. The O-like choices, G, F, H and T have different fixed first fields or different arities. In T(z) the action L is a join of compiler sites or one such site. A site has outer E with right field S. A join of sites has sealed right field. Neither is A. The same distinction holds for the action of H. Ordinary positives use O, and the signed helpers under a field add no candidate. The only exposed pair P([A],[t]) is therefore a marked sign Vₐ(t). This proves necessity for unrestricted holes.
+-
+-For sufficiency the G calculation and descents through the requesting w give exactly Vₐ(t) on b. Both operands are normal and the function is a pair. All enabled innermost redexes at distinct positions are disjoint because their proper subterms are normal. Their contractions commute and leave each other enabled. Induction on a finite route to this call therefore forces its encounter in every fair reduction. Parallel ticks are fair and serialize into individual disjoint steps. This proves the lemma.
++Conversely the G calculation and descents through the
++requesting mixture give the marked sign on that argument.
++Enabled innermost redexes have incomparable addresses. Their
++proper subterms are normal, so contracting a different enabled
++redex leaves the first enabled at the same address. Commute
++the finitely many intervening disjoint steps past it. Induction
++on the length of a successful route, using fairness for each
++successive step, gives the hit on every fair history. Here
++fairness means that every enabled occurrence is contracted
++after finitely many further steps. Parallel ticks contract
++all current enabled occurrences and can be serialized in any
++order. Each enabled observation persists until its own step,
++so the tick sequence encounters the same observation.
+--- a/crossing/README.md
++++ b/crossing/README.md
+@@ -1,8 +1,22 @@
+ # G3 · A local observation of halting in pure S
+ 
+-This separate research note gives a proposed proof, a compiler and reproducible checks. The earlier manuscripts and Revision 4 are unchanged.
++**Lean has checked the fixed-pattern halting equivalence.** The theorem
++`G3.Encoding.fixed_pattern` in [Halting.lean](../lean-g3/G3/Halting.lean)
++quantifies the machine and its input. It proves that the initial
++pure S tree has just one redex and that halting is equivalent to
++a hit on some individual innermost history, on every fair
++innermost schedule and on some parallel tick. The usual undecidability
++of two-stack halting gives the undecidability consequence.
+ 
+-**Claim.** For one fixed binary pattern with two unrestricted holes, it is undecidable whether any innermost history of a closed S tree ever contains the pattern. When the encoded machine halts, every fair innermost schedule encounters the pattern, including parallel ticks. A fixed walk from that occurrence recovers the output. A stronger version reports top-of-stack transitions, with the old and new stacks, by designated tagged calls.
++[Verification report](../lean-g3/README.md) · [Changes by review item](../CHANGES.md) · [Small literal run](../small-run/README.md) · [One transition to halt](../one-step/README.md)
++
++**Review item 12.** Two independently selected fields can give a false success at the sign level. [Supply §5.5](../paired/Supply.md) records exactly which field survives a payment. [Trace §3](Trace.md) shows how that record forces the earlier comparison. [FullPayment.lean](../lean-g3/G3/FullPayment.lean) proves the artificial success and enforces the three possible sources of a paired exit. The [targeted test](../origin_test.py) reproduces the issue at three sizes.
++
++The formal proof also identifies the reachable event tags and
++decodes the rows used in the proof. The stronger address walk
++in Theorem §5 is a separate manuscript claim. Linking an arbitrary
++individual match's two holes to that decoded row is still outside
++the formal verification.
+ 
+ Use the single rule S x y z → (x z)(y z) on normal operands. Write P(x,y)=S x y, [x]=S x and Tᵢ for S with i brackets. The halt test is just a search for this subtree.
+ 
+@@ -36,4 +50,11 @@
+ 
+     python -B reproduce.py
+ 
+-All programs use the standard library. The folder contains both Markdown sources and a linked HTML edition. The proof of the unbounded result is mathematical. It has not been formalized in a proof assistant. The literal reduction tests use smaller words. The full-size machine checks use compressed representations and do not reduce an entire universal seed to a halt.
++The six original tests use the standard library. Their rerun is
++recorded in [retest.txt](retest.txt). The [small instance](../small-run/README.md)
++adds a replayable path to a literal halt match using a specialized
++table and shorter locks. The large universal encoding is checked
++by proof. The full-scale Python fixtures remain compressed.
++
++This is a separate review edition. The earlier archive and Revision 4
++are unchanged.
+--- a/crossing/Theorem.md
++++ b/crossing/Theorem.md
+@@ -13,9 +13,13 @@
+ 3. Every fair innermost schedule from E encounters D.
+ 4. Some iterate of simultaneous contraction of all innermost redexes from E contains D.
+ 
++An innermost redex is enabled when all its proper subtrees are normal. A schedule is **fair** if, from every time at which a redex is enabled, that occurrence is contracted after finitely many further steps. Occurrences are distinguished by their addresses. A finite schedule counts as fair only if it ends in normal form.
++
+ A match is a literal binary-tree match. The stars denote arbitrary independent subtrees. There is no test of equality, normality, ancestry, labels, or of a path leading to the match. The observer needs a single tree traversal, with constant work per position. In particular the bounded-pattern decision problem is undecidable even for this one fixed pattern. The matching application may itself be contracted.
+ 
+ There is a stronger statement about top-of-stack operations. It uses the same encoding with additional distinct tags for nonhalting instructions. A designated event is a literal enabled S call with the displayed shape, changing only the tower index 10 to the tag of the event. Each such call carries the true current stacks and their actual successor at the represented step. It is impossible to expose a designated call reporting a wrong top for that step. Conversely every step, including the stop if any, has such a call on every fair schedule. Several copies and an arbitrary order of discovery are allowed. See §5 for the operational scope.
++
++**Scope of the Lean proof.** [G3.Encoding.fixed_pattern](../lean-g3/G3/Halting.lean) proves the four equivalent conditions and uniqueness of the initial redex. In the same file `tag_iff` identifies exactly which event indices can occur. [Payload.correct](../lean-g3/G3/Payload.lean) verifies the old and new configurations and time given a successful final row. The address walk in §5 from each particular raw occurrence to that row remains a paper argument. The reduction to the four conditions does not use it. The [verification report](../lean-g3/README.md) gives the scope and reproduction commands.
+ 
+ ## 1. Machine convention
+ 
+@@ -57,15 +61,26 @@
+ 
+ ## 4. Soundness and completeness
+ 
+-Suppose the detector fires, allowing any one of the event indices for now. Supply §§4–5 classify all possible extra entries, including partially constructed suffixes. [Trace](Trace.md) proves from this classification that the two actual ancestors of a hit follow one launch and its unique list. This is the point at which an arbitrary wrong selection by a compiler would otherwise be dangerous. A common start outside launch padding either cannot reach both signs or forces a B suffix to face its very own continuation. Rails §7 excludes that case, including both grants inside a B.
++Suppose the detector fires, allowing any one of the event indices for now. Supply §§4–5 classify all extra entries, including partially constructed suffixes. [Trace §§2–4](Trace.md) follow the two actual ancestors of the hit. In particular, the first time a surviving pair crosses a variable seam, the true packet comes from the saved base of the very body whose exit supplied the other reader's grant. This identity applies anew at each such seam. Here are the source exclusions used in Trace §4, with [Rails §§5, 7–8](../arithmetic/Rails.md).
+ 
+-By the lock and color arguments of Rails §§5–6, the first comparison is the initial header against the particular second header. The ordinary crossings enforce both the vertical tests and each horizontal join. In particular the two neighboring tests at a cut must use the same one of the two guessed horizontal states. Using the first grant for the seam requires the extra separator on the entering A. Using the second requires its absence. The wrong choice would compare distinct locks. At a row end the extension supplies exactly the one additional cell. The next header on each path is the physical successor of the row just read on that path. One path initially starts a row ahead of the other. Uniqueness of the list makes each next comparison involve the same row just validated on the faster visit. The terminal pairing can occur only at the header of the final Q opposite the dummy of that very row, after the whole row has been checked on the other visit.
++* A reserve has neither ending sign. A fresh start at a saved input is traced from that input. A common start at a negative cannot move. A start inside the terminal packet has no mark available.
++* In an ordinary writer the signed word before the saved input is P^(n+d+2) N Y, where n counts the negatives of Y. The extra N itself cannot be a common start. If both start in the padding, consider the first path to reach the saved input. It must do so to reach the terminal minus. If the payment of the final N^a used padding, the paying path has paid all n+1 negatives from that padding and has P^j N Y left with j≤d+1=k−4, possibly zero. The extra N and the start of Y make k+1 consecutive negatives. No menu alternative has more than k initial positives to pay them. In the other direction the j positives cannot pay the intended packet's k negatives, a suffix's at least k−2 negatives, or the k+1 of another padded packet. In the three remaining forms of Rails §1, all initial positive runs before the next entry have length at most d, including any isolated positive. Hence the k+1 negatives still cannot be crossed. Reaching that next entry consumes at least one of the j positives and leaves the same problem with a strictly smaller j. Induction excludes success. If the payment did not use padding, it came entirely from one run in Y, since the extra N separates the padding from Y.
++* The same final payment is necessary for a common start inside a nonterminal packet. Stop at the first exit from that packet by either reader. Starting inside its final N^a is impossible, and a partner already stopped at the mark could not pay the run. The only possible paying runs have length c=a+k. At most k positives remain. At the packet's own continuation the entry lemma forces all k and the intended packet. The two readers are now exactly in the situation excluded by Rails §7. This also excludes a private exit already traced to a grant beside its own continuation.
++* Inside the fixed launch, its initial negative run cannot be a common start. At a literal cut between fixed packets the continuation is the particular next packet, beginning with N^k. The same payment argument works without a menu. In every fixed packet before the last, both grants are in a nonlast B. After the separator, if present, and the B comparison, the ordinary crossing would compare the next fixed packet's own A and B, forbidden by their equal phase. Only the last fixed packet needs the Q-end cases of Rails §7. Either grant in its last B forces a penultimate A at the continuation. The extra D header must then face a Q header. The first cell B paired with that Q header would face the same penultimate A on re-entering the continuation after the D header, contrary to the position test. The remaining possible grant is in the D header itself, a nonlast B, giving the same forbidden comparison within the next packet. Thus the two paths must originate in the padding of one launch with its own list.
+ 
+-For precision, let the ordered physical rows be Q₁,D₁,Q₂,D₂,…,Qₕ. Let f denote the deterministic temporal transition on configurations including phase, width and the initial flag. Ignore the extra structural labels used to say which row is last. Every physical Qᵢ followed by Dᵢ has f(Qᵢ)=Dᵢ, since the extra D header in its end packet forces the forward phase. A physical passage Dᵢ to Qᵢ₊₁ is a legal vertical comparison. In the forward case f(Dᵢ)=Qᵢ₊₁. In the reverse case f(Qᵢ₊₁)=Dᵢ. The final kind can only be later, so in a reverse case there is also a Dᵢ₊₁ and
++By Rails §§5–6 the first comparison is the initial header against the particular second header. The next header on each path is the physical successor of the row just read on that path. One path starts a row ahead of the other. Uniqueness of the list means each repeated visit uses the very same packets, including the guesses. To see why this forces genuine whole rows even on a reversal, consider any comparison from two headers.
++
++1. The roles alternate. As soon as either row reaches a last B, that B must face a penultimate A by the position table. That A is joined **inside its packet** to a B. Its outgoing state admits only the last transition, whose old and predicted columns are both (0,0). Thus the longer row has exactly one more token, and its extra B is fixed even though it gets no vertical comparison on this visit. The position table puts the shorter row earlier in temporal order. These facts use no agreement of states across packet boundaries.
++2. Consider any B-to-A cut inside either row. Both tokens are compared, since the only possible unmatched token is the final B and the A at the cut cannot be last. Opposite this cut is an A,B pair in one packet. Let g₁,g₂ be its shared guesses. Let χ be the color of the B leaving the cut. The physical crossing forces the entering A to have color χ. In detail, use of the first grant to pay the seam requires a separator on the entering A, and use of the second requires its absence. Choosing the wrong form would compare distinct locks. The first comparison equates the outgoing state of the departing B to g(χ). The second equates the incoming state of the entering A to that same g(χ). This A faces a cell, so it is a cell and has a real incoming state. Each real state includes its row kind and phase. Equality therefore excludes a change of kind at the cut even when two kinds have the same color or phase. Color equality alone would miss such a change. This proof includes the cut after a D header and does not presume temporal direction.
++3. Together with the internal A-to-B joins this gives one legal horizontal path per row. The two kinds are constant along their respective rows, so the direction prescribed by consecutive phases is constant throughout the comparison. The checked header and columns, with the fixed extension just proved, implement exactly one temporal step in that direction. The terminal pairing requires the marked header of the final Q opposite the dummy of that very row, after the other visit has checked its full horizontal path.
++
++Let the physical rows be Q₁,D₁,Q₂,D₂,…,Qₕ. Write f for the deterministic temporal transition on configurations including phase, width and the initial flag. Equalities below are on these data. Auxiliary kinds used to indicate proximity to the end need not coincide on two distinct rows. A temporal step always adds one token. A physical passage may increase or decrease the width.
++
++Every physical Qᵢ followed by Dᵢ has f(Qᵢ)=Dᵢ, since the extra D header in its end packet forces the forward phase. In particular D₁ is on the orbit from the prescribed Q₁. Suppose Dᵢ is on that orbit at distance t. On a forward Dᵢ-to-Qᵢ₊₁ passage, Qᵢ₊₁ is at distance t+1 and any following Dᵢ₊₁ at distance t+2. On a reverse passage Qᵢ₊₁ is one token **shorter** than Dᵢ. It is Dᵢ whose last B goes uncompared on this visit, and that B is the forced blank of step 1 above. We have f(Qᵢ₊₁)=Dᵢ. The final kind can only be later, so Qᵢ₊₁ cannot be final. There must be a Dᵢ₊₁ and
+ 
+     Dᵢ₊₁ = f(Qᵢ₊₁) = Dᵢ.
+ 
+-Determinism includes the width increase. Consequently every D row lies on the genuine orbit from the initial row. Inductively its temporal distance is its width minus w. The last Q is a forward successor of such a D, so it too lies on that orbit. This step is important for the event claim. Merely knowing that some undirected path joins two configurations would not identify an arbitrary reported top.
++Thus Dᵢ₊₁ is back at distance t. The predecessor Qᵢ₊₁ may be off the true orbit, since a stack transition can forget a popped symbol. It cannot report an event. Only a final-kind header carries a mark, and the shared-state tests prevent grafting such a header onto this nonfinal row. Nor can this detour change any subsequent D state or its time relative to the orbit. Induction puts every D on the genuine orbit at distance equal to its width minus w. The last Q is a forward successor of such a D and is on that orbit as well.
+ 
+ The final kind has phase 1 and cannot be initial. Its distance is positive and divisible by four. Hence it is at distance 4+4s for an integer s≥0. Its checked header and first column give the actual state, requested stack and correct top after s steps. Its predicted columns give the true successor. The halt tag therefore implies halting.
+ 
+--- a/crossing/Trace.md
++++ b/crossing/Trace.md
+@@ -15,6 +15,22 @@
+ ## 2. Following two descendants through the signed steps
+ 
+ Use the continuing calls in Supply §2. A step through a join or a wrapping selects actual fields. Positions in equal-looking copies may be distinguished by their ancestry. In a portion with only signs, their passive tags and reflections, mark the **two required descendants** at its later end. Trace back along the finite chain of calls giving these descendants. This is a chain even in a large reduction tree. The continuing child of a split has definite operands. A second failing child can be explored separately, but the parent cannot combine its results with those of the first one. Returning helpers are exactly the local cases used in the call table.
++
++Number the contractions of the given finite history from 1 to N.
++At a call retain the occurrence of the child followed, the time
++of the split that produced it, and its address within the
++unfolded operand. Copying carries the record with both copies.
++The backward measure is the pair (time, remaining depth of the
++current selection) in lexicographic order. At fixed time a
++descent through a join or wrapping removes one edge of a
++specified finite selection. Crossing a creation, restart,
++exposure or opening goes to the strictly earlier call before
++that contraction. Start the measure at time N + 1 for the
++observed node. Unrelated steps can be skipped. Stopping at a
++common ancestor ends this search for the pair. Any subsequent
++search across a packet boundary starts before the opening
++just accounted for. Thus arbitrarily many copies or abandoned
++attempts cannot introduce a cycle in the traceback.
+ 
+ Here is the ancestry calculation in more detail.
+ 
+@@ -31,23 +47,219 @@
+ 
+ The table of Supply §5.2 gives every possible entrance with two surviving signed positions. An entrance with just one such position is a common source. A terminal exit before the hit contributes only a passive field. It cannot supply one of the two descendants in a later hit. The two cases of a double entrance are as follows.
+ 
+-**The b entrance.** Here the other field is at most S₂, meaning P^i N^L b′ with i≤2. While both origins survive, b can spend at most two negatives before that N^L must be paid. Its available initial segment has fewer than L positives in a row. Thus neither can get through both obstacles. In the dummy case b can end with its two negatives paid, but the paying positives are unmarked, and the passive endpoint contributes nothing further. No mark, full nonterminal exit or matching pair is reachable from this entrance with both origins intact. An interior descended from it with only one remaining origin falls under the common-source case. This covers in particular a discounted S⁻ offered by another compiler call.
+-
+-**The A entrance.** To retain two distinct paths here, the k leading negatives of the true block must all have been paid by one Sₖ. The remaining companion is S₀. No deletion from these k positives is possible. Trace the pair of fields back through the first menu in which they coexisted. By Supply §5.5 this is an exit of one nonterminal body onto its own saved x. The true block is exactly the one in x. The contributing Sₖ comes from a grant whose first a positives paid all a final negatives of that body. It was impossible to acquire these two fields together by opening a ticket, by restoring a guard with a positive partner, or by re-entering a saved compiler input. Unchanged copies during the menu visit do not affect this conclusion.
+-
+-Hence this backward step attaches a genuine segment of the sign reading. One path paid N^a N^k across an actual seam of a body and its unique next packet. The other used exactly P^c. Trace the two positions before the payment back through the preceding interior, or through the private site on which this exit occurred. At a private ordinary exit with two such descendants the grant lies in that very packet. There is no need to reconstruct the padding operations there. At a private launch exit both positions belong to the same launch, including the possibility of a spare starting a proper suffix. A spare issuing a request on x itself supplies no Sₖ beside a true block.
+-
+-Each backward passage crosses at least one earlier contraction. The argument terminates and accounts for every attached boundary, without a consistency assumption about erroneous guesses made earlier by the generator. In particular an arrival at a fresh site with a different saved input resets the analysis to that site's own word. A pair cannot be carried through the reset except by the boundary case just proved.
++**The b entrance.** Here the other field is at most S₂, meaning P^i N^L b′ with i≤2. While both origins survive, b can spend at most two negatives before that N^L must be paid. For a real b its first three negatives lie within the first seven signs. Hence **at most four positives in total precede its third negative**, with no mark in this prefix. In particular fewer than L positives are available even if separated by deletions or negative payments. Before the third negative the companion cannot finish N^L, and until that run is finished the companion has at most two positives to pay b. This excludes both possible first passages. In the dummy case b = P N N can end with its two negatives paid, but the paying positives are unmarked. The dummy can pay at most one of the L negatives, and the passive endpoint contributes nothing further. No mark, full nonterminal exit or matching pair is reachable from this entrance with both origins intact. An interior descended from it with only one remaining origin falls under the common-source case. This covers in particular a discounted S⁻ offered by another compiler call.
++
++**The A entrance.** Keep the record of Supply §5.5 all the
++way to the first moment at which the true block has paid its k
++leading negatives. If one of the two required descendants has
++been lost, §2 instead starts both at a single later cursor. If
++both survive, h = 0 forces n = 0. All k of these payments came
++from a single Sₖ occurrence through its actual copies, without
++a deletion. No intact Sₖ carried in a free stored input could
++have joined this descent on the way.
++
++Here is the exact operation of attaching the previous comparison.
++Write z for the input restored by the preceding nonterminal exit,
++p for the base of the paying cursor and b for the remainder
++of its grant after N^L. Write u for the rest of the true block
++after its k leading negatives, y for its base, and τ(z) here
++for the list assigned to z. At an available block the list
++assignment satisfies τ(z) = N^k u τ(y). In chronological order
++the successive cuts are
++
++    payer                         exiting side
++    P^(a+k) N^L b τ(p)            N^a N^k u τ(y)
++    P^k     N^L b τ(p)                N^k u τ(y)
++            N^L b τ(p)                    u τ(y).
++
++The first a pairs come from the final run at the recorded exit.
++The next k pairs come from the protected descent. These are
++opposite pairs of one and the same comparison. Ordinary steps
++which retained a copy off the two chosen paths have no sign
++effect on them. A successful continuation from the bottom line
++can therefore be prefixed by those pairs, in either orientation.
++In particular there is no permission to replace u by a block
++that merely passes the slot tests.
++
++There are just three sources for the middle line.
++
++* For a private ordinary writer W, p = z. Both paths start on
++  one suffix of W. The consumed prefixes are t and t v, where
++  t ends in the paying positive and v = P^k N^L b. Indeed one
++  cursor has just finished that suffix and the other has v
++  remaining. Append the same τ(z) to both. Prefixing those
++  consumed words to a successful reading of v τ(z) and τ(z)
++  gives a common start on that suffix of W τ(z).
++* For the private launch use the same calculation with W
++  equal to the padded launch, again with p = z. In either
++  private case a spare starting on a proper suffix is allowed.
++  A spare on z itself adds no signed field.
++* For a live interior, p and z need not be equal. Take the
++  two **specific** cursors just before the exit, one immediately
++  before its paying positive and one at its last negative. By
++  §2 and Supply §5.3 they have a comparison from the two
++  incoming positions or a common suffix of one incoming
++  position. Append the exit pair to it. The two remaining
++  words, completed with their own lists, are exactly v τ(p)
++  and τ(z). Prefix that comparison to the proposed success.
++  This gives either a common source or an earlier double
++  entrance to be analysed by this section. A terminal grant
++  may supply the paying positive, in which case τ(p) is empty.
++
++Tracing backward from the restored menu goes to the contraction
++opening the last negative of the earlier body. That contraction
++precedes formation of the restored menu. Each passage to an
++earlier entrance thus strictly decreases the time coordinate of
++§2, even if the next selection path is longer. This proves
++termination. A reset to a different compiler input starts
++a fresh private interval. It cannot bring a second active
++origin through the reset. Only the just-proved return cases
++can attach an earlier interval.
++
++**What Lean checks at this cut.** The machine proof can use a
++uniform completion of the lists. A stored block is either bare
++or the right child of its stored wrapping. These two shapes
++cannot coincide. Stripping k negative constructors from that
++child is injective, so the residual field is unique. A field
++might admit more than one decomposition into a word and a
++base. [Direct.unique and follow](../lean-g3/G3/Future.lean)
++need only uniqueness of the field. They choose one spelling
++for that input, use it every time, and recurse on a strictly
++smaller base. For a missing successor they supply a terminal
++word as an upper bound. For the actual terminal base the
++continuation is empty. This prevents switching lists at
++a repeated visit. It does not assert unique parsing of
++arbitrary raw S trees.
++
++To see the logical direction, assume no completed writer or
++launch has a successful common suffix. At a live entrance
++keep the same exclusion for each single incoming suffix
++and exclude a successful reading in either orientation from
++the two incoming cursors with their respective completions.
++The rules of §2 preserve this for each pair of actual descendants
++by prefixing the paid comparison. This is
++[Group.avoid](../lean-g3/G3/Live.lean). At a short entrance
++the two-origin exclusion is [b_excludes](../lean-g3/G3/ShortGrant.lean).
++At a full entrance [ExitPair](../lean-g3/G3/FullPayment.lean)
++requires one of the three sources above. Its theorem
++`ExitPair.avoid` rules out success at the middle line.
++`ExitPair.cross` uses the particular direct block of z and
++prefixes the k pairs to rule out success at the bottom line.
++In [restore](../lean-g3/G3/Boundary.lean) that conclusion
++supplies the paired entrance demanded by the menu invariant.
++[Program.trace](../lean-g3/G3/Sound.lean) concludes by
++contradiction that a hit gives a successful common suffix of a
++writer or launch. Section 4 eliminates the unwanted starts.
++This implication establishes existence of the required sign
++reading without having to recover a unique ancestry from
++the shape of a raw occurrence.
+ 
+ ## 4. The source of the resulting reading
+ 
+-The recorded segments in chronological order now follow actual signs, with every crossed variable seam using the unique true successor of the particular base on that path. They end at the two prescribed signs. Consider the earliest positions obtained above.
+-
+-* At a private ordinary exit with a surviving Sₖ, one position is this packet's own continuation x and the other is a suffix of the same packet at its grant. Rails §7 excludes success. This also covers a split anywhere in the ordinary writer's positive padding or its extra leading negative.
+-* A common signed position in the terminal packet cannot supply the mark. At a common position in a nonterminal packet the first whole packet end passed by either reader leaves the other in a grant of **that same packet**. Indeed both start within it, neither has yet passed its end and the last a negatives must be paid consecutively. If both start in that last negative run they cannot even begin. Thus Rails §§7–8 apply. This reasoning also applies inside the fixed part of the launch, by stopping at the first fixed seam, even if no physical menu exists there. The initial negative run of the launch cannot be such a common source either.
+-* The remaining possibility is within the launch padding. Both paths start in one copy of that launch, followed by its own unique list. Any use of a further entry has already been justified in §3. The proof of Rails §6 therefore starts with the specified input, and the two readers cannot pick different packet lists on successive visits to a row.
+-
+-This proves the necessity assertion. Notice that the provenance check is essential even with the numerical bounds. Two independently chosen fields of the right lengths need not encode consecutive rows.
++The recorded segments in chronological order now follow actual
++signs. A passage through a stored input follows its unique
++designated packet. A branch with no such packet cannot continue
++through that input. For an upper bound one may append a terminal
++packet at an absent continuation. This never removes an actual
++reading that terminates at a real B. At equal inputs use the same
++completion. In the formal argument the continuation is a function
++of the stored data. Recursion follows a proper subtree and stops
++at B or at the first absent continuation. In particular, the two
++copies of an input use one common list.
++
++**Cut at the first packet exit.** Suppose the two readers start
++together in the same suffix of W, followed by a common continuation
++v. Here W ends in a negative and v begins with k negatives with
++a nonempty remainder. If the common start is already in v, drop W.
++Otherwise at least the reader going to the final negative must
++exit W. Cut immediately when either reader first consumes the last
++sign of W. Until this point the other reader stays in that same
++suffix, possibly stopping earlier at the mark. The last consumed
++negative must have been paid by an opposite positive. The consumed
++prefix of the other reader therefore ends in a positive. Write the
++common suffix as p P r, where p P is that consumed prefix. The
++comparison has read p P against p P r, in one order or the other.
++The remaining comparison is between r v and v. This is precisely
++the return relation of Supply §4. No independence of the two
++starts was used. In particular a mark in W does not require an
++extra case permitting a negative to be deleted. The cut argument
++is `Packets.first_cut`, `Cut.paid` and `suffix_step` in
++`G3/FirstCut.lean`.
++
++We use the following elementary payment test at that cut. If r
++starts with j unmarked positives and then a negative with j ≤ k,
++the first k negatives of v must all be paid from that run. Neither
++reader can stop at an observed sign in those initial strings.
++In the j = 0 case both readers face negatives. At j > 0 either a
++positive is deleted, leaving one less credit, or an opposite pair
++is taken, leaving one less credit and one less debt. Induction
++excludes j < k and leaves exactly the two post-payment suffixes
++at equality. This argument is valid in either orientation. It
++does not require all later voluntary deletions to be known.
++
++**Ordinary writer.** Put W = P^(n+d+2) N Y with n the number
++of negatives in Y. The common start can be in the padding, at
++the extra N, or in Y. If at the cut the partner still lies in
++the padding or just at the extra N, it has traversed only
++padding positives. It had to supply all n + 1 negatives, including
++the extra one. At most d + 1 < k positives remain. If the partner
++has passed that N, the last a payments on the exiting path come
++from a run in Y. The extra N separates this run from padding.
++A common start in the final all-negative suffix is impossible,
++since its first two signs coincide and are negative. The final
++run calculation of Supply §4 therefore gives j ≤ k. At equality
++the run is a full grant and the residual b is in Y itself. Its
++opposite continuation is exactly the list immediately following
++Y. Rails §7 applies to that particular pair, excluding success.
++The extra N is never treated as an ordinary packet. Starting at
++it with two readers already fails on the first pair.
++
++**Variable packets and the fixed portion of the launch.**
++Split the unpadded launch into its initial N^a, its consecutive
++ordinary initial-row packets, and the closing packet comprising
++the last A,B pair **together with** the following fixed D header.
++The trailing run of the closing packet is the header's trailing
++run. Each nonterminal piece after the initial run has the form
++N^k followed by its packet text, ends with N^a and is followed
++by another N^k entry. These are cuts in one literal word.
++Introducing a cut neither supplies a choice nor creates a
++compiler call.
++
++* A common start in the initial N^a cannot move. A start in a
++  terminal packet cannot supply a mark.
++* For a common start in a variable packet the first-exit test
++  just proved applies without padding. Only equality can survive.
++  At equality the nonlast, D-last and Q-last cases of Rails §7
++  exhaust the two grants of a B. A grant in an appended D header
++  uses the nonlast case.
++* In a nonclosing fixed packet every B is nonlast. The next
++  A,B pair has a single prescribed spelling, with both tokens of
++  the same kind and a mark allowed only at a header. These are
++  exactly the facts used by the nonlast exclusion. In particular
++  the next pair can be the closing pair. No assumption about a
++  variable menu there is made.
++* In the closing fixed packet the last B has the Q-last form
++  followed by the actual extra D header. The header grant uses
++  the nonlast case. Only at this closing packet is the following
++  continuation the first variable choice or terminal. Applying
++  the Q-last case to the entire launch as if every earlier B
++  ended at that same choice would be incorrect.
++
++If a chosen start is beyond a piece, delete that piece and
++repeat on the shorter list. This is finite induction on the
++number of pieces, implementing Rails §§7–8 for all the fixed
++cuts as well as the variable ones. The Lean proofs are
++`Program.Strip.reject`, `Program.Checks.no_writer`,
++`Encoding.fixed_inside`, `Encoding.fixed_last` and
++`Encoding.localChecks`.
++
++**Launch padding.** Only a common start among the initial
++positive signs remains. Prepend the omitted padding to both
++readings and delete those extra positives singly. The whole
++launch now has an accepting reading. Rails §6 forces its two
++starting headers. All later variable entries belong to this
++one list. Equal-looking fields reached in independent compiler
++calls were never combined.
+ 
+ ## 5. Realization
+ 
+--- a/paired/Local.md
++++ b/paired/Local.md
+@@ -193,6 +193,69 @@
+ including its last instruction and every spare. In
+ particular the helper M(u,b) never acts on an arbitrary
+ ordinary input in this calculation.
++
++### Why the interface table is exhaustive
++
++Fix the tag being tested. For a concrete application t define
++C(0,t) to hold always. Define C(n+1,t) to mean that no occurrence
++of the marked call is enabled in t and that C(n,t′) holds for
++**every** single innermost successor t′. The excluded observation
++is the genuine call with normal operands. Marker §§2–3 show that
++this suffices for the raw subtree test. Using the bound n keeps
++the proof valid on infinite computations.
++
++At each n keep these obligations together.
++
++* An ordinary call has a represented function field on a
++  represented sealed argument. Each available positive has
++  the prescribed continuation on that argument. A mark with
++  the terminal argument is the one successful exit.
++* A request is a represented field from a mixture y, applied
++  to the bracket of **that same** y. An opening continues with
++  y on the opened tail wrapped by the blocked bracket. This
++  retains the partner set of the request until a field is
++  selected.
++* A site has one of its actual remaining instruction lists
++  on its constructed argument. Its possible spare starts are
++  precisely the suffixes, including the original input and
++  the fully built word. Auxiliary calls are the returning
++  computations displayed in this section or are permanently
++  blocked at the parent with each child checked separately.
++
++Here is the induction rule which makes this list sufficient.
++An application has a root step, a left step, a right step or no
++step. A normal operand allows no step inside it. A split on
++normal operands is therefore forced if a step is taken there.
++In a returned helper follow its displayed finite computation
++until either the budget ends or its result is available.
++When one child cannot return, the parent has no root step at
++any later time. C for the two children then implies C for the
++parent by induction on the budget, reducing the bound for the
++untouched child as well. Failure persists after a step, since
++a return afterwards would be a return before the step.
++When both children return, uniqueness of the two results makes
++the next application independent of their interleaving. Until
++then a hit must be inside one child. This covers partially
++reduced contexts as well as the displayed complete calls.
++
++To close the induction, a join recurs on either child, a
++wrapping on its sealed field, and G on the reflected argument.
++The F ordinary case reflects or blocks as calculated above.
++The F bracket case supplies the opened argument to the
++requesting mixture. V, H and T use the two M branches, with
++the first giving the passive action or the exact compiler site
++and the second applying the old argument to the enlarged data.
++A bracket in that second branch returns locally. The E spare
++and each remaining Push use the compiler case above. O and its
++tag extensions end in the passive cases. Those are all outer
++constructors of Supply §2. Each recursive invocation on a
++new application follows at least one contraction. Selecting a
++subfield without a contraction strictly shortens the remaining
++path in the existing join. Thus induction on the budget and
++then the selection depth suffices. Supply §5 supplies the
++actual closed collection of represented arguments. The formal
++versions are `Exclude.Clear`, `Exclude.Rules` and
++`Exclude.rules`.
+ 
+ All constructed top-level values in the continuing
+ calls are now accounted for. A joining operation or
+--- a/paired/Supply.md
++++ b/paired/Supply.md
+@@ -209,23 +209,52 @@
+ of I immediately after a positive. A two-reading launch can
+ indeed have a second live reading when the first reaches x.
+ 
+-**Final run.** For either type of site a surviving proper
+-body suffix must follow **at least a consecutive positives**
+-of that body. Trace the last a negative ancestors of the
+-returning x. If a spare started within those negatives there
+-were no positive partners. Otherwise the final minus can
+-only have been supplied by the penultimate opening, and so
+-on through all a openings. None after the first could be
+-supplied by a V tail. An intervening opening would lose a
+-waiting negative, so follow the actual final copy. At every
+-intermediate stage the opened side offers only its next
+-negative. The other surviving field must be supplied by one
+-V partner, and can undergo only further positive deletions
+-before it must pay for the following opening. Thus the same
+-run pays for all a openings. The initial minus of each body
+-separates it from padding. An internal run of length m can
+-leave at most m−a positives. This proof allows a genuine
+-launch continuation to be the surviving suffix.
++**Final run.** Here is a proof that counts positions on the two
++actual paths. Work up to the first exit on a given branch. Delete
++steps which only copy, reflect, select or wrap. An ordinary positive
++can advance one position. An opening retaining both paths advances
++one negative and one positive simultaneously. An opening which
++loses a path cannot be used to trace that path further back. If two
++required copies first have the same ancestor, start the comparison
++there. The four ancestry cases in Trace §2 justify this reduction
++even in the presence of retained old copies.
++
++1. Immediately after an exit with an extra signed field, the
++   exiting path has consumed its last minus. The extra field is
++   immediately after the positive which paid it. Stop **at** this
++   operation, before any later exposures. Thus the compared
++   prefixes end in opposite signs.
++2. The exiting path starts before or at the first of the final a
++   minuses. This is automatic for an incoming word containing that
++   run. If the paths start together on a later suffix consisting
++   entirely of minuses, their first two signs would both be
++   negative. They could not make a two-path step. A spare on that
++   suffix has no other source of positives.
++3. Cut the comparison at the instant the exiting reader reaches
++   those a minuses. Its remaining word is all negative. No negative
++   on the other path can now be paid. Every remaining sign on that
++   path up to the exit is positive, with at least one for each of
++   the a minuses. Deleting extra positives only lengthens this
++   consecutive segment. Switching to another negative loses one
++   required path and starts a different comparison.
++4. If the other path still has private padding, the preceding
++   padding count applies. Otherwise its last a positives are
++   consecutive **in the body**, since the first negative separates
++   private padding from body signs. Extend their run to both ends
++   within that body. If its length is m and j positives remain,
++   then a + j ≤ m ≤ c. Hence j ≤ c − a = k. Equality forces m = c
++   and exactly a signs consumed in that run. In particular no
++   earlier deletion from that run or extra deletion during the
++   final payment is possible.
++5. A spare K₀ needs one opening for the minus outside the k
++   negatives of its body. A residual grant with k positives
++   cannot pay k + 1. Retaining the distinction between k and k − 1
++   at the first opening is essential.
++
++The proofs of the cut and the length bound are
++`Lineage.Together.after_run` and `Lineage.AfterRun.grant` in
++`G3/Private.lean`. They also cover paths from two different incoming
++suffixes.
+ 
+ **Reserve writer.** The only negative before T(z) is the one
+ in R(z). At its opening a retained Jᵢ has i≤d. Thereafter T
+@@ -251,6 +280,25 @@
+ 
+ ## 5. A closed set of menu and interior states
+ 
++A **compiler interval** begins when the active branch enters
++the private instruction list of h or one site of L. It includes
++the construction steps and the signed computation on the site
++word, or on any suffix selected by a spare. End the interval on
++first reaching the saved base as active data. A spare at the base
++ends it immediately. In the reserve case the signed word ends at
++T(z). Its first active exposure, alone or with the residual J,
++ends that interval. The spare at T(z) therefore starts an ordinary
++T request. A spare strictly inside the guard starts a solitary
++negative descent to z. A fresh compiler call begins a fresh
++interval, even when nested in a larger unfinished application.
++
++**Sterile work** consists of the auxiliary computations proved
++incapable of a tested call in Local, including normal returns
++blocked forever by the failure of a sibling. A blocked sibling
++can still reduce internally. Its own branch must be checked by
++Local before discarding it. Failure of the parent alone is
++insufficient.
++
+ Use now the parameters k,a,c,r,ℓ,d displayed in §1. The following
+ word hypotheses suffice.
+ 
+@@ -284,7 +332,12 @@
+ When used as opening partner the literal call is Vₘ(t) on
+ P(u,[w]), exactly as for an unmarked positive. Neither
+ reflection nor passage through a join or wrapping changes its
+-function tree. The marking applies throughout §§1–5.
++function tree. For the application to Trace and to the Lean
++proof take every long grant to be unmarked. Require nonempty
++minus-ending remainders A and b in the terminal word as well.
++Trace §1 gives the additional short-prefix and marking conditions
++used to exclude hits there. The length counts alone treat a
++marked positive exactly like an ordinary positive.
+ 
+ **Menu theorem.** Outside compiler intervals, every continuation
+ is covered by the following menu states, the descents from these
+@@ -312,6 +365,58 @@
+ The state description counts the data fields after using that
+ partner. A function H or T used there does not become a data
+ field by this use.
++
++**Single induction invariant.** Carry the following alternative
++at **each** continuing call, including the two possible children
++of a split separately. Record all saved bases with the same
++stored-input restriction, recursively. Their trees are proper
++subtrees beneath the stored signs or guard.
++
++* A free menu has only unprotected fields. It may have H or T.
++* A waiting menu has a particular negative field F^h(x), h > 0,
++  optional passive fields or full guards, and zero or more
++  contributions. It has no H or T. Restoring x alone must be
++  allowed. For each companion V^n F(t) and **every** j with
++  h + j ≤ n, restoring x with V^j F(t) must also be allowed.
++  A contribution remembers its J, K or S maximum. Its index
++  never exceeds that maximum. At a true block the one full
++  S payment requires the actual paired continuation of §5.5.
++* In a private interval, use the site, its exact saved input and
++  the suffix alternatives of §4. In a live interior, keep the
++  exact bases of all exposed suffixes and the pairwise comparison
++  witnesses specified in §5.3.
++* A branch which has no such continuing call is covered by the
++  sterile or returning cases of Local.
++
++The restoring conditions have explicit destinations. They are
++a stored input alone or with one strictly reduced contribution,
++or a signed interior at the indicated individual or paired
++entrance. This definition does not assume safety of future
++computations. For example a short guard returns to its recorded
++input, and a paid S⁻ can enter with at most S₂. To use closure for
++an arbitrary history, induct on the number of contractions still
++allowed before a proposed hit. With zero allowance there is nothing to check.
++With positive allowance inspect the actual root. After its contraction use the invariant on each possible child
++with a smaller allowance. If a helper returns, follow its explicit
++local formula. This is the induction implemented by `Exclude.rules`
++and `Menu.closed`.
++
++**Equal syntax.** Annotate *occurrences* in an unfolded tree.
++A split P(u,v) · z has one occurrence of each of u and v and
++two copies of z in the result. Copy their annotations accordingly,
++retaining the annotations of untouched nodes. Choice of a redex is
++by address. Equal trees at different addresses therefore do not
++exchange parents or annotations. Erasing annotations commutes with
++each split, and every contraction of the erased tree lifts at its
++specified address. Selection through a join follows the chosen
++child. A coincidence of two descriptions of one value requires
++only the description inherited on that branch. For the common
++continuation used in Trace one may also work by structure. At a
++stored true block the only candidates are the block itself or
++the right child of its designated wrapping. These two shapes have
++different roots in the field description. Removing k leading
++negative constructors is injective. Copying this stored input
++therefore copies the very same continuation.
+ 
+ ### 5.1. Ordinary menu steps and first openings
+ 
+@@ -386,7 +491,17 @@
+ cannot keep its origin as partner. It merely reflects on the
+ opened side. All other partners are from that unprotected list.
+ So §5.1 applies to the new opening, dropping the pending run.
+-A bracket restart on a positive likewise keeps just a menu
++To see the quantified condition directly, after paying once
++from V^n F(t) against F^h(x), the bounds are n−1 and h−1.
++Every j with (h−1)+j ≤ n−1 already satisfied h+j ≤ n. Ordinary
++exposure retaining the longer copy adds a shorter copy whose
++condition follows by inclusion. The waiting negative is never
++a positive contributor. If a different negative wins, the
++waiting field is lost and the partner can add only a shorter
++contribution, or nothing. In particular a newly opened K₀ can
++now be joined by at most Sₖ₋₁. If a guard has been restored, its
++new contribution is also strictly shorter than its original
++maximum. A bracket restart on a positive likewise keeps just a menu
+ field. This handles abandoned descents without assuming that
+ a single origin is voluntarily followed to completion.
+ 
+@@ -410,7 +525,26 @@
+ as partner throughout if there is any extra signed contribution
+ on exit. No positive run can cross a body end. Every contributing
+ run therefore leaves a suffix Sᵢ with i≤k by the second word
+-hypothesis. The opened base is an earlier saved menu. Restoring
++hypothesis. Here is the pairwise invariant used in this argument. Give
++each sign a cursor consisting of its remaining word and its
++particular base. For every ordered pair of live cursors keep
++either a comparison from two incoming cursors, or a comparison
++from one and the same suffix of an incoming cursor. The empty
++comparison handles a cursor paired with itself. For an ordinary
++exposure of a positive, old pairs persist, and each pair involving
++the new tail and an old cursor extends its old witness by deleting
++one positive. On a positive restart there is just the one tail.
++At a negative opening, the two surviving tails extend the old
++pair by one opposite pair. A lone surviving tail has its
++one-cursor witness. A terminal exit contributes a passive B,
++which adds no cursor. A nonterminal exit alone restores the
++stored menu. For an exit beside a live tail the final-run
++calculation uses the witness for precisely those two positions.
++This lists every update of the cursor set, including switch and
++restart. It does not require that all pairs use one global
++comparison.
++
++The opened base is an earlier saved menu. Restoring
+ it with this one contribution respects the menu theorem. This
+ completes the simultaneous induction.
+ 
+@@ -438,44 +572,127 @@
+ 
+ ### 5.5. Origin of a simultaneous true block and Sₖ
+ 
+-Consider the first coexistence of a particular true block and
+-an Sₖ in a menu, following copies backwards through unchanged
+-fields and ordinary exposure. This includes coexistence in the
+-request that uses the first positive of Sₖ to open the true
+-block. This pair **must** have been supplied at the final
+-opening of a nonterminal body, either an ordinary Y or I.
+-The true block is exactly the one in the saved base of that
+-body. The Sₖ comes from a positive run of length exactly c
+-with exactly its first a signs consumed as partners of the
+-last a minuses of the exiting body. At a private writer or
+-launch exit the contributing run is in that same new body.
+-At a live interior exit it is a run on the actual concurrent
+-reading. This statement permits a common start in a proper
+-suffix. It does not require that the two readings have been
+-distinct since the beginning of a body.
+-
+-Indeed no saved input contains both fields. Initial data have
+-no true block. Ordinary menu steps and positive restarts cannot
+-create Sₖ from a smaller index or produce a true block. Among
+-the four openings in §5.1 only K₀ creates a true block and
+-an incoming V partner there can contribute at most Sₖ₋₁.
+-An H or T partner can give a fresh invocation, already
+-accounted for at its own exit. A guard descent restores only
+-a saved z and at most a positive contribution of strictly
+-reduced index, so cannot create the pair. A change of strand
+-in §5.2 returns to the same opening cases. A reserve compiler
+-cannot add Sₖ, including on its spares. This exhausts all
+-alternatives to the stated body exits. At either such exit
+-the final-run argument of §4 gives the bound c−a=k.
+-Equality leaves no room for an earlier deletion from that
+-run. This proves the full provenance assertion, including
+-the identity of the particular saved continuation.
+-
+-The terminal variant with a final V^c F^ℓ V F F over B
+-is covered. Its b is the terminal V F F. A terminal exit
+-produces only B on its own side. It cannot restore a saved
+-menu, but the terminal run may be the contributing run
+-at a different body's exit.
++**Why this is necessary.** Take a true block whose first header
++bears the mark, and independently take the last k positives of
++the last grant of a terminal packet. With P for a positive, N for
++a negative and M for the mark, these two starts give
++
++    N^k P^ℓ N P M ...
++    P^k N^ℓ P N N
++
++Every column through M is opposite. This is a successful reading
++even if the choices have nothing to do with one another. An
++argument that permits any two well-formed fields to be paired
++would therefore be false. The question is how the two fields can
++be active **together on one continuing branch**.
++
++**Invariant at a true block.** Use the single menu invariant of
++§5 with the following explicit record for its waiting case.
++Distinguish copies as in §5, even if their S trees agree. A true
++block starts at F^k(A). Along a continuing descent write h for
++the number of these k negatives still pending. Compare the
++waiting field separately to **each** available companion whose
++origin is Sₙ = V^n F^ℓ(b), including its saved base. Then
++
++1. n ≤ h.
++2. If n = h, keep the exit that placed that companion with this
++   block. The exit opened the last negative of a nonterminal
++   body over a particular stored input z. This block is the
++   protected field of z. The record contains the two actual
++   cursors at the exit and their comparison from §4 or §5.3.
++   Its payer consumed the first a positives of one maximal run
++   of length c. Along the chosen copies it then paid exactly
++   k − h of the leading negatives of this block from the next
++   k − h positives of that same run.
++
++Here h = 0 refers to the instant of entry into the interior,
++before any further sign operation. This record is local to one
++pair. No assertion is made that different pairs have taken the
++same route. A true block alone may enter A without such a record.
++For a J or K companion the initial index is at most d+1 < k.
++Until that pair is lost the same update below keeps its index
++strictly less than h.
++
++**Creation and transport of the record.** At the start the
++terminal block is still under K₁. Consider the following complete
++list of ways an intact Sₖ can survive, move, or first meet the
++waiting block. The cases are the request and ordinary columns
++of §2, followed by the possible ends of a private or live interval.
++
++| Operation | Effect on the proposed pair |
++|---|---|
++| Copy, selection through a join or wrapping, reflection, passive request | A retained occurrence keeps its record. Selecting only a proper part can drop the companion or the block. No field from a different child is added. |
++| Ordinary positive with the old mixture retained | Old occurrences keep their records, even when one is Sₖ. The added occurrence is the **tail** of the selected positive. From Sₙ it is Sₙ₋₁. It cannot be an intact new Sₖ. |
++| Positive on a bracket | Only its tail is active. It carries no old block alongside it. An isolated spare returning to an earlier input is covered by the stored-input case below. |
++| H or T acting in an ordinary free menu | A passive field or a full guard can be added, and the input can be saved, with all the old Sₖ fields intact. A free menu has no protected block. On a bracket the new input contains just the passive field or guard. H and T are unavailable in a waiting menu. |
++| Unprotected negative opened, including a switch from a pending descent | The active side is the corresponding entry of §5.1. The old mixture is sealed under the bracket. Only a single selected partner can add a tail. A positive has spent one sign. A negative reflects the opened side. A passive partner supplies no old active field. H or T, if available, can save that side with only a passive field or guard. |
++| Descent of C⁻ | Restores its own stored input, alone or with one contribution that has paid at least d−1 ≥ 1 positives. An intact Sₖ already *inside* that input may reappear. A new contribution cannot be Sₖ. |
++| Descent of S⁻ | Enters b alone or with at most S₂. Any later return from that interior has to pass the separate exit test below. |
++| Stored input restored, including a spare at the base | If it contains an Sₖ, it is free and contains no protected block. If it contains a protected block, it contains no S field. Nested inputs obey this same disjunction separately. An added short contribution may coexist with a block but cannot give equality at h = k. |
++| Reserve writer and its spares | §4 gives the original input, a solitary guard descent, a T request, or T with at most J_d. None combines a recovered Sₖ with a new block. |
++| Ordinary writer, launch or live interior returning to a nonterminal base | At most one extra contribution survives. Private padding yields at most Kᵢ with i ≤ d+1. A body run yields Sₙ with n ≤ k. The only new equality at h = k is the case proved below. |
++| Terminal exit | Its own side contributes only B. A terminal grant may be the **payer** at a different body's nonterminal exit. That case keeps the terminal cursor and the other body's actual base. |
++
++In the unprotected opening row there is a particularly dangerous
++case. K₀ is F(Y(z′)), with Y(z′) = F^k(A). On the request for
++that F the old mixture y acts on P(Y(z′),[y]). There is no
++active copy of y in the new argument. Selecting Sₖ as the old
++function means using V(Sₖ₋₁) on this very argument. The
++ordinary V formula exposes Sₖ₋₁ alongside it. In either
++continuing child the old argument had no other accessible
++Sₖ. A copy of y serving as a function can select another
++partner, but that selection again pays the same one sign to
++contribute its tail. A bracketed copy cannot be reopened by a
++returning sibling, by Local §2. Thus the **extra** minus of K₀
++is outside the k minuses of Y. At h = k the surviving companion
++has index at most k−1. The block may proceed alone.
++
++For the remaining nonterminal exit case write p for the payer's
++base and z for the base just restored. In a private writer or
++launch both are the site's stored argument. In a live interior
++they can differ. The cursor comparison in §5.3 is required for
++these particular occurrences. By §4 the payer has at least a
++consecutive positives immediately before its current suffix.
++If k remain, the maximal run has length at least a+k and at
++most c = a+k. Its left endpoint is therefore exactly the start
++of those a payments. There was no deletion on the paying path
++in this run. Restoring z either gives no block, or gives its
++unique protected block with no S companion in z itself. In the
++latter case attach the record just described. In particular
++the proof never searches a free menu for a suitable block.
++
++**Preservation during the descent.** Opening the waiting
++negative removes all the old active fields from the argument.
++To preserve the proposed pair one must select that positive
++companion as partner. This sends (h,n) to (h−1,n−1). Equality
++is preserved exactly when it held before, and the new opposite
++pair is appended to its witness. Ordinary positive exposure
++which retains the old copy leaves its record alone and gives
++the new one a strict inequality. A restart drops the waiting
++field. Opening a different negative abandons the descent and
++uses the unprotected opening row above. With no positive partner
++the waiting side can continue alone. These are all updates of
++a surviving pair. They also show why positives from different
++copies cannot be pooled to make the final payment.
++
++Consequently at h = 0 a surviving second cursor must be S₀
++and must have the full record. Its k payments follow the
++preceding a without a gap on that path. Neither a true block
++nor an Sₖ needs to be unique in the whole term. The claim
++concerns the two occurrences that reach this entrance.
++
++**Formal version.** The proof of exclusion stores the consequence
++of the record needed at the next entrance. In [Menu](../lean-g3/G3/Menu.lean)
++the `Wait.pay` condition for this companion requires the destination
++for every j with h+j ≤ n. At equality only j = 0 is possible.
++For a short contribution there is no such j. In
++[MenuSteps](../lean-g3/G3/MenuSteps.lean), `Coin.after_partner`,
++`Token.short`, `freeCan` and `waitCan` enforce the loss at K₀,
++including after a switch. `Wait.advance` and `Wait.rules` preserve
++the obligation. [FullPayment](../lean-g3/G3/FullPayment.lean)
++formalizes the artificial success, its exact price and the
++three sources of an exit. The actual destination required
++at equality is proved in [Trace §3](../crossing/Trace.md).
+ 
+ ### 5.6. The address of the true successor
+ 
+@@ -527,8 +744,12 @@
+ an actual marked terminal call in 795 contractions.
+ 
+ The second program goes through two visits to the **same
+-marked block** with parameters satisfying §5. It uses artificial
+-words so that no tape or state labels are needed. Put
++marked block**. This is a constructive route test only. Its
++artificial words violate §5 hypothesis 2. In Yₑ the final V of A
++meets the initial V^c of Q. The same adjacency occurs in I after
++V^ℓ F V. The resulting run has length c + 1, namely 22, 25, 49 and
++97 at the four tested values of k. No all-branches conclusion is
++drawn from this example. The words are
+ 
+     A = F^k V^ℓ F V       Q = V^c F^ℓ V F       E = F^a
+     Y = A Vₘ E           Yₑ = A Q F

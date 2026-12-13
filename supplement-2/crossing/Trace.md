@@ -16,6 +16,22 @@ We will use only the following easy numerical checks on the layout. The launch a
 
 Use the continuing calls in Supply §2. A step through a join or a wrapping selects actual fields. Positions in equal-looking copies may be distinguished by their ancestry. In a portion with only signs, their passive tags and reflections, mark the **two required descendants** at its later end. Trace back along the finite chain of calls giving these descendants. This is a chain even in a large reduction tree. The continuing child of a split has definite operands. A second failing child can be explored separately, but the parent cannot combine its results with those of the first one. Returning helpers are exactly the local cases used in the call table.
 
+Number the contractions of the given finite history from 1 to N.
+At a call retain the occurrence of the child followed, the time
+of the split that produced it, and its address within the
+unfolded operand. Copying carries the record with both copies.
+The backward measure is the pair (time, remaining depth of the
+current selection) in lexicographic order. At fixed time a
+descent through a join or wrapping removes one edge of a
+specified finite selection. Crossing a creation, restart,
+exposure or opening goes to the strictly earlier call before
+that contraction. Start the measure at time N + 1 for the
+observed node. Unrelated steps can be skipped. Stopping at a
+common ancestor ends this search for the pair. Any subsequent
+search across a packet boundary starts before the opening
+just accounted for. Thus arbitrarily many copies or abandoned
+attempts cannot introduce a cycle in the traceback.
+
 Here is the ancestry calculation in more detail.
 
 * Copying or reflecting a mixture gives each field its original position. A request on that mixture makes no change to its signs. Descending to a field used as a function remembers the copy selected.
@@ -31,23 +47,219 @@ By the menu theorem, the matching opening cannot take place in an ordinary menu.
 
 The table of Supply §5.2 gives every possible entrance with two surviving signed positions. An entrance with just one such position is a common source. A terminal exit before the hit contributes only a passive field. It cannot supply one of the two descendants in a later hit. The two cases of a double entrance are as follows.
 
-**The b entrance.** Here the other field is at most S₂, meaning P^i N^L b′ with i≤2. While both origins survive, b can spend at most two negatives before that N^L must be paid. Its available initial segment has fewer than L positives in a row. Thus neither can get through both obstacles. In the dummy case b can end with its two negatives paid, but the paying positives are unmarked, and the passive endpoint contributes nothing further. No mark, full nonterminal exit or matching pair is reachable from this entrance with both origins intact. An interior descended from it with only one remaining origin falls under the common-source case. This covers in particular a discounted S⁻ offered by another compiler call.
+**The b entrance.** Here the other field is at most S₂, meaning P^i N^L b′ with i≤2. While both origins survive, b can spend at most two negatives before that N^L must be paid. For a real b its first three negatives lie within the first seven signs. Hence **at most four positives in total precede its third negative**, with no mark in this prefix. In particular fewer than L positives are available even if separated by deletions or negative payments. Before the third negative the companion cannot finish N^L, and until that run is finished the companion has at most two positives to pay b. This excludes both possible first passages. In the dummy case b = P N N can end with its two negatives paid, but the paying positives are unmarked. The dummy can pay at most one of the L negatives, and the passive endpoint contributes nothing further. No mark, full nonterminal exit or matching pair is reachable from this entrance with both origins intact. An interior descended from it with only one remaining origin falls under the common-source case. This covers in particular a discounted S⁻ offered by another compiler call.
 
-**The A entrance.** To retain two distinct paths here, the k leading negatives of the true block must all have been paid by one Sₖ. The remaining companion is S₀. No deletion from these k positives is possible. Trace the pair of fields back through the first menu in which they coexisted. By Supply §5.5 this is an exit of one nonterminal body onto its own saved x. The true block is exactly the one in x. The contributing Sₖ comes from a grant whose first a positives paid all a final negatives of that body. It was impossible to acquire these two fields together by opening a ticket, by restoring a guard with a positive partner, or by re-entering a saved compiler input. Unchanged copies during the menu visit do not affect this conclusion.
+**The A entrance.** Keep the record of Supply §5.5 all the
+way to the first moment at which the true block has paid its k
+leading negatives. If one of the two required descendants has
+been lost, §2 instead starts both at a single later cursor. If
+both survive, h = 0 forces n = 0. All k of these payments came
+from a single Sₖ occurrence through its actual copies, without
+a deletion. No intact Sₖ carried in a free stored input could
+have joined this descent on the way.
 
-Hence this backward step attaches a genuine segment of the sign reading. One path paid N^a N^k across an actual seam of a body and its unique next packet. The other used exactly P^c. Trace the two positions before the payment back through the preceding interior, or through the private site on which this exit occurred. At a private ordinary exit with two such descendants the grant lies in that very packet. There is no need to reconstruct the padding operations there. At a private launch exit both positions belong to the same launch, including the possibility of a spare starting a proper suffix. A spare issuing a request on x itself supplies no Sₖ beside a true block.
+Here is the exact operation of attaching the previous comparison.
+Write z for the input restored by the preceding nonterminal exit,
+p for the base of the paying cursor and b for the remainder
+of its grant after N^L. Write u for the rest of the true block
+after its k leading negatives, y for its base, and τ(z) here
+for the list assigned to z. At an available block the list
+assignment satisfies τ(z) = N^k u τ(y). In chronological order
+the successive cuts are
 
-Each backward passage crosses at least one earlier contraction. The argument terminates and accounts for every attached boundary, without a consistency assumption about erroneous guesses made earlier by the generator. In particular an arrival at a fresh site with a different saved input resets the analysis to that site's own word. A pair cannot be carried through the reset except by the boundary case just proved.
+    payer                         exiting side
+    P^(a+k) N^L b τ(p)            N^a N^k u τ(y)
+    P^k     N^L b τ(p)                N^k u τ(y)
+            N^L b τ(p)                    u τ(y).
+
+The first a pairs come from the final run at the recorded exit.
+The next k pairs come from the protected descent. These are
+opposite pairs of one and the same comparison. Ordinary steps
+which retained a copy off the two chosen paths have no sign
+effect on them. A successful continuation from the bottom line
+can therefore be prefixed by those pairs, in either orientation.
+In particular there is no permission to replace u by a block
+that merely passes the slot tests.
+
+There are just three sources for the middle line.
+
+* For a private ordinary writer W, p = z. Both paths start on
+  one suffix of W. The consumed prefixes are t and t v, where
+  t ends in the paying positive and v = P^k N^L b. Indeed one
+  cursor has just finished that suffix and the other has v
+  remaining. Append the same τ(z) to both. Prefixing those
+  consumed words to a successful reading of v τ(z) and τ(z)
+  gives a common start on that suffix of W τ(z).
+* For the private launch use the same calculation with W
+  equal to the padded launch, again with p = z. In either
+  private case a spare starting on a proper suffix is allowed.
+  A spare on z itself adds no signed field.
+* For a live interior, p and z need not be equal. Take the
+  two **specific** cursors just before the exit, one immediately
+  before its paying positive and one at its last negative. By
+  §2 and Supply §5.3 they have a comparison from the two
+  incoming positions or a common suffix of one incoming
+  position. Append the exit pair to it. The two remaining
+  words, completed with their own lists, are exactly v τ(p)
+  and τ(z). Prefix that comparison to the proposed success.
+  This gives either a common source or an earlier double
+  entrance to be analysed by this section. A terminal grant
+  may supply the paying positive, in which case τ(p) is empty.
+
+Tracing backward from the restored menu goes to the contraction
+opening the last negative of the earlier body. That contraction
+precedes formation of the restored menu. Each passage to an
+earlier entrance thus strictly decreases the time coordinate of
+§2, even if the next selection path is longer. This proves
+termination. A reset to a different compiler input starts
+a fresh private interval. It cannot bring a second active
+origin through the reset. Only the just-proved return cases
+can attach an earlier interval.
+
+**What Lean checks at this cut.** The machine proof can use a
+uniform completion of the lists. A stored block is either bare
+or the right child of its stored wrapping. These two shapes
+cannot coincide. Stripping k negative constructors from that
+child is injective, so the residual field is unique. A field
+might admit more than one decomposition into a word and a
+base. [Direct.unique and follow](../lean-g3/G3/Future.lean)
+need only uniqueness of the field. They choose one spelling
+for that input, use it every time, and recurse on a strictly
+smaller base. For a missing successor they supply a terminal
+word as an upper bound. For the actual terminal base the
+continuation is empty. This prevents switching lists at
+a repeated visit. It does not assert unique parsing of
+arbitrary raw S trees.
+
+To see the logical direction, assume no completed writer or
+launch has a successful common suffix. At a live entrance
+keep the same exclusion for each single incoming suffix
+and exclude a successful reading in either orientation from
+the two incoming cursors with their respective completions.
+The rules of §2 preserve this for each pair of actual descendants
+by prefixing the paid comparison. This is
+[Group.avoid](../lean-g3/G3/Live.lean). At a short entrance
+the two-origin exclusion is [b_excludes](../lean-g3/G3/ShortGrant.lean).
+At a full entrance [ExitPair](../lean-g3/G3/FullPayment.lean)
+requires one of the three sources above. Its theorem
+`ExitPair.avoid` rules out success at the middle line.
+`ExitPair.cross` uses the particular direct block of z and
+prefixes the k pairs to rule out success at the bottom line.
+In [restore](../lean-g3/G3/Boundary.lean) that conclusion
+supplies the paired entrance demanded by the menu invariant.
+[Program.trace](../lean-g3/G3/Sound.lean) concludes by
+contradiction that a hit gives a successful common suffix of a
+writer or launch. Section 4 eliminates the unwanted starts.
+This implication establishes existence of the required sign
+reading without having to recover a unique ancestry from
+the shape of a raw occurrence.
 
 ## 4. The source of the resulting reading
 
-The recorded segments in chronological order now follow actual signs, with every crossed variable seam using the unique true successor of the particular base on that path. They end at the two prescribed signs. Consider the earliest positions obtained above.
+The recorded segments in chronological order now follow actual
+signs. A passage through a stored input follows its unique
+designated packet. A branch with no such packet cannot continue
+through that input. For an upper bound one may append a terminal
+packet at an absent continuation. This never removes an actual
+reading that terminates at a real B. At equal inputs use the same
+completion. In the formal argument the continuation is a function
+of the stored data. Recursion follows a proper subtree and stops
+at B or at the first absent continuation. In particular, the two
+copies of an input use one common list.
 
-* At a private ordinary exit with a surviving Sₖ, one position is this packet's own continuation x and the other is a suffix of the same packet at its grant. Rails §7 excludes success. This also covers a split anywhere in the ordinary writer's positive padding or its extra leading negative.
-* A common signed position in the terminal packet cannot supply the mark. At a common position in a nonterminal packet the first whole packet end passed by either reader leaves the other in a grant of **that same packet**. Indeed both start within it, neither has yet passed its end and the last a negatives must be paid consecutively. If both start in that last negative run they cannot even begin. Thus Rails §§7–8 apply. This reasoning also applies inside the fixed part of the launch, by stopping at the first fixed seam, even if no physical menu exists there. The initial negative run of the launch cannot be such a common source either.
-* The remaining possibility is within the launch padding. Both paths start in one copy of that launch, followed by its own unique list. Any use of a further entry has already been justified in §3. The proof of Rails §6 therefore starts with the specified input, and the two readers cannot pick different packet lists on successive visits to a row.
+**Cut at the first packet exit.** Suppose the two readers start
+together in the same suffix of W, followed by a common continuation
+v. Here W ends in a negative and v begins with k negatives with
+a nonempty remainder. If the common start is already in v, drop W.
+Otherwise at least the reader going to the final negative must
+exit W. Cut immediately when either reader first consumes the last
+sign of W. Until this point the other reader stays in that same
+suffix, possibly stopping earlier at the mark. The last consumed
+negative must have been paid by an opposite positive. The consumed
+prefix of the other reader therefore ends in a positive. Write the
+common suffix as p P r, where p P is that consumed prefix. The
+comparison has read p P against p P r, in one order or the other.
+The remaining comparison is between r v and v. This is precisely
+the return relation of Supply §4. No independence of the two
+starts was used. In particular a mark in W does not require an
+extra case permitting a negative to be deleted. The cut argument
+is `Packets.first_cut`, `Cut.paid` and `suffix_step` in
+`G3/FirstCut.lean`.
 
-This proves the necessity assertion. Notice that the provenance check is essential even with the numerical bounds. Two independently chosen fields of the right lengths need not encode consecutive rows.
+We use the following elementary payment test at that cut. If r
+starts with j unmarked positives and then a negative with j ≤ k,
+the first k negatives of v must all be paid from that run. Neither
+reader can stop at an observed sign in those initial strings.
+In the j = 0 case both readers face negatives. At j > 0 either a
+positive is deleted, leaving one less credit, or an opposite pair
+is taken, leaving one less credit and one less debt. Induction
+excludes j < k and leaves exactly the two post-payment suffixes
+at equality. This argument is valid in either orientation. It
+does not require all later voluntary deletions to be known.
+
+**Ordinary writer.** Put W = P^(n+d+2) N Y with n the number
+of negatives in Y. The common start can be in the padding, at
+the extra N, or in Y. If at the cut the partner still lies in
+the padding or just at the extra N, it has traversed only
+padding positives. It had to supply all n + 1 negatives, including
+the extra one. At most d + 1 < k positives remain. If the partner
+has passed that N, the last a payments on the exiting path come
+from a run in Y. The extra N separates this run from padding.
+A common start in the final all-negative suffix is impossible,
+since its first two signs coincide and are negative. The final
+run calculation of Supply §4 therefore gives j ≤ k. At equality
+the run is a full grant and the residual b is in Y itself. Its
+opposite continuation is exactly the list immediately following
+Y. Rails §7 applies to that particular pair, excluding success.
+The extra N is never treated as an ordinary packet. Starting at
+it with two readers already fails on the first pair.
+
+**Variable packets and the fixed portion of the launch.**
+Split the unpadded launch into its initial N^a, its consecutive
+ordinary initial-row packets, and the closing packet comprising
+the last A,B pair **together with** the following fixed D header.
+The trailing run of the closing packet is the header's trailing
+run. Each nonterminal piece after the initial run has the form
+N^k followed by its packet text, ends with N^a and is followed
+by another N^k entry. These are cuts in one literal word.
+Introducing a cut neither supplies a choice nor creates a
+compiler call.
+
+* A common start in the initial N^a cannot move. A start in a
+  terminal packet cannot supply a mark.
+* For a common start in a variable packet the first-exit test
+  just proved applies without padding. Only equality can survive.
+  At equality the nonlast, D-last and Q-last cases of Rails §7
+  exhaust the two grants of a B. A grant in an appended D header
+  uses the nonlast case.
+* In a nonclosing fixed packet every B is nonlast. The next
+  A,B pair has a single prescribed spelling, with both tokens of
+  the same kind and a mark allowed only at a header. These are
+  exactly the facts used by the nonlast exclusion. In particular
+  the next pair can be the closing pair. No assumption about a
+  variable menu there is made.
+* In the closing fixed packet the last B has the Q-last form
+  followed by the actual extra D header. The header grant uses
+  the nonlast case. Only at this closing packet is the following
+  continuation the first variable choice or terminal. Applying
+  the Q-last case to the entire launch as if every earlier B
+  ended at that same choice would be incorrect.
+
+If a chosen start is beyond a piece, delete that piece and
+repeat on the shorter list. This is finite induction on the
+number of pieces, implementing Rails §§7–8 for all the fixed
+cuts as well as the variable ones. The Lean proofs are
+`Program.Strip.reject`, `Program.Checks.no_writer`,
+`Encoding.fixed_inside`, `Encoding.fixed_last` and
+`Encoding.localChecks`.
+
+**Launch padding.** Only a common start among the initial
+positive signs remains. Prepend the omitted padding to both
+readings and delete those extra positives singly. The whole
+launch now has an accepting reading. Rails §6 forces its two
+starting headers. All later variable entries belong to this
+one list. Equal-looking fields reached in independent compiler
+calls were never combined.
 
 ## 5. Realization
 

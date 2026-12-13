@@ -1,0 +1,9 @@
+local k=7: 45 starts, only (block, S_k) succeeds
+  1 reading, 16 opposite pairs including the mark
+  (block, S_(k-1))=0, (K_0, S_k)=0
+small-run k=90: 8096 starts, only (block, S_k) succeeds
+  1 reading, 182 opposite pairs including the mark
+  (block, S_(k-1))=0, (K_0, S_k)=0
+one-step k=130: 16896 starts, only (block, S_k) succeeds
+  1 reading, 262 opposite pairs including the mark
+  (block, S_(k-1))=0, (K_0, S_k)=0
